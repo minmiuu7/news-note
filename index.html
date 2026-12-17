@@ -443,6 +443,41 @@ mark.hl{background:#EAF2FF;color:inherit;padding:1px 2px;border-radius:3px;-webk
 .kw-search{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--blue-edge);background:var(--blue-wash);border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:800;color:var(--navy);letter-spacing:-.15px;transition:all .15s}
 .kw-search:hover{background:#DFEAFF}
 
+/* ---------- 투자 인사이트 ---------- */
+.ins-card{margin-top:16px;border:1px solid #DCE6F6;border-radius:18px;background:linear-gradient(180deg,#F7FAFF 0%,#FFFFFF 46%);padding:15px 16px 13px;box-shadow:var(--shadow-sm)}
+.ins-head{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.ins-title{font-size:13.5px;font-weight:800;color:var(--navy-deep);letter-spacing:-.25px}
+.ins-badge{margin-left:auto;font-size:10px;font-weight:700;letter-spacing:-.1px;color:#64748B;background:#F1F5F9;border:1px solid #E6EAF2;border-radius:999px;padding:2px 8px;white-space:nowrap}
+.ins-badge.ai{background:var(--blue-wash);border-color:var(--blue-edge);color:var(--navy)}
+.ins-view{margin-top:9px;font-size:14px;line-height:1.72;color:#1E293B;letter-spacing:-.15px;white-space:pre-wrap}
+.ins-sub{margin-top:14px;font-size:10.5px;font-weight:800;color:var(--navy);letter-spacing:.3px}
+.ins-sectors{display:flex;flex-direction:column;gap:7px;margin-top:7px}
+.ins-sector{display:flex;gap:8px;align-items:flex-start;background:#fff;border:1px solid var(--line-soft);border-radius:12px;padding:9px 11px}
+.ins-sector .nm{flex:0 0 auto;max-width:46%;font-size:11.5px;font-weight:800;line-height:1.5;color:#0F766E;background:#E3F6EF;border-radius:6px;padding:2px 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ins-sector .nt{flex:1;min-width:0;font-size:12.5px;line-height:1.62;color:var(--ink-2);letter-spacing:-.1px}
+.ins-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:12px}
+.ins-col{border-radius:14px;padding:11px 12px 10px;border:1px solid var(--line)}
+.ins-col.check{background:#F4F9FF;border-color:#D9E5FC}
+.ins-col.risk{background:#FFF8EC;border-color:#F5E1BC}
+.ins-col .ct{font-size:11.5px;font-weight:800;letter-spacing:-.1px;margin-bottom:6px}
+.ins-col.check .ct{color:var(--navy)}
+.ins-col.risk .ct{color:#B45309}
+.ins-col ul{margin:0;padding:0 0 0 13px}
+.ins-col li{font-size:12.5px;line-height:1.62;color:#334155;letter-spacing:-.1px;margin-bottom:5px}
+.ins-col li:last-child{margin-bottom:0}
+.ins-note{margin-top:11px;font-size:11px;line-height:1.5;color:var(--faint);letter-spacing:-.1px}
+.ins-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px}
+.ins-actions .btn{flex:1 1 auto;padding:9px 12px;font-size:12.5px}
+.ins-loading{display:flex;align-items:center;gap:8px;margin-top:10px;padding:14px 13px;border-radius:14px;border:1px dashed #BFD3F6;background:#F7FAFF;font-size:12.5px;font-weight:600;color:var(--ink-2);line-height:1.55;letter-spacing:-.1px}
+.ins-empty{margin-top:10px;padding:14px 13px;border-radius:14px;border:1px dashed #D7DFEC;background:#FBFCFE;font-size:12.5px;line-height:1.62;color:var(--muted);letter-spacing:-.1px}
+.ins-err{display:flex;gap:8px;align-items:flex-start;margin-top:10px;padding:11px 12px;border-radius:12px;background:#FEF2F2;border:1px solid #FECACA;font-size:12.5px;line-height:1.55;color:#B91C1C}
+.ins-helper{margin:9px 0 0;font-size:11.5px;line-height:1.55;color:var(--faint);letter-spacing:-.1px}
+.ins-helper button{border:none;background:none;padding:0;font:inherit;font-weight:800;color:var(--navy);text-decoration:underline}
+.ins-form-row{display:flex;align-items:center;gap:8px;margin-top:7px;flex-wrap:wrap}
+.ins-form-msg{font-size:11.5px;line-height:1.5;color:var(--muted);letter-spacing:-.1px}
+.field .opt{font-size:10.5px;font-weight:700;color:var(--faint);background:#F1F5F9;border-radius:5px;padding:1px 6px;margin-left:4px}
+.ins-mark{font-size:11px;margin-left:4px}
+
 /* toast */
 .toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:300;background:#0F172A;color:#fff;font-size:13px;font-weight:600;letter-spacing:-.15px;padding:10px 16px;border-radius:999px;box-shadow:0 10px 28px rgba(15,23,42,.3);max-width:calc(100% - 40px);text-align:center;animation:toastIn .2s ease}
 @keyframes toastIn{from{opacity:0;transform:translate(-50%,6px)}to{opacity:1;transform:translate(-50%,0)}}
@@ -641,6 +676,14 @@ mark.hl{background:#EAF2FF;color:inherit;padding:1px 2px;border-radius:3px;-webk
           <label for="sfMemo">내 메모 · 다른 AI 요약 붙여넣기</label>
           <textarea id="sfMemo" rows="5" placeholder="ChatGPT·제미나이로 정리한 요약이나 내 생각을 붙여넣어 주세요."></textarea>
         </div>
+        <div class="field span2">
+          <label for="sfInsight">📈 투자 인사이트 <span class="opt">선택</span></label>
+          <textarea id="sfInsight" rows="6" placeholder="직접 쓰거나 붙여넣어도 되고, 아래 버튼으로 Gemini가 정리하게 할 수 있어요.&#10;[핵심 관점] / [주목 업종] / [체크포인트] / [리스크] 처럼 소제목을 붙이면 보기 좋게 나눠 보여 줘요."></textarea>
+          <div class="ins-form-row">
+            <button type="button" class="btn btn-soft btn-xs" data-act="insight-gen-form">✨ Gemini로 투자 인사이트 생성</button>
+            <span class="ins-form-msg" id="sfInsightMsg"></span>
+          </div>
+        </div>
       </div>
       <button type="button" class="btn btn-primary btn-full" data-act="save-scrap-form">스크랩 저장</button>
     </div>
@@ -702,7 +745,7 @@ mark.hl{background:#EAF2FF;color:inherit;padding:1px 2px;border-radius:3px;-webk
     <div class="sheet-body">
       <div class="set-sec">
         <label class="set-title" for="cfgApiKey">✨ Google Gemini API 키</label>
-        <p class="set-desc">용어 검색에서 없는 단어의 뜻·실생활 비유를 자동으로 만들 때 사용해요. 키는 이 기기 브라우저에만 저장돼요.</p>
+        <p class="set-desc">용어 검색에서 없는 단어의 뜻·실생활 비유를 만들고, 스크랩의 투자 인사이트를 생성할 때 사용해요. 키는 이 기기 브라우저에만 저장돼요.</p>
         <div class="inline-row">
           <input type="password" id="cfgApiKey" placeholder="AIzaSy..." autocomplete="off">
           <button type="button" class="btn btn-soft" id="btnKeyTest">연결 확인</button>
@@ -1052,6 +1095,24 @@ const NEWS = [
     date: "2026-12-17",
     time: "09:07",
     summary: "미 필라델피아 반도체지수가 5.99% 급등한 가운데 17일 국내 증시에서 삼성전자와 SK하이닉스가 동반 강세를 보이며 코스피가 상승 출발했다.",
+    investmentInsight: {
+      view: "미국 반도체 랠리가 국내 메모리 대형주로 옮겨붙은 흐름이에요. 다만 이번 상승은 실적 지표 개선보다 애플-마이크론 계약과 수출 규제 완화 기대 같은 뉴스 재료가 이끈 쪽이라, 메모리 현물가와 재고 같은 업황 지표가 뒤따르는지가 지속성을 가를 변수예요.",
+      sectors: [
+        { name: "메모리 반도체", note: "삼성전자·SK하이닉스가 미국 반도체주 움직임과 계약 뉴스에 민감하게 반응하는 대표 업종이에요. 이 기사에서는 삼성전기·SK스퀘어도 함께 올랐어요." },
+        { name: "반도체 장비·부품", note: "메모리 업체의 설비 투자 결정이 나중에 반영되는 후행 업종이라, 이번 상승만으로 실적이 바로 바뀌지는 않아요." },
+        { name: "지수 대형주", note: "삼성전자·SK하이닉스 비중이 큰 코스피는 두 종목의 방향에 지수 전체가 크게 흔들리는 구조예요." }
+      ],
+      checks: [
+        "18일 새벽 예정된 마이크론 실적 발표에서 메모리 가격·재고 가이던스가 어떻게 나오는지",
+        "외국인 반도체주 순매도 규모가 줄어드는 흐름이 이어지는지",
+        "메모리 현물가 하락이 진정되는지, 피크아웃 논쟁이 다시 커지지 않는지"
+      ],
+      risks: [
+        "계약·규제 완화라는 뉴스 재료가 소화되면 실적 확인 전까지 되돌림이 나올 수 있어요",
+        "강달러·환율 상승이 이어지면 외국인의 원화 자산 축소 압력이 커질 수 있어요",
+        "업황 고점 논쟁이 재점화되면 지수 대형주 중심으로 변동성이 커질 수 있어요"
+      ]
+    },
     neutral: [
       "16일(현지시간) 뉴욕증시에서 필라델피아 반도체지수는 5.99% 상승했다. 마이크론(7.87%), AMD(9.30%), 엔비디아(3.41%) 등 반도체주가 일제히 올랐다.",
       "애플이 마이크론과 약 85억달러(약 11조5,000억원) 규모의 미국산 메모리 반도체 구매·협력 계약을 체결했고, 미국의 대중국 반도체 수출 규제 완화 기대감도 투자심리를 받쳤다.",
@@ -1105,6 +1166,24 @@ const NEWS = [
     date: "2026-12-17",
     time: "08:56",
     summary: "하나증권과 DS투자증권은 삼성전자의 대규모 주주환원과 HBM 중심의 실적 개선을 근거로 잇따라 매수 의견과 높은 목표주가를 제시했다.",
+    investmentInsight: {
+      view: "주주환원은 번 이익을 배당·자사주 매입으로 주주에게 돌려주는 정책이고, 규모가 크면 주식을 팔려는 물량을 흡수해 주가 하단을 받치는 역할을 해요. 다만 목표주가 40만~53만원은 각 증권사가 잡은 실적 가정에서 나온 숫자라, 4분기 실적이 예상과 달라지면 함께 조정될 수 있어요.",
+      sectors: [
+        { name: "메모리 반도체", note: "삼성전자의 실적과 주주환원 재원의 원천이에요. HBM·장기 공급 계약이 변동성을 줄이는 요인으로 꼽혔어요." },
+        { name: "우선주", note: "DS투자증권은 우선주를 활용하면 10조~20조원 규모의 자사주 매입·소각이 가능하다고 봤어요. 우선주는 배당·환원 정책 뉴스에 민감하게 움직여요." },
+        { name: "파운드리·시스템LSI", note: "메모리와 달리 적자가 이어지는 부문이라, 전체 이익과 환원 여력을 깎는 요인으로 언급됐어요." }
+      ],
+      checks: [
+        "내년 1월 말 이사회에서 나올 2027년 이후 신규 주주환원 정책과 남은 재원 55조~75조원의 집행 방식",
+        "4분기 실적 발표에서 D램·낸드 평균판매가격(ASP)과 HBM 공급 계약이 확인되는지",
+        "주주환원 재원 산정 기간을 1년 단위로 바꾸는 방안이 실제로 도입되는지"
+      ],
+      risks: [
+        "스마트폰·PC 출하 부진과 연말 재고 조정으로 4분기 영업이익 전망치가 낮아졌어요(하나증권 134조→126조원)",
+        "파운드리·시스템LSI 적자 확대와 메모리 현물가 하락이 이익의 발목을 잡을 수 있어요",
+        "목표주가는 증권사 전망치일 뿐이라, 실적이 어긋나면 주가와의 간격이 빠르게 벌어질 수 있어요"
+      ]
+    },
     neutral: [
       "하나증권은 17일 삼성전자에 대해 투자의견 ‘매수’와 목표주가 40만원을 유지했다. 김록호 연구원은 올해 주주환원 규모가 100조원을 웃돌 것으로 추정되며, 이는 현재 시가총액의 약 10% 수준이라고 밝혔다.",
       "DS투자증권도 투자의견 ‘매수’, 목표주가 53만원을 유지했다. 이수림 연구원은 내년 1월 실적 발표에서 50조~70조원 규모의 잔여 주주환원 집행 방안과 차기 주주환원정책이 공개될 것으로 예상했다.",
@@ -1160,6 +1239,24 @@ const NEWS = [
     date: "2026-12-17",
     time: "09:49",
     summary: "미국의 핵심 소매판매가 예상을 웃돌며 달러가 21개월 만에 최고 수준으로 강세를 보이자 원·달러 환율도 1350원대에서 오르내렸다.",
+    investmentInsight: {
+      view: "미국 소비가 예상보다 강하면 연준의 긴축 기대가 살아나 달러가 강해지고, 그 반작용으로 원화가 약해지는 고리가 이 기사의 핵심이에요. 환율은 수입물가를 통해 물가로, 외국인 수급을 통해 증시로 번지기 때문에 환율·금리·유가를 한 묶음으로 봐야 해요.",
+      sectors: [
+        { name: "수출 대기업", note: "반도체·자동차처럼 달러로 버는 비중이 큰 기업은 원화 약세 때 원화 환산 매출이 늘어나는 효과가 있어요. 반대로 달러로 사는 부품은 비용이 커져요." },
+        { name: "항공·정유·수입 소비재", note: "달러 결제 비중이 높아 환율 상승이 곧 비용 상승으로 이어지는 업종이에요." },
+        { name: "은행·금융", note: "시장 금리가 오르면 예대마진이 개선되는 경향이 있지만, 경기 둔화로 대출 부실이 늘면 상쇄될 수 있어요." }
+      ],
+      checks: [
+        "1월 미 기준금리 인상 확률(현재 80.4%)이 FOMC를 앞두고 어떻게 움직이는지",
+        "연말 수출업체 네고(달러 매도) 물량이 소진된 뒤 환율이 1,360원 위로 올라가는지",
+        "중동 유가 급등이 이어져 물가·달러 강세를 다시 자극하는지"
+      ],
+      risks: [
+        "환율이 1,360원을 넘어서면 외국인의 원화 자산 축소 압력이 커질 수 있어요",
+        "유가와 환율이 함께 오르면 수입물가가 두 배로 밀려 국내 물가·금리 부담이 커져요",
+        "국내 기준금리(연 3.25%)와 미국 금리 격차가 벌어지면 자본 유출 압력이 다시 커질 수 있어요"
+      ]
+    },
     neutral: [
       "17일 서울 외환시장에서 원·달러 환율은 오전 9시 24분 전날 주간 종가(1350.0원)보다 1.7원 오른 1351.7원에 거래됐다. 이날 새벽 6시에는 1355.0원까지 올랐다.",
       "간밤 미국의 11월 핵심 소매판매가 전월 대비 0.7% 늘어 시장 예상(0.4%)을 웃돌면서 연준의 추가 긴축 경계가 다시 커졌다. 달러인덱스는 0.76% 오른 106.588로 21개월 만에 최고치를 기록했고, 1월 미 기준금리 인상 확률은 80.4%로 높아졌다.",
@@ -1215,6 +1312,24 @@ const NEWS = [
     date: "2026-12-16",
     time: "17:33",
     summary: "한국은행 세종 이전설이 불거진 가운데 신현송 총재가 중앙은행 독립성과 대외신인도 훼손을 우려하며 이례적으로 공개 반대 입장을 밝혔다.",
+    investmentInsight: {
+      view: "중앙은행 본점 이전 논쟁은 개별 기업 실적보다 금리·채권·환율에 영향을 주는 제도 리스크예요. 실제 이전에는 한국은행법 제7조 개정이 필요해 당장 정책이 바뀌는 사안은 아니지만, 23일 발표 내용에 따라 대외신인도 프리미엄이 흔들릴 수 있어 시장이 예민하게 반응하는 주제예요.",
+      sectors: [
+        { name: "은행·금융지주", note: "통화정책·금융결제망과 직접 연결된 업종이라 제도 변화 뉴스에 민감하게 반응해요." },
+        { name: "건설·지역 개발", note: "공공기관 이전이 실제로 추진되면 관련 부지·신도시 개발 기대가 붙는 테마성 업종이에요." },
+        { name: "국고채·채권", note: "대외신인도 논쟁은 국고채 금리와 신용 스프레드에 먼저 반영되는 경우가 많아요." }
+      ],
+      checks: [
+        "23일 정부의 2차 공공기관 지방이전 계획에 한국은행이 실제로 포함되는지",
+        "한국은행법 제7조 개정 논의가 국회에서 어떻게 다뤄지는지",
+        "국고채 금리와 외국인 채권 투자 흐름에 변화가 생기는지"
+      ],
+      risks: [
+        "정치적 논쟁이 길어지면 정책 불확실성이 오래 남아 금융시장 변동성이 커질 수 있어요",
+        "이전 기대만으로 오른 테마성 종목은 발표 내용이 어긋나면 급하게 되돌려질 수 있어요",
+        "한은 노조의 법적 대응 등 갈등이 커지면 기관 운영 차질 우려가 부각될 수 있어요"
+      ]
+    },
     neutral: [
       "신현송 한국은행 총재는 16일 오후 긴급 간부회의 뒤 내부망에 ‘직원 여러분께 드리는 글’을 올려 한국은행 본점의 지방 이전에 반대 입장을 밝혔다.",
       "신 총재는 ‘한은은 행정기관이 아니다’라며 중앙은행은 정치와 행정으로부터 독립적으로 정책을 수행한다는 신뢰를 토대로 작동한다고 강조했다. 정부 방침으로 본점을 옮기면 중앙은행 제도에 대한 대내외 신뢰와 대외신인도에 부정적 영향이 미칠 수 있다고 봤다.",
@@ -1274,6 +1389,24 @@ const NEWS = [
     date: "2026-12-16",
     time: "12:00",
     summary: "금융감독원의 올해 정기 신용위험평가 결과 구조조정이 필요한 부실징후기업이 308곳으로 1년 새 39.4% 늘었고, 부동산업이 전체 증가분의 절반을 차지했다.",
+    investmentInsight: {
+      view: "부동산 프로젝트파이낸싱(PF) 부실이 개별 기업의 신용위험으로 번지는 국면이에요. 금감원은 은행권 영향이 제한적(신용공여 0.1%, BIS 자본비율 0.03%포인트)이라고 밝혔지만, 부동산업과 대기업 부실이 함께 늘었다는 점은 고금리 장기화의 누적 효과를 보여줘요.",
+      sectors: [
+        { name: "은행", note: "대손충당금 5,738억원을 추가로 쌓아야 하지만 자본비율 영향은 작다고 금감원이 밝혔어요." },
+        { name: "건설·부동산 개발", note: "부실징후기업이 38곳에서 82곳으로 두 배 늘어난 업종으로, PF 사업장 정리 국면의 중심에 있어요." },
+        { name: "저축은행·캐피탈", note: "은행보다 부동산 PF 노출 비중이 큰 2금융권은 같은 뉴스에도 부담이 더 크게 계산돼요." }
+      ],
+      checks: [
+        "한국은행이 집계한 이자보상배율 1배 미만 기업 비율(46.3%)이 다음 분기에도 늘어나는지",
+        "워크아웃·회생절차에 들어간 기업들의 신용등급과 구조조정 진행 속도",
+        "부동산 PF 대출 연체율과 2금융권 충당금 적립 확대 여부"
+      ],
+      risks: [
+        "부실이 지역 중소 건설사로 번지면 건설업 전반의 자금 조달 비용이 올라갈 수 있어요",
+        "반도체 호황과 내수·부동산 침체의 양극화가 심해지면 업종별 실적 차이가 더 벌어져요",
+        "금리 인하가 늦어지면 한계기업의 이자 부담이 누적돼 부실 기업 수가 더 늘 수 있어요"
+      ]
+    },
     neutral: [
       "금융감독원은 16일 ‘2026년 정기 신용위험평가 결과’를 발표했다. 평가 대상 4,515개사 가운데 308개사가 부실징후기업(C·D등급)으로 선정돼 전년(221개사)보다 87개사(39.4%) 늘었다. 2009년 이후 17년 만에 가장 많은 수준이다.",
       "경영정상화 가능성이 낮아 법원 회생절차 대상이 되는 D등급은 186개사로 69개사(59.0%) 급증했고, 워크아웃 대상인 C등급은 122개사로 18개사 늘었다.",
@@ -1332,6 +1465,24 @@ const NEWS = [
     date: "2026-12-17",
     time: "05:49",
     summary: "중동 해상에서 유조선 피격이 잇따르고 미국 원유 재고가 예상과 달리 줄면서 국제유가가 3% 안팎 올랐다.",
+    investmentInsight: {
+      view: "이번 유가 급등은 수요 증가보다 지정학적 공급 충격에서 나온 움직임이라, 물가와 달러 강세를 동시에 자극하는 전형적인 조합이에요. 반대로 IEA가 본 내년 공급과잉(하루 250만 배럴) 전망처럼 기초 체력은 약해서, 실제 공급 차질이 확인되지 않으면 상승분이 되돌려질 여지도 있어요.",
+      sectors: [
+        { name: "정유", note: "원유 가격이 오르면 보유 재고의 평가이익과 정제마진이 함께 움직여요. 다만 원료 매입 시점과 판매 시점의 시차에 따라 결과가 갈려요." },
+        { name: "해운", note: "유조선 운임은 중동 리스크에 민감하게 오르고, 벌크선·컨테이너선은 연료비 부담이 커지는 쪽이에요." },
+        { name: "항공·화학", note: "항공은 유류비 비중이, 화학은 납사 원료 가격이 커서 유가 상승이 곧 비용 부담으로 이어져요." }
+      ],
+      checks: [
+        "호르무즈 해협 통항이 정상화되는지, 피격 주장이 독립적으로 확인되는지",
+        "미 에너지정보청(EIA) 주간 원유 재고가 6주 만의 감소세를 이어가는지",
+        "IEA·OPEC 월간 보고서에서 내년 수요·공급 전망이 어떻게 조정되는지"
+      ],
+      risks: [
+        "지정학 리스크가 실제 공급 차질로 확인되면 유가가 단기간에 더 크게 뛸 수 있어요",
+        "유가와 환율이 함께 오르면 국내 수입물가와 금리 부담이 겹쳐요",
+        "공급과잉 전망이 현실화되면 정유·에너지 업종의 재고 평가손실 위험이 커져요"
+      ]
+    },
     neutral: [
       "16일(현지시간) 뉴욕상업거래소에서 1월 인도분 WTI는 전 거래일보다 2.26달러(2.97%) 오른 배럴당 78.34달러, 브렌트유 2월물은 3.01달러(3.62%) 오른 86.18달러에 마감했다.",
       "이란 혁명수비대는 호르무즈 해협에서 유조선 4척이 폭발해 화재가 발생했다고 주장했고, 이라크 바스라와 사우디 인근 해상에서도 유조선 피격 소식이 이어졌다. 로이터통신은 이란 측 발표를 독립적으로 확인하지 못했다고 전했다.",
@@ -1768,7 +1919,8 @@ const ui = {
   scrapQ: "",
   vocabFilter: "전체",
   searchQ: "",
-  gemini: null
+  gemini: null,
+  scrapInsightGen: null
 };
 
 function $(id){ return document.getElementById(id); }
@@ -1965,7 +2117,7 @@ function renderScrapList(){
     const hostPath = s.url ? fmtUrlShort(s.url) : "";
     const memo = s.memo || s.summary || "";
     return '<div class="trow" data-act="open-scrap" data-id="' + s.id + '">' +
-      '<div class="t-title">' + DOC_SVG + '<div class="t-tt"><div class="t-name">' + esc(s.title) + '</div>' + (memo ? '<div class="t-memo">' + esc(memo) + '</div>' : '') + '</div></div>' +
+      '<div class="t-title">' + DOC_SVG + '<div class="t-tt"><div class="t-name">' + esc(s.title) + (s.investmentInsight ? '<span class="ins-mark" title="투자 인사이트 있음">📈</span>' : '') + '</div>' + (memo ? '<div class="t-memo">' + esc(memo) + '</div>' : '') + '</div></div>' +
       '<div class="t-date">' + fmtDot(s.date) + '</div>' +
       '<div class="t-cat">' + catChip(s.category) + '</div>' +
       (s.url
@@ -2199,6 +2351,141 @@ async function geminiLookup(){
 }
 
 /* ---------------------------------------------------------
+   투자 인사이트 — Gemini 생성
+   --------------------------------------------------------- */
+async function callGeminiJson(prompt){
+  if (!cfg.apiKey) { const e = new Error("NO_KEY"); e.noKey = true; throw e; }
+  let lastErr = null;
+  for (let i = 0; i < GEMINI_MODELS.length; i++) {
+    const model = GEMINI_MODELS[i];
+    try {
+      const res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent?key=" + encodeURIComponent(cfg.apiKey), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig: { temperature: 0.45, responseMimeType: "application/json" }
+        })
+      });
+      if (!res.ok) {
+        const t = await res.text().catch(function(){ return ""; });
+        const e = new Error("HTTP " + res.status + " " + t.slice(0, 160));
+        e.status = res.status;
+        lastErr = e;
+        if (res.status === 404) continue;
+        throw e;
+      }
+      const data = await res.json();
+      const parts = (data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts) || [];
+      const text = parts.map(function(p){ return p.text || ""; }).join("");
+      if (!text) { lastErr = new Error("응답이 비어 있어요"); continue; }
+      const clean = text.replace(/```json/gi, "").replace(/```/g, "").trim();
+      let j = null;
+      try { j = JSON.parse(clean); }
+      catch (e2) {
+        const m = clean.match(/\{[\s\S]*\}/);
+        if (m) { try { j = JSON.parse(m[0]); } catch (e3) { j = null; } }
+      }
+      if (!j) throw new Error("읽지못함");
+      return j;
+    } catch (err) {
+      lastErr = err;
+      if (err && err.status === 404) continue;
+      throw err;
+    }
+  }
+  throw lastErr || new Error("응답이 비어 있어요");
+}
+function geminiErrMsg(err){
+  const raw = (err && err.message) || "";
+  if (err && (err.noKey || raw === "NO_KEY")) return "Gemini API 키가 설정에 없어요. 설정에서 키를 먼저 넣어 주세요.";
+  if (err && err.status === 400 && /API_KEY_INVALID|API key not valid/i.test(raw)) return "Gemini API 키가 올바르지 않아요. 설정에서 키를 확인해 주세요.";
+  if (err && err.status === 429) return "요청이 너무 많아요. 잠시 후 다시 시도해 주세요.";
+  if (err && err.status === 404) return "사용할 수 있는 Gemini 모델을 찾지 못했어요.";
+  if (raw === "읽지못함") return "Gemini 응답을 읽지 못했어요. 다시 시도해 주세요.";
+  return "Gemini를 호출하지 못했어요. 네트워크와 API 키를 확인해 주세요.";
+}
+function insightPrompt(title, body){
+  const format = '{"view":"...","sectors":[{"name":"업종","note":"관련주·맥락 한 문장"}],"checks":["..."],"risks":["..."]}';
+  return "너는 한국 경제 뉴스를 초보자에게 설명하는 산업 분석 도우미야. 아래 기사를 읽고 투자 공부에 참고할 인사이트를 한국어로 정리해줘.\n\n" +
+    "기사 제목: " + title + "\n" +
+    "기사 내용:\n" + (body || "(내용 없음)") + "\n\n" +
+    "지킬 것:\n" +
+    "1) 기사에 나온 사실만 근거로 삼고, 숫자·계약·전망을 새로 만들지 마.\n" +
+    "2) 매수·매도 추천, 목표주가 제시, 수익 보장 표현은 쓰지 마.\n" +
+    "3) 확인된 사실과 해석을 구분하고 과장 없이 담담하게 써.\n" +
+    "4) view는 핵심 관점 2~3문장, sectors는 2~3개(name 업종명, note 관련주·맥락 한 문장), checks와 risks는 각각 2~3개.\n" +
+    "5) JSON만 출력해. 형식: " + format;
+}
+function scrapInsightSource(s){
+  const n = s.newsId ? newsById(s.newsId) : null;
+  const parts = [];
+  if (s.memo) parts.push("내 메모: " + s.memo);
+  if (s.summary) parts.push("기사 요약: " + s.summary);
+  if (n) {
+    if (n.neutral && n.neutral.length) parts.push("교차검증된 사실: " + n.neutral.join(" "));
+    if (n.perspectives && n.perspectives.length) {
+      parts.push("언론사 시각: " + n.perspectives.map(function(p){ return p.label + " - " + (p.points || []).join(" / "); }).join(" | "));
+    }
+  }
+  return parts.join("\n") || "(기사 본문이나 메모가 없어요. 제목만 참고해 일반적인 관점으로 정리해 주세요.)";
+}
+async function generateScrapInsight(id){
+  const s = scraps.filter(function(x){ return x.id === id; })[0];
+  if (!s) return;
+  if (!cfg.apiKey) { toast("설정에서 Gemini API 키를 먼저 넣어 주세요"); return; }
+  ui.scrapInsightGen = { id: id, loading: true, error: "" };
+  if (!$("scrapDetailModal").hidden && currentScrapId === id) renderScrapModal(id, true);
+  try {
+    const j = await callGeminiJson(insightPrompt(s.title, scrapInsightSource(s)));
+    const o = insightNormalize(j);
+    if (!o) throw new Error("읽지못함");
+    s.investmentInsight = insightToText(o);
+    s.updatedAt = Date.now();
+    touchStreak();
+    saveScraps();
+    ui.scrapInsightGen = null;
+    toast("투자 인사이트를 만들었어요 📈");
+    renderScrapUI();
+    if (!$("scrapDetailModal").hidden && currentScrapId === id) renderScrapModal(id, true);
+  } catch (err) {
+    ui.scrapInsightGen = { id: id, loading: false, error: geminiErrMsg(err) };
+    if (!$("scrapDetailModal").hidden && currentScrapId === id) renderScrapModal(id, true);
+    toast("인사이트를 만들지 못했어요");
+  }
+}
+async function generateInsightForForm(){
+  const msg = $("sfInsightMsg");
+  const title = $("sfTitle").value.trim();
+  const memo = $("sfMemo").value.trim();
+  const editId = $("scrapFormModal").dataset.editId;
+  if (!title) { toast("기사 제목을 먼저 입력해 주세요"); $("sfTitle").focus(); return; }
+  if (!cfg.apiKey) {
+    msg.style.color = "#B91C1C";
+    msg.textContent = "설정에서 Gemini API 키를 먼저 넣어 주세요.";
+    return;
+  }
+  const tmp = { id: editId || "", newsId: null, title: title, memo: memo, summary: "" };
+  if (editId) {
+    const s = scraps.filter(function(x){ return x.id === editId; })[0];
+    if (s) { tmp.newsId = s.newsId; tmp.summary = s.summary; }
+  }
+  msg.style.color = "var(--muted)";
+  msg.textContent = "Gemini가 정리하고 있어요…";
+  try {
+    const j = await callGeminiJson(insightPrompt(tmp.title, scrapInsightSource(tmp)));
+    const o = insightNormalize(j);
+    if (!o) throw new Error("읽지못함");
+    $("sfInsight").value = insightToText(o);
+    msg.style.color = "#047857";
+    msg.textContent = "초안을 채웠어요. 고친 뒤 저장하세요.";
+  } catch (err) {
+    msg.style.color = "#B91C1C";
+    msg.textContent = geminiErrMsg(err);
+  }
+}
+
+/* ---------------------------------------------------------
    기사 상세 모달
    --------------------------------------------------------- */
 const quizState = {};
@@ -2220,6 +2507,124 @@ function richText(str, ctx, articleId){
     }).join("");
     return hl ? '<mark class="hl">' + inner + '</mark>' : inner;
   }).join("");
+}
+
+/* ---------------------------------------------------------
+   투자 인사이트 — 구조체와 라벨 텍스트를 모두 받아 처리
+   [핵심 관점] / [주목 업종] / [체크포인트] / [리스크] 형식의
+   붙여넣기·생성 결과도 같은 카드로 보여 줘요.
+   --------------------------------------------------------- */
+const INS_LABEL_MAP = {
+  "핵심관점": "view", "관점": "view", "핵심포인트": "view", "요약": "view",
+  "투자인사이트": "view", "인사이트": "view", "한줄요약": "view",
+  "주목업종": "sectors", "관련업종": "sectors", "업종": "sectors", "관련주": "sectors", "섹터": "sectors",
+  "체크포인트": "checks", "확인포인트": "checks", "체크": "checks", "확인사항": "checks", "관전포인트": "checks",
+  "리스크": "risks", "위험요인": "risks", "유의사항": "risks"
+};
+function insTrimBullet(s){ return String(s == null ? "" : s).replace(/^[\s\-–—•·*]+/, "").trim(); }
+function insSplitNameNote(s){
+  const t = insTrimBullet(s);
+  let m = t.match(/^([^:：]{1,24})\s*[:：]\s*(.+)$/);
+  if (m) return { name: m[1].trim(), note: m[2].trim() };
+  m = t.match(/^(.{1,24}?)\s+[–—-]\s+(.+)$/);
+  if (m) return { name: m[1].trim(), note: m[2].trim() };
+  return { name: t, note: "" };
+}
+function insLabelOf(line){
+  const t = insTrimBullet(line);
+  if (!t) return null;
+  let body = "", rest = "";
+  const br = t.match(/^[\[【]\s*([^\]]{1,16})\s*[\]】]\s*(.*)$/);
+  if (br) { body = br[1]; rest = br[2] || ""; }
+  else {
+    const m = t.match(/^([^:：]{1,16})\s*[:：]\s*(.*)$/);
+    if (!m) return null;
+    body = m[1]; rest = m[2] || "";
+  }
+  const key = INS_LABEL_MAP[body.replace(/\s+/g, "")];
+  if (!key) return null;
+  return { key: key, rest: rest.trim() };
+}
+function insightNormalize(v){
+  const out = { view: "", sectors: [], checks: [], risks: [] };
+  if (!v) return null;
+  if (typeof v === "object") {
+    out.view = String(v.view || v.point || v.summary || "").trim();
+    const sec = Array.isArray(v.sectors) ? v.sectors : (Array.isArray(v.industries) ? v.industries : []);
+    out.sectors = sec.map(function(x){
+      if (typeof x === "string") return insSplitNameNote(x);
+      if (!x) return null;
+      return { name: String(x.name || x.sector || "").trim(), note: String(x.note || x.context || x.desc || "").trim() };
+    }).filter(function(x){ return x && (x.name || x.note); });
+    const ck = v.checks || v.checkpoints || [];
+    const rk = v.risks || v.cautions || [];
+    const toList = function(x){
+      const arr = typeof x === "string" ? x.split(/\r?\n/) : (Array.isArray(x) ? x : []);
+      return arr.map(insTrimBullet).filter(Boolean);
+    };
+    out.checks = toList(ck);
+    out.risks = toList(rk);
+    return (out.view || out.sectors.length || out.checks.length || out.risks.length) ? out : null;
+  }
+  const text = String(v).trim();
+  if (!text) return null;
+  const viewLines = [];
+  let cur = "view", labeled = false;
+  function push(k, val){
+    const t = insTrimBullet(val);
+    if (!t) return;
+    if (k === "view") { viewLines.push(t); return; }
+    if (k === "sectors") { const p = insSplitNameNote(t); if (p.name || p.note) out.sectors.push(p); return; }
+    if (k === "checks") { out.checks.push(t); return; }
+    out.risks.push(t);
+  }
+  text.split(/\r?\n/).forEach(function(raw){
+    const line = raw.trim();
+    if (!line) return;
+    const lb = insLabelOf(line);
+    if (lb) { labeled = true; cur = lb.key; if (lb.rest) push(lb.key, lb.rest); return; }
+    push(cur, line);
+  });
+  out.view = viewLines.join(labeled ? " " : "\n");
+  return (out.view || out.sectors.length || out.checks.length || out.risks.length) ? out : null;
+}
+function insightToText(v){
+  const o = insightNormalize(v);
+  if (!o) return "";
+  const L = [];
+  if (o.view) { L.push("[핵심 관점]"); L.push(o.view); }
+  if (o.sectors.length) {
+    L.push("[주목 업종]");
+    o.sectors.forEach(function(s){ L.push("- " + s.name + (s.note ? ": " + s.note : "")); });
+  }
+  if (o.checks.length) { L.push("[체크포인트]"); o.checks.forEach(function(c){ L.push("- " + c); }); }
+  if (o.risks.length) { L.push("[리스크]"); o.risks.forEach(function(r){ L.push("- " + r); }); }
+  return L.join("\n");
+}
+function insightCardHtml(ins, opts){
+  opts = opts || {};
+  const o = insightNormalize(ins);
+  if (!o) return "";
+  let h = '<div class="ins-card">';
+  if (opts.head !== false) {
+    h += '<div class="ins-head"><span>📈</span><span class="ins-title">투자 인사이트</span>' +
+      (opts.tail || '<span class="ins-badge">산업 분석 참고용</span>') + '</div>';
+  }
+  if (o.view) h += '<div class="ins-view">' + esc(o.view) + '</div>';
+  if (o.sectors.length) {
+    h += '<div class="ins-sub">주목 업종 · 관련 맥락</div><div class="ins-sectors">' +
+      o.sectors.map(function(s){
+        return '<div class="ins-sector">' + (s.name ? '<span class="nm">' + esc(s.name) + '</span>' : '') + (s.note ? '<span class="nt">' + esc(s.note) + '</span>' : '') + '</div>';
+      }).join("") + '</div>';
+  }
+  if (o.checks.length || o.risks.length) {
+    h += '<div class="ins-cols">' +
+      (o.checks.length ? '<div class="ins-col check"><div class="ct">✔ 체크포인트</div><ul>' + o.checks.map(function(c){ return '<li>' + esc(c) + '</li>'; }).join("") + '</ul></div>' : '') +
+      (o.risks.length ? '<div class="ins-col risk"><div class="ct">⚠ 리스크</div><ul>' + o.risks.map(function(r){ return '<li>' + esc(r) + '</li>'; }).join("") + '</ul></div>' : '') +
+    '</div>';
+  }
+  if (opts.note !== false) h += '<div class="ins-note">산업 구조를 이해하기 위한 참고용 정리예요. 투자 권유나 매매 추천이 아니에요.</div>';
+  return h + '</div>';
 }
 function quizHtml(q, qid, kicker){
   if (!q) return "";
@@ -2311,6 +2716,7 @@ function renderArticleModal(n, keepScroll){
 
     '<section class="sec" style="margin-top:16px">' +
       (d.background ? bgSectionHtml(n, d) : '') +
+      (n.investmentInsight ? insightCardHtml(n.investmentInsight) : '') +
       '<div class="kw-wrap">' +
         '<div class="sec-label" style="font-size:12px"><span class="sec-dot" style="height:12px"></span>핵심 키워드 <span class="sec-hint">눌러서 용어 해설 보기</span></div>' +
         '<div class="kw-actions">' + kwHtml + '</div>' +
@@ -2419,7 +2825,7 @@ function saveTermToVocab(){
   renderTermModal();
   renderVocabUI();
   if (currentArticleId && !$("detailModal").hidden) renderArticleModal(newsById(currentArticleId), true);
-  if (currentScrapId && !$("scrapDetailModal").hidden) renderScrapModal(currentScrapId);
+  if (currentScrapId && !$("scrapDetailModal").hidden) renderScrapModal(currentScrapId, true);
   renderSearch();
 }
 
@@ -2428,12 +2834,14 @@ function saveTermToVocab(){
    --------------------------------------------------------- */
 function openScrap(id){
   currentScrapId = id;
-  renderScrapModal(id);
+  renderScrapModal(id, false);
   openModal("scrapDetailModal");
 }
-function renderScrapModal(id){
+function renderScrapModal(id, keepScroll){
   const s = scraps.filter(function(x){ return x.id === id; })[0];
   if (!s) return;
+  const bodyEl = $("scrapBody");
+  const prevTop = keepScroll && bodyEl ? bodyEl.scrollTop : 0;
   $("scrapHead").innerHTML =
     '<div class="mh-chips">' + catChip(s.category) + '<span class="mh-date">' + fmtDot(s.date) + '</span></div>' +
     '<button type="button" class="icon-btn" data-act="close-modal" data-target="scrapDetailModal" aria-label="닫기">✕</button>';
@@ -2443,8 +2851,25 @@ function renderScrapModal(id){
   const art = s.newsId ? newsById(s.newsId) : null;
   const quickTerms = art ? art.terms.filter(function(t){ return !isInVocab(t.word); }) : [];
   const memo = s.memo || s.summary || "";
+  const gi = (ui.scrapInsightGen && ui.scrapInsightGen.id === s.id) ? ui.scrapInsightGen : null;
+  const hasIns = !!insightNormalize(s.investmentInsight);
+  let insHtml = "";
+  if (gi && gi.loading) {
+    insHtml = '<div class="ins-loading"><span class="spinner"></span>Gemini가 이 기사의 투자 인사이트를 정리하고 있어요…</div>';
+  } else if (gi && gi.error) {
+    insHtml = '<div class="ins-err"><span>⚠</span><span>' + esc(gi.error) + '</span></div>';
+  } else if (hasIns) {
+    insHtml = insightCardHtml(s.investmentInsight, { head: false });
+  } else {
+    insHtml = '<div class="ins-empty">아직 인사이트가 없어요. 제목과 메모를 바탕으로 Gemini가 핵심 관점·관련 업종·체크포인트·리스크를 정리해 줄 수 있어요.</div>';
+  }
+  const insBtns = '<div class="ins-actions">' +
+      '<button type="button" class="btn btn-gemini" data-act="scrap-insight-gen" data-id="' + s.id + '">✨ ' + (hasIns ? "다시 생성" : "Gemini로 투자 인사이트 생성") + '</button>' +
+      '<button type="button" class="btn btn-ghost" data-act="edit-scrap" data-id="' + s.id + '">✍️ 직접 입력·수정</button>' +
+    '</div>' +
+    (!cfg.apiKey ? '<p class="ins-helper">Gemini로 만들려면 API 키가 필요해요. <button type="button" data-act="open-settings">설정 열기</button></p>' : '');
 
-  $("scrapBody").innerHTML =
+  bodyEl.innerHTML =
     '<h2 class="sd-title">' + esc(s.title) + '</h2>' +
     '<div class="sd-actions">' +
       (s.url ? '<a class="btn btn-primary" href="' + esc(s.url) + '" target="_blank" rel="noopener">원문 열기 ↗</a>' : '') +
@@ -2455,6 +2880,12 @@ function renderScrapModal(id){
     '<section class="sec" style="margin-top:18px">' +
       '<div class="sec-label"><span class="sec-dot"></span>내 메모 · AI 요약</div>' +
       (memo ? '<div class="memo-box">' + esc(memo) + '</div>' : '<div class="memo-box empty">아직 메모가 없어요. ‘메모 수정’을 눌러 다른 AI로 정리한 요약이나 내 생각을 붙여넣어 보세요.</div>') +
+    '</section>' +
+    '<section class="sec">' +
+      '<div class="sec-label"><span class="sec-dot"></span>📈 투자 인사이트' +
+        (gi && gi.loading ? ' <span class="sec-hint">생성 중…</span>' : (hasIns ? ' <span class="sec-hint">산업 분석 참고용</span>' : '')) +
+      '</div>' +
+      insHtml + insBtns +
     '</section>' +
     '<section class="sec">' +
       '<div class="sec-label"><span class="sec-dot"></span>연결된 단어 <span class="sec-hint">' + linked.length + '개</span></div>' +
@@ -2473,6 +2904,7 @@ function renderScrapModal(id){
         : '') +
       '<button type="button" class="btn btn-soft btn-full" style="margin-top:13px" data-act="open-word-from-scrap" data-id="' + s.id + '">＋ 모르는 단어 추가</button>' +
     '</section>';
+  if (prevTop) bodyEl.scrollTop = prevTop;
 }
 
 /* ---------------------------------------------------------
@@ -2491,6 +2923,9 @@ function openScrapForm(editId){
     sfDate.value = s.date || todayStr();
     $("sfCat").value = s.category || "거시경제";
     $("sfMemo").value = s.memo || "";
+    $("sfInsight").value = s.investmentInsight ? insightToText(s.investmentInsight) : "";
+    $("sfInsightMsg").textContent = "";
+    $("sfInsightMsg").style.color = "";
     sfDate.closest(".field").style.display = "none";
     $("sfCat").closest(".field").style.display = "none";
     $("sfTitle").closest(".field").style.display = "none";
@@ -2503,6 +2938,9 @@ function openScrapForm(editId){
     sfDate.value = todayStr();
     $("sfCat").value = "거시경제";
     $("sfMemo").value = "";
+    $("sfInsight").value = "";
+    $("sfInsightMsg").textContent = "";
+    $("sfInsightMsg").style.color = "";
     sfDate.closest(".field").style.display = "";
     $("sfCat").closest(".field").style.display = "";
     $("sfTitle").closest(".field").style.display = "";
@@ -2516,16 +2954,18 @@ function saveScrapForm(){
   const modal = $("scrapFormModal");
   const editId = modal.dataset.editId;
   const memo = $("sfMemo").value.trim();
+  const insight = $("sfInsight").value.trim();
   if (editId) {
     const s = scraps.filter(function(x){ return x.id === editId; })[0];
     if (!s) return;
     s.memo = memo;
+    s.investmentInsight = insight;
     s.updatedAt = Date.now();
     saveScraps();
     closeModal("scrapFormModal");
     toast("메모를 저장했어요");
     renderScrapUI();
-    if (!$("scrapDetailModal").hidden) renderScrapModal(editId);
+    if (!$("scrapDetailModal").hidden) renderScrapModal(editId, true);
     return;
   }
   const title = $("sfTitle").value.trim();
@@ -2536,7 +2976,7 @@ function saveScrapForm(){
   const sc = {
     id: uid("sc"), newsId: null, title: title, url: url,
     date: $("sfDate").value || todayStr(), category: $("sfCat").value || "거시경제",
-    memo: memo, summary: "", createdAt: now, updatedAt: now
+    memo: memo, investmentInsight: insight, summary: "", createdAt: now, updatedAt: now
   };
   scraps.unshift(sc);
   touchStreak();
@@ -2628,7 +3068,7 @@ function saveWordForm(){
   wfEditId = null;
   renderVocabUI();
   renderSearch();
-  if (!$("scrapDetailModal").hidden && currentScrapId) renderScrapModal(currentScrapId);
+  if (!$("scrapDetailModal").hidden && currentScrapId) renderScrapModal(currentScrapId, true);
   if (!$("detailModal").hidden && currentArticleId) renderArticleModal(newsById(currentArticleId), true);
 }
 function deleteVocab(id){
@@ -3071,6 +3511,8 @@ document.addEventListener("click", function(e){
   if (act === "open-scrap-form") { openScrapForm(null); return; }
   if (act === "edit-scrap") { openScrapForm(el.dataset.id); return; }
   if (act === "save-scrap-form") { saveScrapForm(); return; }
+  if (act === "scrap-insight-gen") { generateScrapInsight(el.dataset.id); return; }
+  if (act === "insight-gen-form") { generateInsightForForm(); return; }
   if (act === "delete-scrap") { deleteScrap(el.dataset.id); return; }
   if (act === "open-word-from-scrap") {
     const s = scraps.filter(function(x){ return x.id === el.dataset.id; })[0];
@@ -3178,6 +3620,7 @@ $("btnSaveSettings").addEventListener("click", function(){
   renderSyncUI();
   if (syncOn() && cfg.autoSync) scheduleAutoSync();
   renderSearch();
+  if (!$("scrapDetailModal").hidden && currentScrapId) renderScrapModal(currentScrapId, true);
 });
 $("btnExport").addEventListener("click", exportData);
 $("btnImport").addEventListener("click", function(){ $("importFile").click(); });
