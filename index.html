@@ -2080,10 +2080,39 @@ function toast(msg){
 
 /* ---------- modal stack ---------- */
 const modalStack = [];
+function resetModalScroll(m){
+  if (!m) return;
+  const targets = [m];
+  const inner = m.querySelectorAll(".sheet-body, .sheet");
+  for (let i = 0; i < inner.length; i++) targets.push(inner[i]);
+  targets.forEach(function(el){
+    if (!el) return;
+    el.scrollTop = 0;
+    el.scrollLeft = 0;
+  });
+}
+function rafOnce(cb){
+  if (typeof window !== "undefined" && window.requestAnimationFrame) {
+    window.requestAnimationFrame(cb);
+  } else {
+    setTimeout(cb, 16);
+  }
+}
+function settleModalScroll(m){
+  resetModalScroll(m);
+  rafOnce(function(){
+    resetModalScroll(m);
+    rafOnce(function(){ resetModalScroll(m); });
+  });
+  setTimeout(function(){ resetModalScroll(m); }, 80);
+}
 function openModal(id){
   const m = $(id);
   if (!m) return;
+  const wasClosed = !!m.hidden;
   m.hidden = false;
+  /* 새로 열 때는 항상 맨 위에서 시작 (모바일 사파리가 이전 스크롤 위치를 복원하는 것 방지) */
+  if (wasClosed) settleModalScroll(m);
   if (modalStack.indexOf(id) < 0) modalStack.push(id);
   document.body.classList.add("modal-open");
 }
