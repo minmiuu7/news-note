@@ -1,0 +1,3212 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#F5F7FB">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="뉴스노트">
+<meta name="application-name" content="뉴스노트">
+<meta name="description" content="매일 뉴스로 배우는 시사·경제 — 뉴스 스크랩과 경제 용어 단어장, 뉴스노트">
+<meta property="og:title" content="뉴스노트">
+<meta property="og:description" content="매일 뉴스로 배우는 시사·경제 — 뉴스 스크랩과 경제 용어 단어장">
+<meta property="og:type" content="website">
+<title>뉴스노트</title>
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=1">
+<link rel="icon" type="image/svg+xml" href="icon.svg?v=1">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=1">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=1">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --bg:#F5F7FB;
+  --paper:#FFFFFF;
+  --ink:#0F172A;
+  --ink-2:#334155;
+  --muted:#64748B;
+  --faint:#94A3B8;
+  --line:#E2E8F0;
+  --line-soft:#EEF2F7;
+  --navy:#1E3A8A;
+  --navy-deep:#172554;
+  --blue:#2563EB;
+  --blue-wash:#EEF4FF;
+  --blue-edge:#D6E3FB;
+  --amber:#F59E0B;
+  --green:#047857;
+  --green-wash:#E7F7EF;
+  --red:#DC2626;
+  --shadow-sm:0 1px 2px rgba(15,23,42,.05);
+  --shadow:0 8px 28px rgba(15,23,42,.07);
+  --r-lg:20px;
+  --r-md:14px;
+  --top-h:56px;
+  --sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",system-ui,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:var(--sans);
+  background:var(--bg);
+  color:var(--ink);
+  font-size:15px;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+}
+body.modal-open{overflow:hidden}
+button{font-family:inherit;cursor:pointer}
+a{color:inherit}
+input,select,textarea{font-family:inherit;font-size:16px}
+[hidden]{display:none !important}
+::selection{background:#CFE0FF}
+
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.9);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line-soft)}
+.topbar-in{max-width:1040px;margin:0 auto;height:var(--top-h);padding:0 18px;display:flex;align-items:center;gap:8px}
+.brand{display:inline-flex;align-items:center;gap:8px;border:none;background:none;padding:4px 2px;margin-left:-2px}
+.brand-mark{width:28px;height:28px;border-radius:9px;background:var(--navy);display:inline-flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(30,58,138,.25);flex:0 0 auto}
+.brand-name{font-size:18px;font-weight:800;letter-spacing:-.5px;color:var(--navy-deep)}
+.streak{display:inline-flex;align-items:center;gap:3px;margin-left:4px;padding:4px 9px;border-radius:999px;background:#FFF5E6;color:#B45309;font-size:11.5px;font-weight:700;letter-spacing:-.1px;white-space:nowrap}
+.top-spacer{flex:1}
+.sync-mini{display:inline-flex;align-items:center;gap:5px;border:none;background:#F1F5F9;border-radius:999px;padding:5px 9px;font-size:11px;font-weight:700;color:#475569;white-space:nowrap}
+.sync-dot{width:7px;height:7px;border-radius:50%;background:#22C55E;display:inline-block}
+.sync-dot:not(.ok){background:#EF4444}
+.icon-btn{width:38px;height:38px;border-radius:50%;border:none;background:transparent;color:#475569;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;transition:background .15s}
+.icon-btn:hover{background:#F1F5F9}
+
+/* ---------- category bar ---------- */
+.catbar{position:sticky;top:var(--top-h);z-index:50;background:rgba(245,247,251,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.catbar-in{max-width:1040px;margin:0 auto;padding:10px 18px 8px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
+.catbar-in::-webkit-scrollbar{display:none}
+.cat-btn{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:#475569;font-size:13px;font-weight:700;letter-spacing:-.2px;padding:8px 14px;border-radius:999px;white-space:nowrap;transition:all .15s}
+.cat-btn:hover{border-color:#CBD5E1;color:var(--ink)}
+.cat-btn.active{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 3px 10px rgba(30,58,138,.22)}
+
+/* ---------- layout ---------- */
+.wrap{max-width:1040px;margin:0 auto;padding:14px 18px 132px}
+.pane{animation:paneIn .18s ease}
+@keyframes paneIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:6px 2px 14px}
+.page-head h1{margin:0;font-size:22px;font-weight:800;letter-spacing:-.6px;color:var(--ink);line-height:1.3}
+.page-sub{margin:3px 0 0;font-size:12.5px;color:var(--muted);letter-spacing:-.1px}
+.head-actions{display:flex;gap:8px;flex-wrap:wrap}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid transparent;border-radius:12px;padding:10px 14px;font-size:13.5px;font-weight:700;line-height:1.2;letter-spacing:-.2px;text-decoration:none;white-space:nowrap;transition:background .15s,border-color .15s,box-shadow .15s}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--navy);color:#fff;box-shadow:0 2px 8px rgba(30,58,138,.22)}
+.btn-primary:hover{background:#1B3377}
+.btn-soft{background:var(--blue-wash);color:var(--navy);border-color:var(--blue-edge)}
+.btn-soft:hover{background:#E1ECFF}
+.btn-ghost{background:#fff;color:var(--ink-2);border-color:var(--line)}
+.btn-ghost:hover{background:#F8FAFC}
+.btn-danger{background:#fff;color:var(--red);border-color:#FECACA}
+.btn-danger:hover{background:#FEF2F2}
+.btn-gemini{background:linear-gradient(135deg,#1E3A8A,#2563EB);color:#fff;box-shadow:0 4px 14px rgba(37,99,235,.25);padding:11px 18px;font-size:14px}
+.btn-full{width:100%}
+.btn-xs{padding:6px 10px;font-size:12px;border-radius:9px}
+
+/* ---------- chips ---------- */
+.cat-chip{display:inline-flex;align-items:center;font-size:11px;font-weight:700;letter-spacing:-.1px;line-height:1.5;padding:3px 8px;border-radius:6px;white-space:nowrap}
+.c-macro{background:#E8F1FF;color:#1E40AF}
+.c-corp{background:#EEF0FF;color:#4338CA}
+.c-market{background:#E3F6EF;color:#0F766E}
+.c-estate{background:#FFF2DF;color:#B45309}
+.c-global{background:#F2EBFF;color:#6D28D9}
+.vbadge{display:inline-flex;align-items:center;gap:3px;font-size:10.5px;font-weight:700;color:#1E40AF;background:var(--blue-wash);border:1px solid #E0EAFD;border-radius:999px;padding:2px 7px;white-space:nowrap;letter-spacing:-.15px}
+
+/* ---------- feed ---------- */
+.feed-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow)}
+.feed-item{display:grid;grid-template-columns:24px minmax(0,1fr) 34px;column-gap:11px;align-items:start;padding:18px 16px 17px;border-bottom:1px solid var(--line-soft);cursor:pointer;transition:background .15s}
+.feed-item:last-child{border-bottom:none}
+.feed-item:hover{background:#FAFBFE}
+.fi-num{font-size:17px;font-weight:800;color:var(--blue);line-height:1.42;letter-spacing:-.3px}
+.fi-title{margin:0;font-size:16.5px;font-weight:700;line-height:1.42;letter-spacing:-.3px;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.fi-sum{margin:6px 0 0;font-size:13px;line-height:1.5;color:var(--muted);letter-spacing:-.1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fi-meta{display:flex;align-items:center;flex-wrap:wrap;gap:5px 6px;margin-top:10px}
+.fi-meta .cat-chip{font-size:10.5px;padding:2px 6px}
+.fi-date{font-size:11px;font-weight:600;color:var(--faint);font-variant-numeric:tabular-nums;white-space:nowrap}
+.star-btn{align-self:start;justify-self:end;width:34px;height:34px;margin:-5px -5px 0 0;border-radius:50%;border:none;background:transparent;color:#CBD5E1;display:inline-flex;align-items:center;justify-content:center;transition:background .15s,color .15s}
+.star-btn:hover{background:#F1F5F9;color:#F59E0B}
+.star-btn.on{color:var(--amber)}
+
+/* ---------- scrap tab ---------- */
+.tools{margin-bottom:12px}
+.searchbox{position:relative}
+.searchbox > svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--faint);pointer-events:none}
+.searchbox input{width:100%;height:46px;border-radius:14px;border:1px solid var(--line);background:#fff;padding:0 14px 0 42px;font-size:16px;color:var(--ink);outline:none;transition:border-color .15s,box-shadow .15s;-webkit-appearance:none;appearance:none}
+.searchbox input::placeholder{color:var(--faint);font-size:14.5px}
+.searchbox input:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+.fchips{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding:2px 0 2px;margin-top:10px}
+.fchips::-webkit-scrollbar{display:none}
+.fchip{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--muted);font-size:12.5px;font-weight:700;letter-spacing:-.15px;padding:7px 12px;border-radius:999px;white-space:nowrap;transition:all .15s}
+.fchip .cnt{font-size:11px;font-weight:700;opacity:.65;margin-left:3px}
+.fchip.active{background:var(--navy);border-color:var(--navy);color:#fff}
+.tablecard{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow)}
+.thead{display:grid;grid-template-columns:minmax(0,1fr) 118px 104px 170px 36px;column-gap:12px;align-items:center;padding:11px 16px;background:#F8FAFC;border-bottom:1px solid var(--line);font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:.1px}
+.trow{display:grid;grid-template-columns:minmax(0,1fr) 118px 104px 170px 36px;grid-template-areas:"title date cat url more";column-gap:12px;align-items:center;padding:13px 16px;border-bottom:1px solid var(--line-soft);cursor:pointer;transition:background .15s}
+.trow:last-child{border-bottom:none}
+.trow:hover{background:#FAFBFE}
+.t-title{grid-area:title;min-width:0;display:flex;gap:8px;align-items:flex-start}
+.t-doc{color:#94A3B8;flex:0 0 auto;margin-top:2px}
+.t-tt{min-width:0;flex:1}
+.t-name{font-size:14.5px;font-weight:700;color:var(--ink);letter-spacing:-.25px;line-height:1.42;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.t-memo{margin-top:3px;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.1px}
+.t-date{grid-area:date;font-size:12px;color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.t-cat{grid-area:cat;justify-self:start}
+.t-url{grid-area:url;min-width:0;font-size:12px;color:var(--blue);font-weight:600;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.t-url:hover{text-decoration:underline}
+.t-url.empty{color:var(--faint);font-weight:500}
+.t-more{grid-area:more;justify-self:end}
+.t-star{width:32px;height:32px;border-radius:50%;border:none;background:transparent;color:var(--amber);display:inline-flex;align-items:center;justify-content:center}
+.t-star:hover{background:#FFF7E6}
+.empty-state{padding:46px 18px 42px;text-align:center}
+.empty-ico{font-size:34px;line-height:1}
+.empty-title{margin-top:10px;font-size:15px;font-weight:700;color:var(--ink)}
+.empty-sub{margin-top:5px;font-size:12.5px;color:var(--muted)}
+.empty-state .btn{margin-top:16px}
+
+/* ---------- vocab tab ---------- */
+.vgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.vcard{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px 16px 13px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column}
+.vcard.mem{border-color:#D4EFE0;background:linear-gradient(180deg,#FBFEFC 0%,#fff 60%)}
+.vhead{display:flex;align-items:flex-start;gap:8px}
+.vword{font-size:19px;font-weight:800;letter-spacing:-.4px;color:var(--ink);line-height:1.3}
+.vsub{margin-top:2px;font-size:11.5px;font-weight:600;color:var(--faint);letter-spacing:0}
+.vstatus{margin-left:auto;flex:0 0 auto;border:1px solid transparent;border-radius:999px;padding:5px 10px;font-size:11.5px;font-weight:700;letter-spacing:-.1px;white-space:nowrap;transition:all .15s}
+.vstatus.learning{background:var(--blue-wash);color:var(--navy);border-color:var(--blue-edge)}
+.vstatus.learning::before{content:"● ";font-size:8px;vertical-align:1px}
+.vstatus.mem{background:var(--green-wash);color:var(--green);border-color:#C9EBD9}
+.vmean{margin-top:11px;font-size:14.5px;font-weight:600;line-height:1.58;color:#1E293B;letter-spacing:-.15px}
+.van{margin-top:10px;padding:11px 12px;border-radius:12px;background:#F5F8FF;border:1px solid #E2EBFB;font-size:13.5px;line-height:1.65;color:var(--ink-2);letter-spacing:-.1px}
+.van .vlabel{display:block;font-size:10.5px;font-weight:800;color:var(--navy);letter-spacing:.2px;margin-bottom:3px}
+.vctx{margin-top:10px;font-size:12.5px;line-height:1.6;color:var(--muted);padding-left:10px;border-left:2px solid #CBD5E1;letter-spacing:-.1px}
+.vctx .vlabel{display:block;font-size:10.5px;font-weight:800;color:var(--faint);letter-spacing:.2px;margin-bottom:2px}
+.vfoot{margin-top:auto;padding-top:12px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.vlink{font-size:11.5px;font-weight:700;color:var(--blue);background:none;border:none;padding:2px 0;letter-spacing:-.1px}
+.vlink:hover{text-decoration:underline}
+.vfoot-actions{display:flex;gap:2px;margin-left:auto}
+.mini-btn{border:none;background:none;font-size:11.5px;font-weight:600;color:var(--faint);padding:5px 6px;border-radius:8px}
+.mini-btn:hover{background:#F1F5F9;color:var(--ink-2)}
+.mini-btn.danger:hover{color:var(--red);background:#FEF2F2}
+
+/* ---------- search tab ---------- */
+.search-stick{position:sticky;top:var(--top-h);z-index:40;background:rgba(245,247,251,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:4px 0 10px}
+.searchbox.big input{height:52px;border-radius:16px;font-size:16px;box-shadow:var(--shadow-sm)}
+.res-head{display:flex;align-items:center;gap:6px;margin:16px 2px 8px;font-size:12.5px;font-weight:800;color:var(--ink-2);letter-spacing:-.1px}
+.res-head .n{font-weight:700;color:var(--faint);font-size:11.5px}
+.dict-list{background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow-sm)}
+.dict-row{display:flex;align-items:baseline;gap:10px;width:100%;text-align:left;border:none;background:none;padding:12px 14px;border-bottom:1px solid var(--line-soft);transition:background .15s}
+.dict-row:last-child{border-bottom:none}
+.dict-row:hover{background:#FAFBFE}
+.dr-word{flex:0 0 auto;font-size:13.5px;font-weight:800;color:var(--ink);letter-spacing:-.2px;max-width:46%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dr-mean{flex:1;min-width:0;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dr-tag{flex:0 0 auto;font-size:10.5px;font-weight:700;color:var(--navy);background:var(--blue-wash);border-radius:5px;padding:1px 5px}
+.dcard{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 15px;margin-bottom:10px;box-shadow:var(--shadow-sm)}
+.dhead{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.dword{font-size:17px;font-weight:800;letter-spacing:-.3px;color:var(--ink)}
+.dsub{font-size:11.5px;font-weight:600;color:var(--faint)}
+.src-pill{font-size:10.5px;font-weight:700;border-radius:999px;padding:2px 7px;white-space:nowrap}
+.src-pill.mine{background:var(--green-wash);color:var(--green)}
+.src-pill.dict{background:#F1F5F9;color:#64748B}
+.src-pill.ai{background:#EEF4FF;color:var(--navy)}
+.dsave{margin-left:auto}
+.saved-tag{font-size:11.5px;font-weight:700;color:var(--green);white-space:nowrap}
+.dblock{margin-top:10px}
+.dlabel{font-size:10.5px;font-weight:800;letter-spacing:.2px;color:var(--navy);margin-bottom:3px}
+.dmean{font-size:14.5px;font-weight:600;line-height:1.58;color:#1E293B;letter-spacing:-.15px}
+.dan{margin-top:9px;padding:10px 12px;border-radius:12px;background:#F5F8FF;border:1px solid #E2EBFB;font-size:13.5px;line-height:1.65;color:var(--ink-2)}
+.dan .dlabel{color:var(--navy)}
+.gemini-wrap{margin-top:14px}
+.gemini-box{border:1px dashed #BFD3F6;background:#F7FAFF;border-radius:18px;padding:18px 16px;text-align:center}
+.g-note{font-size:13px;line-height:1.6;color:var(--ink-2);margin-bottom:12px}
+.g-note2{margin-top:8px;font-size:11px;color:var(--faint)}
+.g-btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.g-loading{display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;font-weight:600;color:var(--ink-2);padding:6px 0}
+.spinner{width:15px;height:15px;border-radius:50%;border:2px solid #BFD3F6;border-top-color:var(--navy);display:inline-block;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.g-err{font-size:12.5px;color:#B91C1C;line-height:1.55;margin-bottom:8px}
+.gcard{text-align:left;background:#fff;border:1px solid var(--blue-edge);border-radius:16px;padding:14px 15px;box-shadow:var(--shadow-sm)}
+.gcard .dhead{margin-bottom:2px}
+.gcard .save-line{margin-top:12px;display:flex;justify-content:flex-end}
+
+/* ---------- tab bar ---------- */
+.tabbar{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(560px,calc(100% - 24px));z-index:80;display:grid;grid-template-columns:repeat(4,1fr);gap:2px;padding:6px;border-radius:24px;background:rgba(255,255,255,.95);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(226,232,240,.95);box-shadow:0 10px 34px rgba(15,23,42,.16),0 2px 6px rgba(15,23,42,.06)}
+.tb-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:none;background:transparent;border-radius:18px;padding:7px 2px 6px;color:#7C8AA0;transition:background .15s,color .15s}
+.tb-ico{font-size:19px;line-height:1.15;filter:grayscale(1);opacity:.75}
+.tb-label{font-size:10.5px;font-weight:700;letter-spacing:-.2px;white-space:nowrap}
+.tb-btn.active{background:var(--blue-wash);color:var(--navy)}
+.tb-btn.active .tb-ico{filter:none;opacity:1}
+.tb-btn:hover{background:#F8FAFC}
+.tb-btn.active:hover{background:var(--blue-wash)}
+
+/* ---------- modals ---------- */
+.modal-backdrop{position:fixed;inset:0;z-index:100;background:rgba(15,23,42,.48);display:flex;align-items:flex-end;justify-content:center;backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+.modal-backdrop.lv2{z-index:120}
+.sheet{width:100%;max-width:760px;max-height:92vh;background:#fff;border-radius:24px 24px 0 0;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 -10px 44px rgba(15,23,42,.22);animation:sheetUp .22s cubic-bezier(.2,.8,.3,1)}
+.sheet-sm{max-width:440px}
+.sheet-md{max-width:560px}
+@keyframes sheetUp{from{transform:translateY(26px);opacity:.5}to{transform:none;opacity:1}}
+.sheet-grip{flex:0 0 auto;width:42px;height:4px;border-radius:99px;background:#CBD5E1;margin:9px auto 2px}
+.sheet-head{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:10px 18px 10px 20px;border-bottom:1px solid var(--line-soft)}
+.sheet-head h2{margin:0;font-size:17px;font-weight:800;letter-spacing:-.4px}
+.sheet-head .mh-chips{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;flex:1}
+.mh-date{font-size:12px;font-weight:600;color:var(--faint);font-variant-numeric:tabular-nums}
+.sheet-head .icon-btn{margin-left:auto;background:#F1F5F9}
+.sheet-body{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px 20px 26px}
+
+/* article detail */
+.detail-title{margin:2px 0 0;font-size:21px;font-weight:800;line-height:1.36;letter-spacing:-.55px;color:var(--ink)}
+.detail-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.btn-starred{background:#FFF7E6;color:#B45309;border-color:#F8DFAE}
+.btn-starred:hover{background:#FFEFD0}
+.sec{margin-top:24px}
+.sec-label{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;letter-spacing:-.2px;color:var(--navy-deep)}
+.sec-dot{width:4px;height:14px;border-radius:99px;background:var(--navy);display:inline-block;flex:0 0 auto}
+.sec-hint{margin-left:auto;font-size:11px;font-weight:600;color:var(--faint)}
+.sec-desc{margin:5px 0 0;font-size:11.5px;color:var(--faint);letter-spacing:-.1px}
+.sum-list{list-style:none;margin:11px 0 0;padding:0}
+.sum-list li{position:relative;padding-left:14px;margin-bottom:8px;font-size:14.5px;line-height:1.72;color:#334155;letter-spacing:-.15px}
+.sum-list li:last-child{margin-bottom:0}
+.sum-list li::before{content:"";position:absolute;left:2px;top:9px;width:5px;height:5px;border-radius:50%;background:var(--blue)}
+.persp-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:11px}
+.pcard{border-radius:16px;padding:13px 14px 12px;border:1px solid var(--line)}
+.pcard .p-label{font-size:12px;font-weight:800;letter-spacing:-.1px;display:flex;align-items:center;gap:5px}
+.pcard ul{margin:8px 0 0;padding:0 0 0 14px}
+.pcard li{font-size:13px;line-height:1.62;margin-bottom:6px;color:#334155;letter-spacing:-.1px}
+.pcard li::marker{font-size:10px}
+.p-src{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.p-src a{font-size:10.5px;font-weight:700;text-decoration:none;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.75);border:1px solid rgba(15,23,42,.08);color:#334155;white-space:nowrap}
+.p-src a:hover{border-color:var(--navy);color:var(--navy)}
+.p-pos{background:#EFFAF3;border-color:#CBEBD9}
+.p-pos .p-label{color:#15803D}
+.p-caution{background:#FFF8EC;border-color:#F5E1BC}
+.p-caution .p-label{color:#B45309}
+.p-neutral{background:#F4F8FF;border-color:#D9E5FC}
+.p-neutral .p-label{color:var(--navy)}
+.term-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}
+.term-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid #DDE5F0;background:#F8FAFC;border-radius:999px;padding:7px 11px 7px 13px;font-size:13px;font-weight:700;color:#1E293B;letter-spacing:-.2px;transition:all .15s}
+.term-chip:hover{border-color:var(--navy);background:var(--blue-wash)}
+.term-chip .tc-ico{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:50%;background:#fff;border:1px solid #D5DFEC;font-size:10.5px;font-weight:800;color:var(--navy);line-height:1}
+.term-chip.saved{border-color:#BFE3D0;background:var(--green-wash);color:#065F46}
+.term-chip.saved .tc-ico{border-color:#A9DDC0;color:var(--green)}
+.src-list{margin-top:10px;border-top:1px solid var(--line-soft)}
+.src-row{display:flex;align-items:flex-start;gap:9px;padding:11px 2px;border-bottom:1px solid var(--line-soft);text-decoration:none}
+.src-row:hover .src-title{text-decoration:underline;color:var(--navy)}
+.src-media{flex:0 0 auto;font-size:10.5px;font-weight:800;color:var(--navy);background:var(--blue-wash);border-radius:6px;padding:2px 7px;margin-top:1px;white-space:nowrap}
+.src-title{flex:1;min-width:0;font-size:13px;font-weight:600;line-height:1.5;color:var(--ink-2);letter-spacing:-.1px}
+.src-arrow{flex:0 0 auto;font-size:12px;color:var(--faint);margin-top:2px}
+.src-row:hover .src-arrow{color:var(--navy)}
+
+/* term modal */
+.term-top{display:flex;align-items:flex-start;gap:8px}
+.term-word{font-size:24px;font-weight:800;letter-spacing:-.5px;color:var(--ink);line-height:1.28}
+.term-sub{margin-top:3px;font-size:12px;font-weight:600;color:var(--faint)}
+.tsec{margin-top:16px}
+.tlabel{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;letter-spacing:.2px;color:var(--navy);margin-bottom:5px}
+.tmean{font-size:16px;font-weight:700;line-height:1.55;color:var(--ink);letter-spacing:-.25px}
+.tan{padding:12px 13px;border-radius:14px;background:#F5F8FF;border:1px solid #E1EBFB;font-size:14px;line-height:1.72;color:#334155;letter-spacing:-.15px}
+.tctx{padding:2px 0 2px 12px;border-left:3px solid #CBD5E1;font-size:13px;line-height:1.65;color:var(--muted);letter-spacing:-.1px}
+.tmodal-actions{display:flex;gap:8px;margin-top:20px}
+.tmodal-actions .btn{flex:1}
+
+/* scrap detail */
+.sd-title{margin:2px 0 0;font-size:20px;font-weight:800;line-height:1.38;letter-spacing:-.45px}
+.sd-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+.sd-url{display:flex;align-items:center;gap:6px;margin-top:12px;padding:9px 11px;border-radius:11px;background:#F8FAFC;border:1px solid var(--line-soft);font-size:12px;color:var(--muted);min-width:0}
+.sd-url a{color:var(--blue);font-weight:600;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sd-url a:hover{text-decoration:underline}
+.memo-box{margin-top:10px;padding:13px 14px;border-radius:14px;background:#FBFCFE;border:1px solid var(--line);font-size:14px;line-height:1.72;color:#334155;white-space:pre-wrap;letter-spacing:-.15px}
+.memo-box.empty{color:var(--faint);font-size:13px}
+.linked-list{margin-top:10px;display:flex;flex-direction:column;gap:8px}
+.linked-item{display:flex;align-items:flex-start;gap:8px;padding:10px 12px;border-radius:13px;border:1px solid var(--line);background:#fff}
+.linked-word{font-size:13.5px;font-weight:800;letter-spacing:-.2px;color:var(--ink)}
+.linked-mean{margin-top:2px;font-size:12px;color:var(--muted);line-height:1.5}
+.linked-status{margin-left:auto;flex:0 0 auto;font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:999px;white-space:nowrap}
+.linked-status.learning{background:var(--blue-wash);color:var(--navy)}
+.linked-status.mem{background:var(--green-wash);color:var(--green)}
+
+/* forms */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.field{display:flex;flex-direction:column;min-width:0}
+.field.span2{grid-column:1/-1}
+.field label{font-size:12px;font-weight:700;color:#475569;margin-bottom:6px;letter-spacing:-.1px}
+.field .req{color:var(--red)}
+.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:12px;background:#fff;padding:11px 12px;font-size:16px;color:var(--ink);outline:none;transition:border-color .15s,box-shadow .15s;-webkit-appearance:none;appearance:none}
+.field textarea{resize:vertical;line-height:1.6;min-height:48px}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+.field input::placeholder,.field textarea::placeholder{color:var(--faint);font-size:14.5px}
+.field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:34px}
+.form-hint{margin:-4px 0 14px;font-size:11.5px;color:var(--faint);line-height:1.5}
+
+/* settings */
+.set-sec{margin-bottom:16px}
+.set-title{font-size:13px;font-weight:800;color:var(--ink);letter-spacing:-.2px;margin-bottom:5px}
+.set-desc{margin:0 0 9px;font-size:11.5px;line-height:1.55;color:var(--muted);letter-spacing:-.1px}
+.set-desc code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;background:#F1F5F9;border-radius:5px;padding:1px 5px;color:#334155}
+.set-sec input[type=text],.set-sec input[type=password]{width:100%;height:44px;border:1px solid var(--line);border-radius:12px;padding:0 12px;font-size:16px;outline:none;background:#fff;color:var(--ink);margin-bottom:7px}
+.set-sec input[type=text]:focus,.set-sec input[type=password]:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+.set-sec input::placeholder{color:var(--faint);font-size:13.5px}
+.inline-row{display:flex;gap:7px;align-items:center}
+.inline-row input{flex:1;min-width:0;margin-bottom:0 !important}
+.set-msg{margin:7px 0 0;font-size:11.5px;line-height:1.5;color:var(--muted)}
+.sync-card{padding:13px 13px 12px;border:1px solid var(--line);border-radius:16px;background:#F9FAFD}
+.check-row{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--ink-2);margin:2px 0 2px;cursor:pointer}
+.check-row input{width:18px;height:18px;accent-color:var(--navy);margin:0;flex:0 0 auto}
+
+/* flashcard */
+.flash-wrap{padding:4px 2px 2px}
+.flash-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.flash-prog{font-size:12px;font-weight:800;color:var(--navy);background:var(--blue-wash);padding:4px 10px;border-radius:999px;font-variant-numeric:tabular-nums}
+.flash-bar{height:5px;border-radius:99px;background:#E8EEF7;overflow:hidden;margin-bottom:16px}
+.flash-bar > i{display:block;height:100%;background:linear-gradient(90deg,#1E3A8A,#3B82F6);border-radius:99px;transition:width .25s ease}
+.flash-card{border:1px solid var(--line);border-radius:20px;background:linear-gradient(180deg,#FAFBFE 0%,#fff 55%);padding:24px 18px 20px;text-align:center;min-height:280px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.flash-word{font-size:30px;font-weight:800;letter-spacing:-.7px;color:var(--navy-deep);line-height:1.25}
+.flash-sub{margin-top:5px;font-size:12.5px;font-weight:600;color:var(--faint)}
+.flash-hidden{margin-top:18px;width:100%;border:1.5px dashed #CBD5E1;border-radius:14px;padding:16px 12px;color:var(--faint);font-size:12.5px;background:rgba(255,255,255,.6)}
+.flash-reveal{width:100%;margin-top:14px;text-align:left;animation:revealIn .2s ease}
+@keyframes revealIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.flash-mean{font-size:17px;font-weight:700;line-height:1.55;color:var(--ink);letter-spacing:-.25px;text-align:center}
+.flash-an{margin-top:10px;padding:11px 12px;border-radius:13px;background:#F5F8FF;border:1px solid #E1EBFB;font-size:13.5px;line-height:1.68;color:var(--ink-2);text-align:left}
+.flash-ctx{margin-top:8px;font-size:12px;line-height:1.6;color:var(--muted);text-align:left;padding-left:10px;border-left:2px solid #CBD5E1}
+.flash-controls{display:flex;gap:7px;margin-top:14px}
+.flash-controls .btn{flex:1;padding:10px 8px;font-size:12.5px}
+.flash-mark{display:flex;gap:8px;margin-top:10px}
+.flash-mark .btn{flex:1;padding:12px 8px;font-size:13.5px}
+.btn-memorize{background:var(--green-wash);color:var(--green);border:1px solid #BFE3D0}
+.btn-memorize:hover{background:#DAF3E6}
+.btn-again{background:#fff;color:var(--ink-2);border:1px solid var(--line)}
+.flash-nav{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.flash-nav button{border:none;background:#F1F5F9;border-radius:10px;padding:7px 12px;font-size:12px;font-weight:700;color:#475569}
+.flash-nav button:disabled{opacity:.35}
+.flash-done{text-align:center;padding:22px 6px 10px}
+.flash-done .big{font-size:40px;line-height:1}
+.flash-done h3{margin:12px 0 4px;font-size:18px;font-weight:800;letter-spacing:-.4px}
+.flash-done p{margin:0;font-size:13px;color:var(--muted);line-height:1.6}
+
+/* ---------- article detail: key summary / quiz / background ---------- */
+.detail-lead{margin:9px 0 0;font-size:15px;line-height:1.62;color:#475569;letter-spacing:-.2px;font-weight:500}
+.key-list{list-style:none;margin:11px 0 0;padding:0}
+.key-list li{display:flex;gap:10px;align-items:flex-start;margin-bottom:12px;font-size:15px;line-height:1.72;color:#1E293B;letter-spacing:-.2px}
+.key-list li:last-child{margin-bottom:0}
+.knum{flex:0 0 auto;width:24px;height:24px;border-radius:8px;background:#F1F5F9;color:#334155;font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;margin-top:2px;font-variant-numeric:tabular-nums}
+mark.hl{background:#EAF2FF;color:inherit;padding:1px 2px;border-radius:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.iterm{display:inline;border:none;background:transparent;padding:0 1px;margin:0;font:inherit;font-weight:700;letter-spacing:inherit;line-height:inherit;color:#2563EB;border-bottom:2px solid #93C5FD;cursor:pointer;border-radius:2px}
+.iterm:hover{background:#EAF2FF;border-bottom-color:#2563EB}
+.iterm.saved{border-bottom-style:dashed}
+.quiz-card{margin-top:14px;border:1px solid var(--line);border-radius:16px;padding:15px 13px 13px;background:#fff}
+.quiz-kicker{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:800;letter-spacing:.1px;color:var(--navy);background:var(--blue-wash);border-radius:999px;padding:3px 9px;margin-bottom:10px}
+.quiz-q{display:flex;gap:8px;align-items:flex-start;font-size:15px;font-weight:800;line-height:1.5;letter-spacing:-.25px;color:var(--ink)}
+.qmark{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:var(--blue);color:#fff;font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;margin-top:1px}
+.quiz-opts{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.quiz-opt{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1px solid transparent;background:#F6F8FB;border-radius:13px;padding:12px 12px;font-size:14px;font-weight:600;color:#334155;line-height:1.45;letter-spacing:-.15px;transition:background .15s,border-color .15s}
+.qo-ico{flex:0 0 auto;width:20px;height:20px;border-radius:50%;border:1.6px solid #CBD5E1;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#fff;background:#fff;line-height:1}
+.quiz-opt.selected{border-color:var(--navy);background:var(--blue-wash);color:var(--navy-deep)}
+.quiz-opt.selected .qo-ico{border-color:var(--navy);background:var(--navy)}
+.quiz-opt.selected .qo-ico::after{content:"✓"}
+.quiz-opt.correct{border-color:#86D3AC;background:#EAF8F1;color:#065F46}
+.quiz-opt.correct .qo-ico{border-color:#16A34A;background:#16A34A}
+.quiz-opt.correct .qo-ico::after{content:"✓"}
+.quiz-opt.wrong{border-color:#FCA5A5;background:#FEF2F2;color:#B91C1C}
+.quiz-opt.wrong .qo-ico{border-color:#DC2626;background:#DC2626}
+.quiz-opt.wrong .qo-ico::after{content:"✕"}
+.quiz-check{display:flex;margin:14px auto 0;border:none;border-radius:12px;padding:10px 24px;font-size:13px;font-weight:800;letter-spacing:-.1px;background:var(--navy);color:#fff;box-shadow:0 2px 8px rgba(30,58,138,.18)}
+.quiz-check:disabled{background:#EEF2F7;color:#A8B3C4;box-shadow:none;cursor:default}
+.quiz-result{margin-top:12px;padding:11px 12px;border-radius:12px;font-size:13px;line-height:1.62;font-weight:600;letter-spacing:-.15px}
+.quiz-result.ok{background:var(--green-wash);color:#065F46;border:1px solid #BFE3D0}
+.quiz-result.no{background:#FEF2F2;color:#991B1B;border:1px solid #FECACA}
+.bg-box{background:#F3F5F9;border:1px solid #E6EAF2;border-radius:18px;padding:15px 16px 14px;margin-top:14px}
+.bg-label{font-size:11.5px;font-weight:800;color:#64748B;letter-spacing:.3px}
+.bg-title{margin-top:4px;font-size:18px;font-weight:800;letter-spacing:-.4px;line-height:1.38;color:var(--ink)}
+.bg-toc{list-style:none;margin:12px 0 0;padding:0}
+.bg-toc li{font-size:13px;font-weight:600;color:#64748B;line-height:1.55;margin-bottom:4px;letter-spacing:-.15px}
+.bg-toc li:last-child{margin-bottom:0}
+.bg-toc li .tn{display:inline-block;min-width:17px;font-weight:800;color:#475569}
+.bg-sec{margin-top:22px}
+.bg-sec h4{margin:0;font-size:15.5px;font-weight:800;letter-spacing:-.3px;color:var(--ink);line-height:1.45}
+.bg-sec ul{list-style:none;margin:9px 0 0;padding:0}
+.bg-sec li{position:relative;padding-left:12px;margin-bottom:11px;font-size:14px;line-height:1.8;color:#334155;letter-spacing:-.15px}
+.bg-sec li:last-child{margin-bottom:0}
+.bg-sec li::before{content:"·";position:absolute;left:0;top:0;font-weight:800;color:#64748B}
+.kw-wrap{margin-top:18px;padding-top:16px;border-top:1px solid var(--line-soft)}
+.kw-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.kw-chip{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:#F8FAFC;border-radius:999px;padding:7px 11px 7px 9px;font-size:12.5px;font-weight:700;color:#475569;letter-spacing:-.15px;transition:all .15s}
+.kw-chip .plus{width:15px;height:15px;border-radius:50%;background:#fff;border:1px solid #D5DFEC;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:var(--navy);line-height:1}
+.kw-chip .arrow{color:var(--faint);font-weight:700;margin-left:1px}
+.kw-chip:hover{border-color:var(--navy);background:var(--blue-wash);color:var(--navy)}
+.kw-chip.saved{border-color:#BFE3D0;background:var(--green-wash);color:#065F46}
+.kw-chip.saved .plus{border-color:#A9DDC0;color:var(--green)}
+.kw-search{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--blue-edge);background:var(--blue-wash);border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:800;color:var(--navy);letter-spacing:-.15px;transition:all .15s}
+.kw-search:hover{background:#DFEAFF}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:300;background:#0F172A;color:#fff;font-size:13px;font-weight:600;letter-spacing:-.15px;padding:10px 16px;border-radius:999px;box-shadow:0 10px 28px rgba(15,23,42,.3);max-width:calc(100% - 40px);text-align:center;animation:toastIn .2s ease}
+@keyframes toastIn{from{opacity:0;transform:translate(-50%,6px)}to{opacity:1;transform:translate(-50%,0)}}
+
+/* ---------- responsive ---------- */
+@media (max-width:759px){
+  .thead{display:none}
+  .trow{grid-template-columns:auto auto minmax(0,1fr) 34px;grid-template-areas:"title title title more" "date cat url more";row-gap:7px;column-gap:8px;align-items:center;padding:14px 14px 13px}
+  .t-more{align-self:center}
+  .t-url{font-size:11.5px}
+  .vgrid{grid-template-columns:1fr}
+  .page-head{align-items:flex-start}
+  .persp-grid{grid-template-columns:1fr}
+  .sheet-body{padding:14px 16px 24px}
+  .sheet-head{padding:8px 14px 8px 16px}
+}
+@media (min-width:720px){
+  .modal-backdrop{align-items:center;padding:24px}
+  .sheet{border-radius:24px;max-height:88vh}
+  .sheet-grip{display:none}
+  .sheet-head{padding-top:14px}
+}
+@media (max-width:400px){
+  .topbar-in{padding:0 14px;gap:6px}
+  .wrap{padding-left:14px;padding-right:14px}
+  .catbar-in{padding-left:14px;padding-right:14px}
+  .brand-name{font-size:17px}
+  .fi-title{font-size:15.5px}
+  .feed-item{padding:17px 13px 16px;column-gap:9px;grid-template-columns:22px minmax(0,1fr) 32px}
+  .fi-num{font-size:16px}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <button type="button" class="brand" data-act="tab" data-tab="news" aria-label="뉴스노트 홈">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><rect x="3.5" y="4" width="17" height="16" rx="3" fill="#fff"/><rect x="6.6" y="7.4" width="10.8" height="2.8" rx="1" fill="#1E3A8A"/><rect x="6.6" y="12" width="10.8" height="1.7" rx=".85" fill="#60A5FA"/><rect x="6.6" y="15.6" width="6.6" height="1.7" rx=".85" fill="#93C5FD"/></svg>
+      </span>
+      <span class="brand-name">뉴스노트</span>
+    </button>
+    <span class="streak" id="streakBadge" title="연속 학습일">🔥 연속 1일</span>
+    <div class="top-spacer"></div>
+    <button type="button" class="sync-mini" id="syncBadge" data-act="sync-now" hidden title="탭해서 지금 동기화"><span class="sync-dot ok" id="syncBadgeDot"></span><span id="syncBadgeLabel">동기화됨</span></button>
+    <button type="button" class="icon-btn" data-act="quick-search" aria-label="용어 검색">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="11" cy="11" r="6.6"/><path d="M16.2 16.2L20.5 20.5"/></svg>
+    </button>
+    <button type="button" class="icon-btn" data-act="open-settings" aria-label="설정">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.1"/><path d="M19.2 12a7.2 7.2 0 0 0-.1-1.2l1.8-1.4-1.8-3.1-2.1.9a7.3 7.3 0 0 0-2.1-1.2L14.5 3.7h-3.6l-.4 2.3a7.3 7.3 0 0 0-2.1 1.2l-2.1-.9-1.8 3.1 1.8 1.4a7.2 7.2 0 0 0 0 2.4L4.5 14.6l1.8 3.1 2.1-.9a7.3 7.3 0 0 0 2.1 1.2l.4 2.3h3.6l.4-2.3a7.3 7.3 0 0 0 2.1-1.2l2.1.9 1.8-3.1-1.8-1.4c.1-.4.1-.8.1-1.2z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+  <!-- 오늘의 뉴스 -->
+  <section class="pane" id="pane-news">
+    <div class="catbar"><div class="catbar-in" id="catBar"></div></div>
+    <div class="wrap">
+      <div class="page-head">
+        <div>
+          <h1>오늘의 경제 뉴스</h1>
+          <p class="page-sub" id="feedSub"></p>
+        </div>
+      </div>
+      <div class="feed-card" id="feedList"></div>
+    </div>
+  </section>
+
+  <!-- 내 스크랩 -->
+  <section class="pane" id="pane-scrap" hidden>
+    <div class="wrap">
+      <div class="page-head">
+        <div>
+          <h1>📌 내 스크랩</h1>
+          <p class="page-sub" id="scrapSub">노션처럼 정리해 두는 기사 보관함</p>
+        </div>
+        <button type="button" class="btn btn-primary" data-act="open-scrap-form">＋ 직접 스크랩 추가</button>
+      </div>
+      <div class="tools">
+        <div class="searchbox">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="11" cy="11" r="6.6"/><path d="M16.2 16.2L20.5 20.5"/></svg>
+          <input type="search" id="scrapSearch" placeholder="제목 · 메모 · URL 검색" autocomplete="off">
+        </div>
+        <div class="fchips" id="scrapChips"></div>
+      </div>
+      <div id="scrapListWrap"></div>
+    </div>
+  </section>
+
+  <!-- 단어장 -->
+  <section class="pane" id="pane-vocab" hidden>
+    <div class="wrap">
+      <div class="page-head">
+        <div>
+          <h1>📖 경제·시사 단어장</h1>
+          <p class="page-sub" id="vocabSub">뉴스에서 만난 단어를 쉬운 뜻과 실생활 비유로 정리해요</p>
+        </div>
+        <div class="head-actions">
+          <button type="button" class="btn btn-soft" data-act="open-word-form">＋ 단어 추가</button>
+          <button type="button" class="btn btn-primary" data-act="open-flash">📇 플래시카드 복습</button>
+        </div>
+      </div>
+      <div class="fchips" id="vocabChips" style="margin-top:0"></div>
+      <div class="vgrid" id="vocabList"></div>
+    </div>
+  </section>
+
+  <!-- 용어 검색 -->
+  <section class="pane" id="pane-search" hidden>
+    <div class="wrap">
+      <div class="page-head">
+        <div>
+          <h1>🔍 용어 검색</h1>
+          <p class="page-sub">내 단어장과 기본 경제·시사 용어사전을 한 번에 찾아요</p>
+        </div>
+      </div>
+      <div class="search-stick">
+        <div class="searchbox big">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="11" cy="11" r="6.6"/><path d="M16.2 16.2L20.5 20.5"/></svg>
+          <input type="search" id="searchInput" placeholder="궁금한 용어를 검색해 보세요 (예: HBM)" autocomplete="off" autocapitalize="off" spellcheck="false">
+        </div>
+      </div>
+      <div id="searchResults"></div>
+    </div>
+  </section>
+</main>
+
+<nav class="tabbar" aria-label="주요 탭">
+  <button type="button" class="tb-btn active" data-act="tab" data-tab="news"><span class="tb-ico">📰</span><span class="tb-label">오늘의 뉴스</span></button>
+  <button type="button" class="tb-btn" data-act="tab" data-tab="scrap"><span class="tb-ico">📌</span><span class="tb-label">내 스크랩</span></button>
+  <button type="button" class="tb-btn" data-act="tab" data-tab="vocab"><span class="tb-ico">📖</span><span class="tb-label">단어장</span></button>
+  <button type="button" class="tb-btn" data-act="tab" data-tab="search"><span class="tb-ico">🔍</span><span class="tb-label">용어 검색</span></button>
+</nav>
+
+<!-- 기사 상세 -->
+<div class="modal-backdrop" id="detailModal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="기사 상세">
+    <div class="sheet-grip"></div>
+    <div class="sheet-head" id="detailHead"></div>
+    <div class="sheet-body" id="detailBody"></div>
+  </div>
+</div>
+
+<!-- 용어 팝업 -->
+<div class="modal-backdrop lv2" id="termModal" hidden>
+  <div class="sheet sheet-sm" role="dialog" aria-modal="true" aria-label="용어 설명">
+    <div class="sheet-grip"></div>
+    <div class="sheet-body" id="termBody"></div>
+  </div>
+</div>
+
+<!-- 스크랩 상세 -->
+<div class="modal-backdrop" id="scrapDetailModal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="스크랩 상세">
+    <div class="sheet-grip"></div>
+    <div class="sheet-head" id="scrapHead"></div>
+    <div class="sheet-body" id="scrapBody"></div>
+  </div>
+</div>
+
+<!-- 스크랩 추가/수정 -->
+<div class="modal-backdrop" id="scrapFormModal" hidden>
+  <div class="sheet sheet-md" role="dialog" aria-modal="true" aria-label="스크랩 추가">
+    <div class="sheet-grip"></div>
+    <div class="sheet-head">
+      <h2 id="scrapFormTitle">＋ 직접 스크랩 추가</h2>
+      <button type="button" class="icon-btn" data-act="close-modal" data-target="scrapFormModal" aria-label="닫기">✕</button>
+    </div>
+    <div class="sheet-body">
+      <div class="form-grid">
+        <div class="field span2">
+          <label for="sfTitle">기사 제목 <span class="req">*</span></label>
+          <input type="text" id="sfTitle" placeholder="기사 제목을 붙여넣어 주세요">
+        </div>
+        <div class="field span2">
+          <label for="sfUrl">URL</label>
+          <input type="url" id="sfUrl" placeholder="https://n.news.naver.com/..." inputmode="url" autocapitalize="off">
+        </div>
+        <div class="field">
+          <label for="sfDate">날짜</label>
+          <input type="date" id="sfDate">
+        </div>
+        <div class="field">
+          <label for="sfCat">카테고리</label>
+          <select id="sfCat">
+            <option value="거시경제">거시경제</option>
+            <option value="산업/기업">산업/기업</option>
+            <option value="증시/시장">증시/시장</option>
+            <option value="부동산/건설">부동산/건설</option>
+            <option value="글로벌/외신">글로벌/외신</option>
+          </select>
+        </div>
+        <div class="field span2">
+          <label for="sfMemo">내 메모 · 다른 AI 요약 붙여넣기</label>
+          <textarea id="sfMemo" rows="5" placeholder="ChatGPT·제미나이로 정리한 요약이나 내 생각을 붙여넣어 주세요."></textarea>
+        </div>
+      </div>
+      <button type="button" class="btn btn-primary btn-full" data-act="save-scrap-form">스크랩 저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- 단어 추가/수정 -->
+<div class="modal-backdrop" id="wordModal" hidden>
+  <div class="sheet sheet-md" role="dialog" aria-modal="true" aria-label="단어 추가">
+    <div class="sheet-grip"></div>
+    <div class="sheet-head">
+      <h2 id="wordFormTitle">＋ 단어장에 단어 추가</h2>
+      <button type="button" class="icon-btn" data-act="close-modal" data-target="wordModal" aria-label="닫기">✕</button>
+    </div>
+    <div class="sheet-body">
+      <div class="form-grid">
+        <div class="field">
+          <label for="wfWord">단어 <span class="req">*</span></label>
+          <input type="text" id="wfWord" placeholder="예: 기준금리">
+        </div>
+        <div class="field">
+          <label for="wfSub">한자 · 영문 표기</label>
+          <input type="text" id="wfSub" placeholder="예: 基準金利 · Base Rate">
+        </div>
+        <div class="field span2">
+          <label for="wfMeaning">쉬운 한 줄 뜻 <span class="req">*</span></label>
+          <textarea id="wfMeaning" rows="2" placeholder="초보자도 바로 이해할 수 있는 쉬운 말로 적어 주세요."></textarea>
+        </div>
+        <div class="field span2">
+          <label for="wfAn">실생활 비유 예시</label>
+          <textarea id="wfAn" rows="3" placeholder="일상에서 비슷한 상황을 예로 들어 설명해 보세요."></textarea>
+        </div>
+        <div class="field span2">
+          <label for="wfCtx">관련 뉴스 문맥</label>
+          <textarea id="wfCtx" rows="2" placeholder="어떤 기사에서 만난 단어인지 적어 두면 복습할 때 좋아요."></textarea>
+        </div>
+      </div>
+      <button type="button" class="btn btn-primary btn-full" data-act="save-word-form">단어장에 저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- 플래시카드 -->
+<div class="modal-backdrop" id="flashModal" hidden>
+  <div class="sheet sheet-sm" role="dialog" aria-modal="true" aria-label="플래시카드 복습">
+    <div class="sheet-grip"></div>
+    <div class="sheet-body" id="flashBody"></div>
+  </div>
+</div>
+
+<!-- 설정 -->
+<div class="modal-backdrop" id="settingsModal" hidden>
+  <div class="sheet sheet-md" role="dialog" aria-modal="true" aria-label="설정">
+    <div class="sheet-grip"></div>
+    <div class="sheet-head">
+      <h2>⚙️ 설정</h2>
+      <button type="button" class="icon-btn" data-act="close-modal" data-target="settingsModal" aria-label="닫기">✕</button>
+    </div>
+    <div class="sheet-body">
+      <div class="set-sec">
+        <label class="set-title" for="cfgApiKey">✨ Google Gemini API 키</label>
+        <p class="set-desc">용어 검색에서 없는 단어의 뜻·실생활 비유를 자동으로 만들 때 사용해요. 키는 이 기기 브라우저에만 저장돼요.</p>
+        <div class="inline-row">
+          <input type="password" id="cfgApiKey" placeholder="AIzaSy..." autocomplete="off">
+          <button type="button" class="btn btn-soft" id="btnKeyTest">연결 확인</button>
+        </div>
+        <p class="set-msg" id="cfgKeyMsg"></p>
+      </div>
+
+      <div class="set-sec sync-card">
+        <div class="set-title">🔄 기기간 동기화 (GitHub 비공개 저장소)</div>
+        <p class="set-desc">페이지로그·영어필사일기와 같은 비공개 저장소의 <code>data/news-note.json</code>에 따로 안전하게 저장돼요.</p>
+        <input type="text" id="cfgSyncRepo" placeholder="minmiuu7/readin-journal" autocapitalize="off">
+        <input type="password" id="cfgSyncToken" placeholder="GitHub 토큰 (ghp_... 또는 github_pat_...)" autocomplete="off">
+        <label class="check-row"><input type="checkbox" id="cfgAutoSync"><span>자동 동기화 (변경되면 자동으로 주고받기)</span></label>
+        <div class="inline-row" style="margin-top:9px">
+          <button type="button" class="btn btn-soft" id="btnSyncCheck">연결 확인</button>
+          <button type="button" class="btn btn-primary" id="btnSyncNow">지금 동기화</button>
+        </div>
+        <p class="set-msg" id="syncState"></p>
+      </div>
+
+      <div class="set-sec">
+        <div class="set-title">💾 데이터 백업</div>
+        <div class="inline-row">
+          <button type="button" class="btn btn-ghost" id="btnExport">JSON 내보내기</button>
+          <button type="button" class="btn btn-ghost" id="btnImport">JSON 불러오기</button>
+          <input type="file" id="importFile" accept=".json,application/json" hidden>
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-primary btn-full" id="btnSaveSettings">저장하고 닫기</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script>
+/* =========================================================
+   뉴스노트 (NewsNote) — 개인용 시사·경제 뉴스 스크랩 & 단어장
+   단일 HTML 파일 · localStorage + GitHub 비공개 저장소 동기화
+   ========================================================= */
+
+const LS = {
+  scraps: "newsnote_scraps_v1",
+  vocab: "newsnote_vocab_v1",
+  delS: "newsnote_del_scraps_v1",
+  delV: "newsnote_del_vocab_v1",
+  cfg: "newsnote_cfg_v1",
+  sync: "newsnote_sync_v1",
+  state: "newsnote_state_v1"
+};
+const SYNC_PATH = "data/news-note.json";
+const GEMINI_MODELS = ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-flash-latest"];
+const CATS = ["전체", "거시경제", "산업/기업", "증시/시장", "부동산/건설", "글로벌/외신"];
+const CAT_CLASS = {"거시경제":"c-macro","산업/기업":"c-corp","증시/시장":"c-market","부동산/건설":"c-estate","글로벌/외신":"c-global"};
+const T0 = new Date("2026-12-17T09:00:00+09:00").getTime();
+
+/* ---------------------------------------------------------
+   기본 내장 경제·시사 용어 사전 (55개)
+   --------------------------------------------------------- */
+const TERMS = {
+  "기준금리": {
+    sub: "基準金利 · Base Rate",
+    meaning: "한국은행이 시중 은행과 거래할 때 기준이 되는 이자율이에요.",
+    analogy: "은행들의 ‘기준 도매가격’ 같은 거예요. 마트에서 사장님이 대량으로 들여오는 물건 값이 오르면 진열대 가격도 줄줄이 오르듯, 기준금리가 오르면 예금·대출 이자도 따라 올라요."
+  },
+  "환율": {
+    sub: "換率 · Exchange Rate",
+    meaning: "우리 돈과 외국 돈을 바꿀 때의 비율, 보통 1달러가 몇 원인지를 말해요.",
+    analogy: "해외여행 갈 때 쓰는 환전 비율이에요. 원·달러 환율이 오르면 같은 100달러짜리 물건을 사는 데 더 많은 원화가 들어 해외직구·여행이 비싸지고, 수출 기업에는 유리해져요."
+  },
+  "인플레이션": {
+    sub: "Inflation · 물가 상승",
+    meaning: "전체 물가가 계속 올라 같은 돈으로 살 수 있는 물건이 줄어드는 현상이에요.",
+    analogy: "작년에 1,000원이던 김밥이 올해 1,300원이 됐는데 월급은 그대로인 상황이에요. 통장 숫자는 그대로인데 체감상 더 가난해지는 거예요."
+  },
+  "디플레이션": {
+    sub: "Deflation · 물가 하락",
+    meaning: "물가가 전반적으로 계속 내려가는 현상이에요.",
+    analogy: "세일이 끝없이 이어지는 백화점 같아요. 당장은 싸서 좋지만 내일 더 싸질까 봐 다들 소비를 미루고, 그러면 가게 매출이 줄어드는 악순환이 생겨요."
+  },
+  "스태그플레이션": {
+    sub: "Stagnation + Inflation",
+    meaning: "경기는 침체되는데 물가는 계속 오르는 힘든 조합이에요.",
+    analogy: "월급은 깎이는데 장보기 물가는 오르고 회사는 구조조정 중인 상황이에요. 일자리도 줄고 생활비도 늘어 이중으로 힘든 상태예요."
+  },
+  "GDP(국내총생산)": {
+    sub: "Gross Domestic Product",
+    meaning: "한 나라 안에서 일정 기간 새로 만들어진 재화와 서비스의 총가치예요.",
+    analogy: "한 가구의 ‘한 해 총소득’ 같은 거예요. 그 집에서 번 돈을 다 합친 숫자이고, GDP가 커지면 경제가 성장했다고 말해요."
+  },
+  "통화정책": {
+    sub: "通貨政策 · Monetary Policy",
+    meaning: "중앙은행이 기준금리와 돈의 양을 조절해 물가와 경기를 관리하는 정책이에요.",
+    analogy: "가계 살림에서 수도꼭지를 여닫는 것과 같아요. 경기가 너무 뜨거우면 콕 잠가(금리 인상) 돈이 덜 풀리게 하고, 너무 얼어붙으면 활짝 열어요(금리 인하)."
+  },
+  "긴축": {
+    sub: "緊縮 · Tightening",
+    meaning: "중앙은행이 금리를 올리거나 돈을 덜 풀어 경기 과열과 물가를 누르는 정책이에요.",
+    analogy: "카드 한도를 낮추는 거예요. 돈이 과하게 돌지 않도록 고삐를 당겨 물가를 잡으려는 거죠."
+  },
+  "완화": {
+    sub: "緩和 · Easing",
+    meaning: "중앙은행이 금리를 내리거나 돈을 더 풀어 경기를 살리는 정책이에요.",
+    analogy: "방이 얼어붙었을 때 난방을 켜고 물을 더 붓는 것과 같아요. 돈을 빌리기 쉬워져 소비와 투자가 늘어나요."
+  },
+  "코스피": {
+    sub: "KOSPI · 유가증권시장 지수",
+    meaning: "한국거래소 유가증권시장에 상장된 전체 주식의 시가총액을 지수로 나타낸 우리나라 대표 주가지수예요.",
+    analogy: "우리 반 전체 평균 점수 같은 거예요. 삼성전자·SK하이닉스 같은 큰 기업들의 주가가 오르면 코스피도 따라 올라요."
+  },
+  "코스닥": {
+    sub: "KOSDAQ",
+    meaning: "기술·중소·벤처기업이 많은 코스닥시장의 주가 흐름을 나타내는 지수예요.",
+    analogy: "반에서 ‘신생 기술 동아리’ 친구들의 평균 점수예요. 코스피보다 출렁임이 크고 로봇·바이오·IT 종목이 많아요."
+  },
+  "필라델피아 반도체지수": {
+    sub: "SOX · PHLX Semiconductor Index",
+    meaning: "미국 증시에 상장된 대표 반도체 기업들의 주가를 묶어 만든 지수예요.",
+    analogy: "세계 반도체 업계의 ‘분위기 온도계’예요. 이 지수가 밤사이 크게 오르면 다음 날 국내 삼성전자·SK하이닉스 주가에도 따뜻한 바람이 불어요."
+  },
+  "순매도": {
+    sub: "純賣渡 · Net Selling",
+    meaning: "사는 금액보다 파는 금액이 많은 상태예요.",
+    analogy: "장터에서 파는 양이 사는 양보다 많은 거예요. ‘외국인이 순매도’라고 하면 외국인들이 우리 주식을 산 것보다 판 양이 더 많다는 뜻이에요."
+  },
+  "시가총액": {
+    sub: "時價總額 · Market Cap",
+    meaning: "주가에 전체 발행 주식 수를 곱한 값으로, 기업의 시장 가치예요.",
+    analogy: "가게를 통째로 판다면 얼마일까를 계산한 ‘몸값’이에요. 주가가 오르면 시가총액도 함께 커져요."
+  },
+  "피크아웃": {
+    sub: "Peak-out",
+    meaning: "경기나 실적이 정점을 찍고 내려가기 시작할 것이라는 우려를 뜻해요.",
+    analogy: "산 정상에 올라 이제 내리막이 시작될 것 같다고 보는 거예요. 메모리 가격이 더 오르지 않을까 봐 반도체주가 흔들리는 이유예요."
+  },
+  "주주환원": {
+    sub: "株主還元 · Shareholder Return",
+    meaning: "기업이 번 이익을 배당금이나 자사주 매입 등으로 주주에게 돌려주는 것이에요.",
+    analogy: "동업자에게 회사가 번 돈 중 일부를 보너스로 나눠 주는 거예요. 주주환원이 커지면 주주들의 만족도와 주가가 올라가요."
+  },
+  "자사주 매입·소각": {
+    sub: "自社株 買入·消却 · Buyback & Cancellation",
+    meaning: "기업이 자기 회사의 주식을 사서 없애는 것으로, 남는 주식 수가 줄어 주주 가치가 커져요.",
+    analogy: "친구들과 케이크 한 개를 나누는데 친구 한 명이 자기 조각을 안 가져가고 치우는 거예요. 남은 사람들이 먹을 조각이 커져요."
+  },
+  "PBR(주가순자산비율)": {
+    sub: "Price to Book Ratio",
+    meaning: "주가가 1주당 장부상 순자산에 비해 몇 배에 거래되는지 나타내는 지표예요.",
+    analogy: "집 안 물건을 다 팔면 받을 돈(순자산)과 현재 집 시세(주가)를 비교하는 거예요. 1배면 장부 가치와 시세가 비슷하다는 뜻이에요."
+  },
+  "PER(주가수익비율)": {
+    sub: "Price to Earnings Ratio",
+    meaning: "주가를 기업이 1년간 번 이익(주당순이익)으로 나눈 값이에요.",
+    analogy: "가게를 살 때 그 가게가 1년에 버는 돈의 몇 배를 주고 사는지 보는 거예요. PER이 낮으면 이익에 비해 주가가 싸 보인다고 해요."
+  },
+  "HBM(고대역폭메모리)": {
+    sub: "High Bandwidth Memory",
+    meaning: "AI 칩 옆에 붙여 데이터를 빠르게 주고받도록 만든 고성능 메모리예요.",
+    analogy: "AI가 먹는 데이터를 나르는 고속도로 같은 메모리예요. 일반 D램이 왕복 2차선이라면 HBM은 여러 차선을 위아래로 쌓은 8차선 고속도로예요."
+  },
+  "ASP(평균판매가격)": {
+    sub: "Average Selling Price",
+    meaning: "제품이 실제로 팔린 가격들의 평균이에요.",
+    analogy: "카페에서 아메리카노와 시그니처 커피를 팔 때 한 잔당 평균 얼마에 팔렸는지 계산한 거예요. ASP가 오르면 적게 팔아도 매출이 늘어요."
+  },
+  "비트그로스": {
+    sub: "Bit Growth",
+    meaning: "메모리 출하량을 용량(비트) 기준으로 재서 몇 % 늘었는지 나타내는 수치예요.",
+    analogy: "사과를 몇 개 팔았나가 아니라 총 몇 상자(중량)를 팔았나 세는 거예요. 가격이 아니라 ‘양’의 성장을 보는 지표예요."
+  },
+  "달러인덱스": {
+    sub: "Dollar Index · DXY",
+    meaning: "달러가 유로·엔화 등 주요 6개 통화 대비 얼마나 강한지 나타내는 지수예요.",
+    analogy: "달러의 ‘체력 지수’예요. 이 숫자가 오르면 달러가 강해졌다는 뜻이라 다른 나라 돈은 상대적으로 약해져요."
+  },
+  "네고": {
+    sub: "Nego · 수출업체 달러 매도",
+    meaning: "수출업체가 달러로 받은 수출 대금을 원화로 바꾸기 위해 달러를 파는 거래예요.",
+    analogy: "해외에 물건을 판 회사가 받은 달러를 마음 편히 쓰려고 원으로 바꾸는 거예요. 달러를 파는 양이 많으면 환율이 내려가는 쪽으로 작용해요."
+  },
+  "핵심 소매판매": {
+    sub: "Core Retail Sales",
+    meaning: "자동차·휘발유 등 변동이 큰 품목을 뺀 소매판매 지표로 소비 흐름을 보여 줘요.",
+    analogy: "한 가정에서 ‘용돈’을 뺀 생활비 지출이 늘었는지 보는 거예요. 이 지표가 예상보다 좋으면 경기가 뜨겁다는 뜻이라 중앙은행이 금리를 올릴 수 있어요."
+  },
+  "bp(베이시스포인트)": {
+    sub: "Basis Point",
+    meaning: "금리를 나타내는 단위로 1bp는 0.01%포인트예요.",
+    analogy: "100원을 1원으로 나눈 것처럼 1%를 100칸으로 쪼갠 한 칸이에요. ‘5bp 올랐다’면 0.05%포인트 올랐다는 뜻이에요."
+  },
+  "국고채": {
+    sub: "國庫債 · Treasury Bond",
+    meaning: "정부가 돈을 빌리기 위해 발행하는 채권이에요.",
+    analogy: "정부가 발행하는 ‘국가 공식 차용증’이에요. 금리가 오르면 새 채권이 더 많은 이자를 주니 기존 국고채 인기는 떨어져요."
+  },
+  "워크아웃": {
+    sub: "Workout · 기업개선작업",
+    meaning: "빚을 갚기 어려운 기업이 채권은행 주도로 구조조정해 회생을 노리는 제도예요.",
+    analogy: "지출이 수입보다 많은 친구가 가족·은행과 함께 ‘3년 동안 월세 줄이고 아르바이트 늘리기’ 같은 빚 갚기 계획을 세우는 거예요."
+  },
+  "회생절차": {
+    sub: "回生節次 · Rehabilitation",
+    meaning: "법원의 감독 아래 부실 기업이 빚을 조정받으며 다시 일어서도록 돕는 절차예요.",
+    analogy: "가계가 파산 직전에 법원에 ‘갚을 테니 시간과 조건을 조금 봐 달라’고 공식적으로 신청하는 거예요."
+  },
+  "대손충당금": {
+    sub: "貸損充當金 · Loan Loss Provision",
+    meaning: "은행이 대출금을 못 받을 경우에 대비해 미리 쌓아 두는 돈이에요.",
+    analogy: "친구에게 꿔준 돈을 못 받을지 몰라 미리 통장에 ‘혹시 몰라 비상금’을 떼어 두는 거예요."
+  },
+  "BIS 자본비율": {
+    sub: "BIS Capital Adequacy Ratio",
+    meaning: "은행이 위험에 대비해 가진 자기자본이 얼마나 충분한지 보여 주는 국제 기준 비율이에요.",
+    analogy: "은행의 ‘체력 검진 수치’예요. 이 비율이 높을수록 손실이 나도 버틸 힘이 크다는 뜻이에요."
+  },
+  "신용공여": {
+    sub: "信用供與 · Credit Exposure",
+    meaning: "은행이 기업에 대출·지급보증 등으로 돈을 빌려주거나 신용을 제공한 금액이에요.",
+    analogy: "친구에게 꿔준 돈과 보증을 서준 것을 모두 합친 ‘내가 이 친구에게 걸어 둔 돈’이에요."
+  },
+  "프로젝트파이낸싱(PF)": {
+    sub: "Project Financing",
+    meaning: "부동산 개발 같은 특정 사업의 수익만 보고 사업 자체를 담보로 돈을 빌리는 방식이에요.",
+    analogy: "아직 짓지 않은 아파트의 ‘분양 수익’을 보고 미리 공사 자금을 대는 거예요. 분양이 안 되면 빚을 갚을 돈줄이 막혀요."
+  },
+  "부실징후기업": {
+    sub: "不實徵候企業",
+    meaning: "은행의 신용평가에서 C·D등급을 받아 구조조정이 필요하다고 판정된 기업이에요.",
+    analogy: "건강검진에서 ‘관리가 필요한 주의·경고 판정’을 받은 기업이에요. D등급은 회복 가능성이 낮아 법원 회생 절차 대상이 돼요."
+  },
+  "신용위험평가": {
+    sub: "信用危險評價",
+    meaning: "채권은행이 매년 기업의 재무 상태와 빚 갚을 능력을 평가해 A~D등급을 매기는 제도예요.",
+    analogy: "은행이 거래처 기업들의 ‘성적표’를 매기는 시험이에요. C·D등급이면 부실징후기업으로 분류돼요."
+  },
+  "중앙은행 독립성": {
+    sub: "中央銀行 獨立性",
+    meaning: "중앙은행이 정부나 정치권의 압력 없이 통화정책을 스스로 결정할 수 있는 지위예요.",
+    analogy: "심판이 경기 주최 측 눈치를 보지 않고 규칙대로 판정할 수 있어야 경기가 공정한 것과 같아요. 중앙은행이 정부에 휘둘리면 돈 가치에 대한 신뢰가 흔들려요."
+  },
+  "금융결제망(한은금융망)": {
+    sub: "金融決濟網",
+    meaning: "은행끼리 큰돈을 실시간으로 주고받는 중앙은행의 핵심 지급결제 시스템이에요.",
+    analogy: "은행들 사이 돈이 오가는 ‘고속도로 교통망’이에요. 이 망이 멈추면 전국의 자금 이동이 막혀요."
+  },
+  "금융통화위원회": {
+    sub: "金融通貨委員會 · Monetary Policy Board",
+    meaning: "한국은행에서 기준금리 등 통화정책을 결정하는 회의체예요.",
+    analogy: "금리라는 ‘수도꼭지’를 어떻게 돌릴지 회의로 정하는 한은의 의사결정 회의예요."
+  },
+  "대외신인도": {
+    sub: "對外信認度",
+    meaning: "외국 정부·투자자·국제기구가 한 나라의 경제와 정책을 얼마나 믿는지 나타내는 것이에요.",
+    analogy: "해외 친구들이 나에게 ‘이 친구는 빚을 꼭 갚겠다’고 믿어 주는 정도예요. 이 신뢰가 떨어지면 해외에서 돈을 빌리는 금리가 올라가요."
+  },
+  "공공기관 지방 이전": {
+    sub: "公共機關 地方移轉",
+    meaning: "정부가 수도권에 있는 공공기관을 다른 지역으로 옮겨 지역 균형 발전을 도모하는 정책이에요.",
+    analogy: "동아리방을 한쪽 건물에만 몰아 두지 않고 여러 건물에 나눠 배치해 골고루 사람이 다니게 하는 거예요."
+  },
+  "WTI": {
+    sub: "West Texas Intermediate · 미국산 원유",
+    meaning: "미국산 원유의 대표 기준 유종으로, 뉴욕상업거래소에서 거래돼요.",
+    analogy: "세계 유가의 ‘대표 메뉴 가격’ 하나예요. 이 가격이 오르면 주유소 휘발유 가격도 따라 오르는 경우가 많아요."
+  },
+  "브렌트유": {
+    sub: "Brent Crude",
+    meaning: "북해산 원유로 국제 원유 시장의 대표 기준 유종이에요.",
+    analogy: "아시아·유럽이 자주 참고하는 ‘국제 표준 유가’예요. WTI와 함께 유가를 말할 때 늘 같이 등장해요."
+  },
+  "호르무즈 해협": {
+    sub: "Strait of Hormuz",
+    meaning: "중동 걸프 지역에서 생산된 원유가 온 세계로 지나가는 좁은 바다 길목이에요.",
+    analogy: "전 세계 기름 화물이 지나가는 ‘외나무다리’예요. 여기서 유조선이 공격받으면 기름길이 막힐 수 있어 유가가 흔들려요."
+  },
+  "IEA(국제에너지기구)": {
+    sub: "International Energy Agency",
+    meaning: "주요 에너지 소비국의 협의체로, 세계 원유 수요·공급 전망을 내놓아요.",
+    analogy: "세계 에너지 시장의 ‘기상예보 기관’이에요. 내년에 기름이 남을지 모자랄지 미리 전망해 유가에 영향을 줘요."
+  },
+  "원유 재고": {
+    sub: "原油在庫",
+    meaning: "미국이 저장고에 쌓아 둔 원유의 양이에요.",
+    analogy: "동네 마트의 창고 재고 같은 거예요. 재고가 줄면 물건이 귀해지니 가격이 오르기 쉬워요."
+  },
+  "공급과잉": {
+    sub: "供給過剩 · Oversupply",
+    meaning: "팔고자 하는 양이 사려는 양보다 많은 상태예요.",
+    analogy: "빵집이 손님보다 빵을 너무 많이 구워 가격을 내릴 수밖에 없는 상황이에요. 원유에선 유가 하락 요인이 돼요."
+  },
+  "지정학 리스크": {
+    sub: "地政學 Risk · Geopolitical Risk",
+    meaning: "전쟁·분쟁·정치 갈등 등 국제 정세 때문에 경제가 흔들리는 위험이에요.",
+    analogy: "멀리 다른 나라에서 싸움이 나도 우리 수입 기름값·환율이 흔들리는 것처럼, 지구 반대편 뉴스가 내 지갑에 영향을 주는 거예요."
+  },
+  "관세": {
+    sub: "關稅 · Tariff",
+    meaning: "다른 나라에서 들어온 물건에 부과하는 세금이에요.",
+    analogy: "해외에서 사 온 물건에 붙는 ‘입장료’예요. 관세가 오르면 그 물건 값이 비싸져요."
+  },
+  "공급망": {
+    sub: "供給網 · Supply Chain",
+    meaning: "원자재 조달부터 생산·운송·판매까지 물건이 이어지는 전체 흐름이에요.",
+    analogy: "빵을 만들려면 밀가루 공장 → 제빵소 → 마트 → 우리 집까지 이어지는 줄이에요. 이 줄 한 곳이 끊기면 빵이 안 나와요."
+  },
+  "소비자물가지수(CPI)": {
+    sub: "Consumer Price Index",
+    meaning: "우리가 자주 사는 물건과 서비스의 가격이 얼마나 올랐는지 보여 주는 지표예요.",
+    analogy: "장바구니에 담는 품목의 ‘가격 변동 성적표’예요. CPI가 많이 오르면 인플레이션이 심해졌다고 말해요."
+  },
+  "경기침체": {
+    sub: "景氣沈滯 · Recession",
+    meaning: "경제 활동이 여러 달 이어서 위축되는 상태예요.",
+    analogy: "동네 가게들이 손님이 줄어 문을 닫고 일자리도 줄어드는 ‘찬 바람 드는 시기’예요."
+  },
+  "위험자산": {
+    sub: "危險資産 · Risk Asset",
+    meaning: "주식처럼 가격 변동이 크지만 더 높은 수익을 기대하는 자산이에요.",
+    analogy: "오를 때 크게 오르고 내릴 때 크게 내리는 롤러코스터를 타는 거예요."
+  },
+  "안전자산": {
+    sub: "安全資産 · Safe Asset",
+    meaning: "금·달러·국채처럼 시장이 불안할 때 돈이 모이는 자산이에요.",
+    analogy: "천둥 번개 칠 때 사람들이 대피하는 튼튼한 건물 같은 자산이에요."
+  },
+  "밸류에이션": {
+    sub: "Valuation · 가치평가",
+    meaning: "기업이나 주식이 지금 가격 대비 적정한지 평가하는 것이에요.",
+    analogy: "같은 옷이라도 브랜드·품질을 보고 ‘이 가격이면 싼 편인지 비싼 편인지’ 따져보는 거예요."
+  },
+  "목표주가": {
+    sub: "目標株價 · Target Price",
+    meaning: "증권사 애널리스트가 앞으로 6~12개월 안에 주가가 도달할 것으로 예상하는 가격이에요.",
+    analogy: "등산 안내 표지판에 적힌 ‘정상까지 예상 도착 고도’예요. 실제로 꼭 그 가격에 간다는 보장은 없어요."
+  }
+};
+
+/* ---------------------------------------------------------
+   오늘의 뉴스 (2026-12-17 기준 · 실제 검색·교차 검증한 기사)
+   --------------------------------------------------------- */
+const NEWS = [
+  {
+    id: "news-2026-12-17-1",
+    category: "증시/시장",
+    title: "美 반도체주 급등에 코스피 반등…삼성전자 ‘18만전자’·SK하이닉스 5%대 강세",
+    date: "2026-12-17",
+    time: "09:07",
+    summary: "미 필라델피아 반도체지수가 5.99% 급등한 가운데 17일 국내 증시에서 삼성전자와 SK하이닉스가 동반 강세를 보이며 코스피가 상승 출발했다.",
+    neutral: [
+      "16일(현지시간) 뉴욕증시에서 필라델피아 반도체지수는 5.99% 상승했다. 마이크론(7.87%), AMD(9.30%), 엔비디아(3.41%) 등 반도체주가 일제히 올랐다.",
+      "애플이 마이크론과 약 85억달러(약 11조5,000억원) 규모의 미국산 메모리 반도체 구매·협력 계약을 체결했고, 미국의 대중국 반도체 수출 규제 완화 기대감도 투자심리를 받쳤다.",
+      "17일 오전 9시 1분 삼성전자는 전일 대비 3.45% 오른 18만원, SK하이닉스는 5.02% 오른 123만5,000원에 거래됐다. 코스피는 오전 9시 13분 전일 대비 2.73% 오른 5,177.07을 나타냈다.",
+      "외국인은 전날까지 9거래일 연속 반도체주를 순매도했지만, 전날 순매도 규모는 5,541억원으로 직전 8거래일 일평균(9,857억원)보다 약 44% 줄었다."
+    ],
+    perspectives: [
+      {
+        tone: "pos",
+        label: "기대·긍정",
+        points: [
+          "미국 반도체 반등과 애플-마이크론 계약으로 메모리 업황 정점(피크아웃) 우려가 완화됐다는 평가",
+          "외국인의 반도체주 매도 강도가 약해지고 있어 수급이 개선될 여지"
+        ],
+        sources: [
+          { name: "이투데이", url: "https://www.etoday.co.kr/news/view/2662004" },
+          { name: "파이낸셜뉴스", url: "https://www.fnnews.com/news/202612170931218923" }
+        ]
+      },
+      {
+        tone: "caution",
+        label: "우려·신중",
+        points: [
+          "외국인 순매도가 9거래일째 이어지고, 강달러·환율 상승이 외국인 수급의 부담으로 남아 있음",
+          "메모리 현물가 하락에 따른 업황 고점 우려와 18일 새벽 마이크론 실적 발표 전 변동성"
+        ],
+        sources: [
+          { name: "아주경제", url: "https://www.ajunews.com/view/20261217090821118" },
+          { name: "이투데이", url: "https://www.etoday.co.kr/news/view/2662004" }
+        ]
+      }
+    ],
+    terms: [
+      { word: "코스피", context: "美 반도체주 급등에 코스피가 상승 출발해 5,100선을 넘봤어요." },
+      { word: "필라델피아 반도체지수", context: "간밤 뉴욕에서 5.99% 급등하며 국내 반도체주 강세의 직접적 배경이 됐어요." },
+      { word: "순매도", context: "외국인이 전날까지 9거래일 연속 반도체주를 순매도했어요." },
+      { word: "피크아웃", context: "메모리 현물가 하락으로 업황 정점(피크아웃) 우려가 커졌다가 완화되는 흐름이에요." },
+      { word: "시가총액", context: "삼성전자가 시가총액 1,000조원 선을 이틀째 지켰어요." }
+    ],
+    sources: [
+      { name: "이투데이", title: "[특징주] 美 반도체주 급등에 삼성전자 ‘18만전자’ 회복…SK하이닉스 5%대 강세", url: "https://www.etoday.co.kr/news/view/2662004" },
+      { name: "파이낸셜뉴스(뉴스1)", title: "美 반도체주 급등에 삼전 2%·SK하닉 4% 상승 [핫종목]", url: "https://www.fnnews.com/news/202612170931218923" },
+      { name: "아주경제", title: "美 긴축 우려에 달러 강세…원·달러 환율 1350원대 초반 등락", url: "https://www.ajunews.com/view/20261217090821118" },
+      { name: "연합뉴스", title: "애플, 마이크론과 11.5조원 美반도체 동맹…5G 모뎀 메모리 공급", url: "https://www.yna.co.kr/view/AKR20261217006500091" }
+    ]
+  },
+  {
+    id: "news-2026-12-17-2",
+    category: "산업/기업",
+    title: "삼성전자, 올해 주주환원 100조원 넘을 듯…증권가 목표주가 40~53만원",
+    date: "2026-12-17",
+    time: "08:56",
+    summary: "하나증권과 DS투자증권은 삼성전자의 대규모 주주환원과 HBM 중심의 실적 개선을 근거로 잇따라 매수 의견과 높은 목표주가를 제시했다.",
+    neutral: [
+      "하나증권은 17일 삼성전자에 대해 투자의견 ‘매수’와 목표주가 40만원을 유지했다. 김록호 연구원은 올해 주주환원 규모가 100조원을 웃돌 것으로 추정되며, 이는 현재 시가총액의 약 10% 수준이라고 밝혔다.",
+      "DS투자증권도 투자의견 ‘매수’, 목표주가 53만원을 유지했다. 이수림 연구원은 내년 1월 실적 발표에서 50조~70조원 규모의 잔여 주주환원 집행 방안과 차기 주주환원정책이 공개될 것으로 예상했다.",
+      "두 증권사 모두 삼성전자의 4분기 영업이익 전망치를 소폭 낮췄지만, HBM과 장기 공급 계약으로 실적 변동성이 줄고 내년에는 역대 최대 수준의 영업이익을 낼 것으로 내다봤다.",
+      "삼성전자는 내년 1월 말 이사회에서 2027년 이후 적용할 신규 주주환원 정책을 확정해 발표하고, 올해 남은 주주환원 재원(55조~75조원)의 집행 방안도 함께 공개할 예정이다."
+    ],
+    perspectives: [
+      {
+        tone: "pos",
+        label: "기대·긍정",
+        points: [
+          "올해 주주환원 규모가 시가총액의 약 10%에 달해 주가 하단을 지지할 전망",
+          "HBM·장기 공급 계약으로 실적 변동성이 줄어 기존보다 강화된 주주환원 정책을 기대",
+          "우선주를 활용하면 10조~20조원 규모의 자사주 매입·소각이 가능하다는 분석"
+        ],
+        sources: [
+          { name: "파이낸셜뉴스", url: "https://www.fnnews.com/news/202612170852023803" },
+          { name: "조선비즈", url: "https://www.chosun.com/economy/stock-finance/2026/12/17/GRRTQZTFGE4DGZJUGMYTENLEMU/" }
+        ]
+      },
+      {
+        tone: "caution",
+        label: "우려·신중",
+        points: [
+          "스마트폰·PC 출하 부진과 연말 재고 조정으로 4분기 영업이익 전망치가 하향(하나증권 134조→126조원)",
+          "메모리 현물가격 하락에 따른 업황 고점 우려와 파운드리·시스템LSI 적자 확대 부담"
+        ],
+        sources: [
+          { name: "이데일리", url: "https://www.edaily.co.kr/News/Read?newsId=01754806645679504" },
+          { name: "이투데이", url: "https://www.etoday.co.kr/news/view/2661925" }
+        ]
+      }
+    ],
+    terms: [
+      { word: "주주환원", context: "삼성전자의 올해 주주환원 규모가 100조원을 웃돌 것으로 추정됐어요." },
+      { word: "자사주 매입·소각", context: "우선주를 활용하면 10조~20조원 규모의 자사주 매입·소각이 가능하다고 봤어요." },
+      { word: "PBR(주가순자산비율)", context: "삼성전자 주가가 12개월 선행 PBR 1.0배 내외까지 내려왔다는 분석이 나왔어요." },
+      { word: "HBM(고대역폭메모리)", context: "HBM과 장기 공급 계약으로 실적 변동성이 축소됐다는 평가예요." },
+      { word: "ASP(평균판매가격)", context: "4분기 D램·낸드 ASP가 전 분기 대비 각각 10%, 7% 상승할 것으로 내다봤어요." },
+      { word: "비트그로스", context: "스마트폰·PC 출하 부진에도 전체 D램 비트그로스는 24%에 달할 전망이에요." }
+    ],
+    sources: [
+      { name: "파이낸셜뉴스", title: "삼성전자, 올해 주주환원 100조원 넘을 듯…“주가 하단 지지”", url: "https://www.fnnews.com/news/202612170852023803" },
+      { name: "이데일리", title: "“시총 10%를 주주에게”…삼성전자 40만원 간다는 이유", url: "https://www.edaily.co.kr/News/Read?newsId=01754806645679504" },
+      { name: "조선비즈", title: "DS證 “삼성전자, 우선주 활용해 최대 20조원 자사주 매입·소각 가능…목표가 53만원”", url: "https://www.chosun.com/economy/stock-finance/2026/12/17/GRRTQZTFGE4DGZJUGMYTENLEMU/" },
+      { name: "이투데이", title: "DS證 “삼성전자, 메모리 가격 하락 우려 과도…내년 역대 최대 이익·주주환원 기대”", url: "https://www.etoday.co.kr/news/view/2661925" }
+    ]
+  },
+  {
+    id: "news-2026-12-17-3",
+    category: "거시경제",
+    title: "美 소비 호조에 강달러…원·달러 환율 1350원 안팎 등락, 1월 금리 인상 확률 80%",
+    date: "2026-12-17",
+    time: "09:49",
+    summary: "미국의 핵심 소매판매가 예상을 웃돌며 달러가 21개월 만에 최고 수준으로 강세를 보이자 원·달러 환율도 1350원대에서 오르내렸다.",
+    neutral: [
+      "17일 서울 외환시장에서 원·달러 환율은 오전 9시 24분 전날 주간 종가(1350.0원)보다 1.7원 오른 1351.7원에 거래됐다. 이날 새벽 6시에는 1355.0원까지 올랐다.",
+      "간밤 미국의 11월 핵심 소매판매가 전월 대비 0.7% 늘어 시장 예상(0.4%)을 웃돌면서 연준의 추가 긴축 경계가 다시 커졌다. 달러인덱스는 0.76% 오른 106.588로 21개월 만에 최고치를 기록했고, 1월 미 기준금리 인상 확률은 80.4%로 높아졌다.",
+      "국제유가가 중동 유조선 피격 소식으로 급등한 점도 물가·달러 강세 압력을 더했다. 다만 수출업체의 달러 매도(네고) 물량이 환율 상단을 제한하고 있다.",
+      "전날 원·달러 환율은 5.6원 오른 1350.0원에 주간 거래를 마감했으며, 이틀 새 30원 가까이 올라 한 달여 만의 최고 수준을 기록했다. 국내 기준금리는 현재 연 3.25%다."
+    ],
+    perspectives: [
+      {
+        tone: "caution",
+        label: "우려·신중",
+        points: [
+          "강달러·미 긴축 우려로 환율이 1350원대 중반까지 오르며 수입물가·인플레이션 부담이 커질 수 있음",
+          "환율 변동에 따른 평가손실 부담이 커진 외국인은 원화 자산 보유 비중을 줄이려는 유인이 강해질 수 있음(우리은행 민경원)"
+        ],
+        sources: [
+          { name: "이데일리", url: "https://www.edaily.co.kr/News/Read?newsId=01863046645679504" },
+          { name: "뉴스1", url: "https://www.news1.kr/finance/market-exr/6389752" }
+        ]
+      },
+      {
+        tone: "pos",
+        label: "완충·기대",
+        points: [
+          "연말까지 이어지는 수출업체의 달러 매도(네고) 물량과 반도체 기업의 달러 매도가 환율 상단을 제한할 전망",
+          "간밤 뉴욕증시 반등이 외국인 증시 순매도 축소로 이어질지가 관건(우리은행 1348~1360원 전망)"
+        ],
+        sources: [
+          { name: "아주경제", url: "https://www.ajunews.com/view/20261217090821118" },
+          { name: "이투데이", url: "https://www.etoday.co.kr/news/view/2661967" }
+        ]
+      }
+    ],
+    terms: [
+      { word: "환율", context: "원·달러 환율이 1350원 안팎에서 등락하고 있어요." },
+      { word: "달러인덱스", context: "달러인덱스가 106.588로 21개월 만에 최고치를 기록했어요." },
+      { word: "기준금리", context: "미국의 1월 기준금리 인상 확률이 80.4%까지 높아졌어요." },
+      { word: "긴축", context: "미 소비 호조로 연준의 추가 긴축 경계가 다시 짙어졌어요." },
+      { word: "네고", context: "수출업체 네고(달러 매도) 물량이 환율 상승 폭을 제한했어요." },
+      { word: "핵심 소매판매", context: "미국 11월 핵심 소매판매가 전월 대비 0.7% 늘어 예상(0.4%)을 웃돌았어요." },
+      { word: "bp(베이시스포인트)", context: "미 국채 10년물 금리는 5.4bp 오른 연 4.894%를 기록했어요." }
+    ],
+    sources: [
+      { name: "아주경제", title: "美 긴축 우려에 달러 강세…원·달러 환율 1350원대 초반 등락", url: "https://www.ajunews.com/view/20261217090821118" },
+      { name: "이데일리", title: "美 소비 호조에 강달러…환율 1350원대 중반 공방[외환브리핑]", url: "https://www.edaily.co.kr/News/Read?newsId=01863046645679504" },
+      { name: "뉴스1", title: "달러·원 환율 1350원 ‘소폭 하회’…美 반도체 반등 ‘위험 선호’ 회복", url: "https://www.news1.kr/finance/market-exr/6389752" },
+      { name: "이투데이", title: "매파 연준 강달러 공세 속 수출 네고 방어⋯“1350원 중심 등락” [환율전망]", url: "https://www.etoday.co.kr/news/view/2661967" }
+    ]
+  },
+  {
+    id: "news-2026-12-17-4",
+    category: "거시경제",
+    title: "신현송 한은 총재 “세종 이전은 심장을 몸에서 분리하는 것”…공개 반대",
+    date: "2026-12-16",
+    time: "17:33",
+    summary: "한국은행 세종 이전설이 불거진 가운데 신현송 총재가 중앙은행 독립성과 대외신인도 훼손을 우려하며 이례적으로 공개 반대 입장을 밝혔다.",
+    neutral: [
+      "신현송 한국은행 총재는 16일 오후 긴급 간부회의 뒤 내부망에 ‘직원 여러분께 드리는 글’을 올려 한국은행 본점의 지방 이전에 반대 입장을 밝혔다.",
+      "신 총재는 ‘한은은 행정기관이 아니다’라며 중앙은행은 정치와 행정으로부터 독립적으로 정책을 수행한다는 신뢰를 토대로 작동한다고 강조했다. 정부 방침으로 본점을 옮기면 중앙은행 제도에 대한 대내외 신뢰와 대외신인도에 부정적 영향이 미칠 수 있다고 봤다.",
+      "그는 중앙은행을 심장에 비유하며 ‘급작스러운 본점 이동은 심장을 몸에서 분리하는 것과 같다’고 말했다. 독일 연방은행(프랑크푸르트), 호주 중앙은행(시드니)처럼 주요국도 중앙은행을 금융 중심지에 둔다고 설명했다.",
+      "정부는 오는 23일 제2차 공공기관 지방이전 계획을 발표할 예정이며, 수도권 공공기관 350여 곳이 대상이다. 한국은행은 최근 여권을 중심으로 이전 대상에 거론되고 있다. 현행 한국은행법 제7조는 본점을 서울특별시에 두도록 해 실제 이전에는 법 개정이 필요하다. 한은 노동조합도 성명을 내고 법적 대응을 예고했다."
+    ],
+    perspectives: [
+      {
+        tone: "caution",
+        label: "반대·우려 (한은·노조)",
+        points: [
+          "중앙은행 독립성과 대내외 신뢰·국가 대외신인도가 훼손될 수 있다는 입장",
+          "금융결제 기간망이 있는 경제·금융 중심지에 본점이 있어야 하고, 법 개정 없이는 이전이 어렵다는 지적",
+          "한은 노조는 ‘졸속 불법 행정’이라며 총력 저지와 법적 대응을 예고"
+        ],
+        sources: [
+          { name: "한겨레", url: "https://www.hani.co.kr/arti/economy/economy_general/1292292.html" },
+          { name: "서울신문", url: "https://www.seoul.co.kr/news/economy/2026/12/16/20261216500225" },
+          { name: "머니투데이", url: "https://www.mt.co.kr/economy/2026/12/16/2026121615370798039" },
+          { name: "SBS", url: "https://news.sbs.co.kr/news/endPage.do?news_id=N1008896494" }
+        ]
+      },
+      {
+        tone: "neutral",
+        label: "추진 측 시각 (정부)",
+        points: [
+          "정부는 수도권 잔류를 최소화하고 지역균형발전을 위해 23일 2차 지방이전 계획을 발표할 예정",
+          "이전 대상은 수도권 공공기관 350여 곳이며, 한은은 아직 정부로부터 공식 통보를 받지는 않은 것으로 전해짐"
+        ],
+        sources: [
+          { name: "연합뉴스", url: "https://www.yna.co.kr/view/AKR20261216176200003" },
+          { name: "조선비즈", url: "https://www.chosun.com/economy/economy_general/2026/12/17/ME3TIYZVGA4WIMZZMU2TSMBRGE/" }
+        ]
+      }
+    ],
+    terms: [
+      { word: "중앙은행 독립성", context: "신 총재는 중앙은행이 정치·행정으로부터 독립적으로 정책을 수행해야 한다고 강조했어요." },
+      { word: "통화정책", context: "한은은 물가안정과 금융안정의 책무를 다해야 한다고 말했어요." },
+      { word: "금융결제망(한은금융망)", context: "한은 본점은 금융결제 기간망이 자리한 경제·금융 중심지에 있어야 한다고 했어요." },
+      { word: "금융통화위원회", context: "총재를 비롯한 금통위원과 경영진 모두 문제의 중요성을 인식하고 있다고 밝혔어요." },
+      { word: "대외신인도", context: "본점 이전이 국가 대외신인도에 부정적 영향을 미칠 수 있다고 우려했어요." },
+      { word: "공공기관 지방 이전", context: "정부가 23일 발표하는 2차 공공기관 지방이전 계획의 대상은 수도권 공공기관 350여 곳이에요." }
+    ],
+    sources: [
+      { name: "한겨레", title: "신현송 총재, 한은 ‘세종 이전설’에 “심장을 몸에서 분리하는 것”", url: "https://www.hani.co.kr/arti/economy/economy_general/1292292.html" },
+      { name: "서울신문", title: "신현송, 한은 지방이전설에 “심장을 몸에서 분리하는 것” 반대", url: "https://www.seoul.co.kr/news/economy/2026/12/16/20261216500225" },
+      { name: "머니투데이", title: "“한은 지방 이전, 대외신인도에 부정적 영향”...총재도 반대 입장", url: "https://www.mt.co.kr/economy/2026/12/16/2026121615370798039" },
+      { name: "SBS", title: "한은 지방이전 추진…총재 이례적 공개 반발", url: "https://news.sbs.co.kr/news/endPage.do?news_id=N1008896494" },
+      { name: "아시아경제", title: "신현송 “한은 지방 이전, 몸에서 심장 분리하는 충격 줄 것…금통위원·경영진 모두 엄중 인식”(종합)", url: "https://www.asiae.co.kr/article/2026121616105914669" },
+      { name: "연합뉴스", title: "정부, 23일 공공기관 2차 지방이전 계획 발표", url: "https://www.yna.co.kr/view/AKR20261216176200003" }
+    ]
+  },
+  {
+    id: "news-2026-12-17-5",
+    category: "부동산/건설",
+    title: "부실징후기업 308곳, 17년 만에 최다…부동산업 82곳으로 두 배 증가",
+    date: "2026-12-16",
+    time: "12:00",
+    summary: "금융감독원의 올해 정기 신용위험평가 결과 구조조정이 필요한 부실징후기업이 308곳으로 1년 새 39.4% 늘었고, 부동산업이 전체 증가분의 절반을 차지했다.",
+    neutral: [
+      "금융감독원은 16일 ‘2026년 정기 신용위험평가 결과’를 발표했다. 평가 대상 4,515개사 가운데 308개사가 부실징후기업(C·D등급)으로 선정돼 전년(221개사)보다 87개사(39.4%) 늘었다. 2009년 이후 17년 만에 가장 많은 수준이다.",
+      "경영정상화 가능성이 낮아 법원 회생절차 대상이 되는 D등급은 186개사로 69개사(59.0%) 급증했고, 워크아웃 대상인 C등급은 122개사로 18개사 늘었다.",
+      "업종별로는 부동산업 부실징후기업이 지난해 38개사에서 올해 82개사로 두 배 이상 늘어 전체의 26.6%를 차지했다. 전체 증가분의 절반 이상이 부동산업에서 나왔다. 대기업(신용공여 500억원 이상)은 17개사에서 36개사로 늘었다.",
+      "부실징후기업에 대한 금융권 신용공여액은 6조4,000억원(은행권 3조7,000억원)으로 전체 은행권 신용공여의 0.1% 수준이다. 금감원은 은행권 대손충당금 약 5,738억원이 추가로 필요하지만 BIS 자본비율 하락은 0.03%포인트로 은행 건전성 영향은 크지 않다고 밝혔다."
+    ],
+    perspectives: [
+      {
+        tone: "caution",
+        label: "우려·신중",
+        points: [
+          "부동산 경기 침체와 고금리·내수 부진이 겹치며 부동산업과 대기업으로 부실이 확산",
+          "반도체 호황과 부동산 침체가 대비되는 업종별 경기 양극화가 뚜렷",
+          "1분기 영업이익으로 이자조차 감당하지 못하는 기업 비율이 46.3%로 상승(한국은행)"
+        ],
+        sources: [
+          { name: "중앙일보", url: "https://www.joongang.co.kr/article/25488106" },
+          { name: "조선일보", url: "https://www.chosun.com/economy/economy_general/2026/12/17/PCADTRPGWBBUTJ2E27BOMS5ACU/" },
+          { name: "파이낸셜뉴스", url: "https://www.fnnews.com/news/202612161202222530" }
+        ]
+      },
+      {
+        tone: "pos",
+        label: "제한적·진정",
+        points: [
+          "부실징후기업 신용공여는 은행권 전체의 0.1%, BIS 자본비율 영향도 0.03%포인트로 건전성 영향은 제한적(금감원)",
+          "금감원은 워크아웃·회생절차를 통한 신속한 정상화와 일시적 유동성 위기 기업에 대한 신속금융지원을 추진"
+        ],
+        sources: [
+          { name: "파이낸셜뉴스", url: "https://www.fnnews.com/news/202612161105336363" },
+          { name: "조선비즈", url: "https://biz.chosun.com/stock/finance/2026/12/16/OXAHNJ4AC5BNRHYQCHP64JJZZQ/" }
+        ]
+      }
+    ],
+    terms: [
+      { word: "부실징후기업", context: "올해 부실징후기업이 308곳으로 17년 만에 가장 많았어요." },
+      { word: "신용위험평가", context: "금감원이 4,515개사를 대상으로 정기 신용위험평가를 실시했어요." },
+      { word: "워크아웃", context: "정상화 가능성이 높은 C등급 기업은 워크아웃 대상이에요." },
+      { word: "회생절차", context: "정상화 가능성이 낮은 D등급 기업 186곳은 법원 회생절차 대상이에요." },
+      { word: "대손충당금", context: "은행권이 대손충당금 약 5,738억원을 추가로 쌓아야 할 전망이에요." },
+      { word: "BIS 자본비율", context: "추가 충당금 적립에 따른 BIS 자본비율 하락은 0.03%포인트로 추정됐어요." },
+      { word: "프로젝트파이낸싱(PF)", context: "부동산 PF가 신용위험으로 번지며 부동산업 부실이 급증했어요." },
+      { word: "신용공여", context: "부실징후기업에 대한 금융권 신용공여액은 6조4,000억원이에요." }
+    ],
+    sources: [
+      { name: "중앙일보", title: "구조조정 내몰린 기업 17년 만에 최대…대기업·부동산업도 부실 급증", url: "https://www.joongang.co.kr/article/25488106" },
+      { name: "파이낸셜뉴스", title: "부실징후기업 308곳, 1년 새 39% 급증…4곳 중 1곳은 부동산업", url: "https://www.fnnews.com/news/202612161105336363" },
+      { name: "조선비즈", title: "부실징후기업 308곳 ‘5년 내 최다’…부동산·대기업 구조조정 빨간불", url: "https://biz.chosun.com/stock/finance/2026/12/16/OXAHNJ4AC5BNRHYQCHP64JJZZQ/" },
+      { name: "조선일보", title: "구조조정 대상 기업 308곳, 금융위기 이후 17년 만에 최다", url: "https://www.chosun.com/economy/economy_general/2026/12/17/PCADTRPGWBBUTJ2E27BOMS5ACU/" }
+    ]
+  },
+  {
+    id: "news-2026-12-17-6",
+    category: "글로벌/외신",
+    title: "국제유가 3% 안팎 급등…호르무즈 유조선 피격·美 원유재고 감소",
+    date: "2026-12-17",
+    time: "05:49",
+    summary: "중동 해상에서 유조선 피격이 잇따르고 미국 원유 재고가 예상과 달리 줄면서 국제유가가 3% 안팎 올랐다.",
+    neutral: [
+      "16일(현지시간) 뉴욕상업거래소에서 1월 인도분 WTI는 전 거래일보다 2.26달러(2.97%) 오른 배럴당 78.34달러, 브렌트유 2월물은 3.01달러(3.62%) 오른 86.18달러에 마감했다.",
+      "이란 혁명수비대는 호르무즈 해협에서 유조선 4척이 폭발해 화재가 발생했다고 주장했고, 이라크 바스라와 사우디 인근 해상에서도 유조선 피격 소식이 이어졌다. 로이터통신은 이란 측 발표를 독립적으로 확인하지 못했다고 전했다.",
+      "미 에너지정보청(EIA)에 따르면 지난 11일까지 한 주간 미국의 원유 재고는 약 207만 배럴 줄어 6주 만에 감소했다. 시장 예상은 86만 배럴 증가였다.",
+      "다만 국제에너지기구(IEA)가 내년 세계 원유 공급이 수요를 하루 평균 250만 배럴 웃돌 것으로 전망한 점 등 수요 둔화·공급과잉 우려는 상승 폭을 제한했다. 17일 아시아 시간에도 유가 상승세는 이어졌다."
+    ],
+    perspectives: [
+      {
+        tone: "pos",
+        label: "상승 요인",
+        points: [
+          "호르무즈 해협·이라크·사우디 인근 유조선 피격으로 원유 공급 차질 우려가 커짐",
+          "미국 원유 재고가 6주 만에 감소했고, 17일 아시아 시간에도 유가 상승세가 이어짐"
+        ],
+        sources: [
+          { name: "연합뉴스", url: "https://www.yna.co.kr/view/AKR20261217008600072" },
+          { name: "YTN", url: "https://www.ytn.co.kr/_ln/0104_202612170642044604" }
+        ]
+      },
+      {
+        tone: "caution",
+        label: "하락·제한 요인",
+        points: [
+          "IEA는 내년 공급이 수요를 하루 250만 배럴 웃돌 것으로 전망했고, 중국·인도의 원유 수요 둔화 우려도 남아 있음",
+          "유가 상승이 인플레이션과 달러 강세를 자극해 환율·금리에 부담으로 작용할 수 있음"
+        ],
+        sources: [
+          { name: "연합뉴스", url: "https://www.yna.co.kr/view/AKR20261217008600072" },
+          { name: "이투데이", url: "https://www.etoday.co.kr/news/view/2661910" }
+        ]
+      }
+    ],
+    terms: [
+      { word: "WTI", context: "WTI 1월물이 2.97% 오른 배럴당 78.34달러에 마감했어요." },
+      { word: "브렌트유", context: "브렌트유 2월물은 3.62% 오른 86.18달러에 마감했어요." },
+      { word: "호르무즈 해협", context: "이란 혁명수비대가 호르무즈 해협에서 유조선 4척이 폭발했다고 주장했어요." },
+      { word: "IEA(국제에너지기구)", context: "IEA는 내년 세계 원유 공급이 수요를 하루 250만 배럴 웃돌 것으로 전망했어요." },
+      { word: "원유 재고", context: "미국 원유 재고가 약 207만 배럴 줄어 6주 만에 감소했어요." },
+      { word: "공급과잉", context: "글로벌 원유 수요 둔화와 공급과잉 우려가 유가 상승 폭을 제한했어요." },
+      { word: "지정학 리스크", context: "중동 해상 유조선 피격으로 원유 공급 차질 우려가 커졌어요." }
+    ],
+    sources: [
+      { name: "연합뉴스", title: "국제유가, 美 원유재고 감소·중동 유조선 피격에 3% 안팎 급등", url: "https://www.yna.co.kr/view/AKR20261217008600072" },
+      { name: "YTN", title: "국제 유가, 중동 유조선 피격 소식에 3% 안팎 급등", url: "https://www.ytn.co.kr/_ln/0104_202612170642044604" },
+      { name: "이투데이", title: "국제유가, 유조선 피격·원유 재고 감소에 급등⋯WTI 2.97%↑ [상보]", url: "https://www.etoday.co.kr/news/view/2661910" }
+    ]
+  }
+];
+
+/* ---------------------------------------------------------
+   기사 상세 데이터: 리드 · 번호별 핵심 요약 · 이해도 퀴즈 · 배경 설명(1·2·3) · 배경 퀴즈
+   표기: ==...== 연한 파랑 형광펜, [[용어]] 파란 밑줄 + 탭하면 용어 해설 팝업
+   --------------------------------------------------------- */
+const DETAILS = {
+  "news-2026-12-17-1": {
+    lead: "애플-마이크론의 85억달러 메모리 계약과 미국 반도체주 급등이 국내 증시에 훈풍을 불어넣었다. 삼성전자는 ‘18만전자’를 회복했고 SK하이닉스도 5%대 강세를 보였다.",
+    keyPoints: [
+      "간밤 뉴욕증시에서 [[필라델피아 반도체지수]]가 5.99% 급등했다. 마이크론(7.87%)·AMD(9.30%)·엔비디아(3.41%)가 일제히 올랐다.",
+      "애플이 마이크론과 ==85억달러(약 11조5,000억원) 규모의 미국산 메모리 구매·협력 계약==을 맺은 것이 직접적 촉매가 됐다.",
+      "17일 오전 9시 1분 삼성전자는 3.45% 오른 ==18만원==, SK하이닉스는 5.02% 오른 123만5,000원에 거래됐다.",
+      "[[코스피]]는 오전 9시 13분 전일 대비 2.73% 오른 5,177.07을 기록하며 5,100선을 넘봤다.",
+      "외국인은 전날까지 9거래일 연속 반도체주를 [[순매도]]했지만, 전날 순매도 규모는 5,541억원으로 직전 8거래일 평균보다 44% 줄었다."
+    ],
+    quiz: {
+      question: "17일 국내 반도체주 강세의 직접적 배경으로 언급된 해외 계약은?",
+      options: ["애플-마이크론 85억달러 메모리 계약", "엔비디아-AMD 합병 발표", "삼성전자-TSMC 파운드리 계약"],
+      answer: 0,
+      explain: "애플이 마이크론과 미국산 메모리 반도체 구매·협력 계약을 체결한 소식이 미국과 국내 반도체주 반등을 이끌었어요."
+    },
+    background: {
+      title: "미국 반도체 랠리가 국내 증시로 번진 이유",
+      toc: ["애플-마이크론 계약과 필라델피아 반도체지수 급등", "삼성전자·SK하이닉스, 장 초반 동반 강세", "외국인 수급과 환율, 남은 변수"],
+      sections: [
+        {
+          heading: "애플-마이크론 계약과 필라델피아 반도체지수 급등",
+          items: [
+            "애플은 16일(현지시간) 마이크론과 ==5G 모뎀용 저전력 메모리(LPDDR5X)를 미국 버지니아 공장에서 생산·구매하는 85억달러 규모 계약==을 체결했다고 밝혔습니다.",
+            "이 소식에 마이크론은 7.87%, AMD는 9.30%, 엔비디아는 3.41% 올랐고 [[필라델피아 반도체지수]]는 5.99% 급등했습니다. 미국의 대중국 반도체 수출 규제 완화 기대감도 투자심리를 받쳤습니다.",
+            "==미국 반도체주가 밤사이 크게 오르면 다음 날 국내 반도체 대형주에도 매수 심리가 옮겨붙는 경우가 많습니다.== 메모리 업황의 정점([[피크아웃]]) 우려가 한풀 꺾인 것도 국내 반도체주에 힘을 보탰습니다."
+          ]
+        },
+        {
+          heading: "삼성전자·SK하이닉스, 장 초반 동반 강세",
+          items: [
+            "17일 오전 9시 1분 삼성전자는 전 거래일보다 3.45% 오른 ==18만원==에 거래됐고, SK하이닉스는 5.02% 오른 123만5,000원을 기록했습니다.",
+            "삼성전자는 [[시가총액]] 1,000조원 선을 이틀째 지켰고, SK스퀘어(4.41%)와 삼성전기(3.70%) 등 반도체 관련주도 함께 올랐습니다.",
+            "[[코스피]]는 오전 9시 13분 전일 대비 137.38포인트(2.73%) 오른 5,177.07을 나타냈습니다. 전날 5,000선을 지켜낸 데 이어 상승 출발한 것입니다."
+          ]
+        },
+        {
+          heading: "외국인 수급과 환율, 남은 변수",
+          items: [
+            "외국인은 전날까지 ==9거래일 연속 반도체주를 [[순매도]]==했지만, 전날 순매도 규모는 5,541억원으로 직전 8거래일 일평균(9,857억원)보다 약 44% 줄었습니다.",
+            "다만 외국인의 코스피 전체 순매도는 이어지고 있고, ==강달러·환율 상승은 외국인이 원화 자산 비중을 줄이려는 요인==으로 작용할 수 있습니다.",
+            "메모리 현물가 하락에 따른 [[피크아웃]] 우려와 18일 새벽 예정된 마이크론 실적 발표도 단기 변동성 요인으로 꼽힙니다."
+          ]
+        }
+      ]
+    },
+    bgQuiz: {
+      question: "외국인의 반도체주 순매도 규모가 전날 줄어든 배경으로 가장 적절한 것은?",
+      options: ["미국 반도체주 반등과 계약 소식으로 매도 강도가 약해져서", "외국인이 코스피에서 완전히 철수해서", "환율이 급락해 원화 자산을 모두 팔아서"],
+      answer: 0,
+      explain: "미국 반도체주 급등과 애플-마이크론 계약으로 투자심리가 개선되며 외국인의 매도 강도가 약해졌어요."
+    }
+  },
+  "news-2026-12-17-2": {
+    lead: "하나증권과 DS투자증권이 나란히 삼성전자에 매수 의견을 유지했다. 올해 주주환원 규모가 시가총액의 약 10%(100조원 안팎)에 달하고, 내년 1월 새 주주환원 정책이 나올 것이라는 기대다.",
+    keyPoints: [
+      "하나증권은 삼성전자에 대해 ==투자의견 ‘매수’, 목표주가 40만원==을 유지했다. 올해 [[주주환원]] 규모가 100조원을 웃돌아 시가총액의 약 10%에 달할 것으로 추정했다.",
+      "DS투자증권도 ‘매수’와 ==목표주가 53만원==을 유지했다. 전 거래일 종가(17만4,000원) 대비 3배가 넘는 수준이다.",
+      "삼성전자는 내년 1월 말 이사회에서 ==2027년 이후 적용할 새 주주환원 정책==을 확정하고, 남은 재원 55조~75조원의 집행 방안도 공개할 예정이다.",
+      "DS투자증권은 우선주를 활용하면 ==10조~20조원 규모의 [[자사주 매입·소각]]==이 가능하다고 봤다.",
+      "두 증권사 모두 [[HBM(고대역폭메모리)]]·장기 공급 계약으로 실적 변동성이 줄었지만, 메모리 현물가 하락과 스마트폰·PC 부진은 변수로 꼽았다."
+    ],
+    quiz: {
+      question: "하나증권이 추정한 삼성전자의 올해 주주환원 규모는?",
+      options: ["10조원 안팎", "100조원을 웃도는 수준", "500조원 안팎"],
+      answer: 1,
+      explain: "하나증권은 올해 주주환원 규모가 100조원을 상회해 시가총액의 약 10%에 달할 것으로 추정했어요."
+    },
+    background: {
+      title: "100조원 주주환원이 주가 하단을 지지한다는 논리",
+      toc: ["주주환원 100조원, 왜 주가를 받쳐 주나", "삼성전자가 내년 1월 내놓을 새 정책", "목표주가를 가른 기대와 우려"],
+      sections: [
+        {
+          heading: "주주환원 100조원, 왜 주가를 받쳐 주나",
+          items: [
+            "[[주주환원]]은 기업이 번 이익을 배당이나 [[자사주 매입·소각]] 등으로 주주에게 돌려주는 것입니다. ==돌려주는 규모가 클수록 주식을 팔려는 사람이 줄고 주가의 하단이 받쳐집니다.==",
+            "삼성전자 주가는 AI 투자 자금 우려로 12개월 선행 [[PBR(주가순자산비율)]] 1.0배 내외까지 내려왔습니다. 하나증권은 올해 주주환원 규모가 ==현재 시가총액 대비 약 10%==로, 글로벌 반도체 업체 중 최상위권이라고 평가했습니다.",
+            "DS투자증권은 금융산업 구조개선에 관한 법률 제약을 고려하더라도 ==우선주를 활용하면 10조~20조원 규모의 자사주 매입·소각이 가능==하다고 내다봤습니다."
+          ]
+        },
+        {
+          heading: "삼성전자가 내년 1월 내놓을 새 정책",
+          items: [
+            "삼성전자는 내년 1월 말 이사회에서 ==2027년 이후 적용할 신규 [[주주환원]] 정책==을 확정해 발표할 예정입니다. 올해 남은 잔여 재원 55조~75조원(DS투자증권 추정 50조~70조원)의 집행 방안도 함께 나올 전망입니다.",
+            "하나증권은 주주환원 규모 확대뿐 아니라 ==재원 산정 기간을 1년 단위로 바꾸는 방안==도 중장기 실적의 가시성을 높일 수 있다고 봤습니다.",
+            "[[HBM(고대역폭메모리)]]과 장기 공급 계약으로 실적 변동성이 줄어든 만큼 ==기존보다 강화된 정책이 나올 것이라는 기대==가 주가 반등의 열쇠로 꼽힙니다."
+          ]
+        },
+        {
+          heading: "목표주가를 가른 기대와 우려",
+          items: [
+            "기대 쪽 근거는 내년 실적 전망입니다. 하나증권은 내년 매출 1,005조원, 영업이익 616조원을 예상했고, DS투자증권은 ==4분기 D램·낸드 [[ASP(평균판매가격)]]이 전 분기 대비 각각 10%, 7% 오를 것==으로 봤습니다.",
+            "우려는 단기 실적입니다. 스마트폰·PC 출하 부진과 연말 재고 조정으로 4분기 영업이익 전망치가 하향됐고, 파운드리·시스템LSI 적자 확대와 [[피크아웃]] 논쟁도 남아 있습니다.",
+            "DS투자증권은 2027년 원·달러 환율 전망을 1,370원에서 1,308원으로 낮췄고, ==[[비트그로스]]가 가이던스를 밑돌아도 높은 가격 수준에서의 양적 성장이 이어질 것==으로 내다봤습니다."
+          ]
+        }
+      ]
+    },
+    bgQuiz: {
+      question: "증권가가 삼성전자의 주가 반등 열쇠로 꼽은 이벤트는?",
+      options: ["내년 1월 말 이사회의 새 주주환원 정책 발표", "스마트폰 출하량 감소 발표", "파운드리 사업 매각"],
+      answer: 0,
+      explain: "하나증권은 내년 1월 말 이사회에서 나올 신규 주주환원 정책이 주가 반등을 이끌 변수라고 했어요."
+    }
+  },
+  "news-2026-12-17-3": {
+    lead: "미국의 핵심 소매판매가 예상을 웃돌자 연준의 추가 긴축 경계가 다시 커졌다. 달러인덱스가 21개월 만에 최고치로 오르며 원·달러 환율도 1350원 안팎에서 오르내렸다.",
+    keyPoints: [
+      "17일 오전 9시 24분 원·달러 [[환율]]은 전날 주간 종가(1350.0원)보다 1.7원 오른 ==1351.7원==에 거래됐다. 새벽 6시에는 1355.0원까지 올랐다.",
+      "미국의 11월 [[핵심 소매판매]]가 전월 대비 ==0.7% 늘어 시장 예상(0.4%)을 웃돌았다==.",
+      "[[달러인덱스]]는 0.76% 오른 ==106.588로 21개월 만에 최고치==를 기록했다. 1월 미 [[기준금리]] 인상 확률은 80.4%로 높아졌다.",
+      "외국인의 원화 자산 축소 우려가 커졌지만, ==수출업체 [[네고]] 물량이 환율 상단을 제한==하고 있다.",
+      "전날 환율은 5.6원 오른 1350.0원에 마감해 이틀 새 30원 가까이 올랐다. 국내 [[기준금리]]는 연 3.25%다."
+    ],
+    quiz: {
+      question: "미국의 어떤 지표가 연준 추가 긴축 우려를 키웠나요?",
+      options: ["11월 핵심 소매판매가 전월 대비 0.7% 증가", "11월 실업률이 급등", "미국 원유 재고가 큰 폭으로 증가"],
+      answer: 0,
+      explain: "자동차·휘발유를 뺀 11월 핵심 소매판매가 0.7% 늘어 예상(0.4%)을 웃돌며 달러 강세와 긴축 경계를 키웠어요."
+    },
+    background: {
+      title: "미국 소비 지표 하나가 환율을 밀어 올린 이유",
+      toc: ["핵심 소매판매 호조와 연준 긴축 경계", "달러인덱스 21개월 최고…환율 1350원대", "환율을 막는 수출업체 네고와 남은 변수"],
+      sections: [
+        {
+          heading: "핵심 소매판매 호조와 연준 긴축 경계",
+          items: [
+            "미국 11월 소매판매는 전월 대비 보합이었지만, 자동차와 휘발유를 뺀 [[핵심 소매판매]]는 ==0.7% 늘어 시장 예상(0.4%)을 웃돌았습니다.==",
+            "소비가 꺾이지 않았다는 신호에 ==미국 연방준비제도(연준)의 추가 [[긴축]] 경계가 다시 짙어졌고==, 1월 [[기준금리]] 인상 확률은 80.4%로 높아졌습니다.",
+            "미국 국채 10년물 금리는 5.4bp 오른 연 4.894%를 기록했습니다. ==금리가 오르면 달러로 돈이 모이면서 달러 가치가 함께 오릅니다.=="
+          ]
+        },
+        {
+          heading: "달러인덱스 21개월 최고…환율 1350원대",
+          items: [
+            "주요 6개국 통화 대비 달러 가치를 나타내는 [[달러인덱스]]는 ==0.76% 오른 106.588==로 지난해 3월 이후 21개월 만에 최고치를 찍었습니다.",
+            "이 영향으로 17일 원·달러 [[환율]]은 새벽 6시 1355.0원, 오전 9시 24분 1351.7원에서 등락했습니다. 전날 주간 종가(1350.0원)보다 5.6원 오른 상태로 마감했고, ==이틀 새 30원 가까이 올랐습니다.==",
+            "미국 소비 지표와 함께 ==중동 유조선 피격으로 국제유가가 급등한 점==도 물가와 달러 강세 압력을 더했습니다."
+          ]
+        },
+        {
+          heading: "환율을 막는 수출업체 네고와 남은 변수",
+          items: [
+            "환율 상단을 제한하는 요인은 [[네고]]입니다. 수출업체가 달러로 받은 대금을 원화로 바꾸려고 달러를 팔면 ==환율이 내려가는 쪽으로 작용합니다.==",
+            "우리은행은 반도체 기업의 달러 매도 규모가 다소 약해졌지만 ==연말까지 꾸준히 나와 환율 상승을 제한할 것==이라며 1348~1360원을 이날 범위로 제시했습니다.",
+            "반대로 환율 변동에 따른 평가손실 부담이 커진 외국인은 ==원화 자산 보유 비중을 줄이고 달러로 바꿔 보낼 유인==이 커질 수 있습니다. 간밤 미국 반도체주 반등이 외국인 매도 축소로 이어질지가 관건입니다."
+          ]
+        }
+      ]
+    },
+    bgQuiz: {
+      question: "환율 상승 폭을 제한하는 요인으로 언급된 것은?",
+      options: ["수출업체의 달러 매도(네고) 물량", "외국인의 원화 자산 확대", "미국 기준금리 인하"],
+      answer: 0,
+      explain: "수출업체가 달러를 팔아 원화로 바꾸는 네고 물량이 많아지면 환율 상승 폭이 제한돼요."
+    }
+  },
+  "news-2026-12-17-4": {
+    lead: "한국은행 본점의 세종 이전설이 불거지자 신현송 총재가 긴급 간부회의를 열고 공개 반대 입장을 밝혔다. 중앙은행 독립성과 대외신인도 훼손을 우려한 것이다.",
+    keyPoints: [
+      "신현송 한은 총재는 16일 긴급 간부회의 뒤 내부망에 글을 올려 ==본점의 지방 이전에 반대 입장==을 밝혔다.",
+      "“한은은 행정기관이 아니다”라며 [[중앙은행 독립성]]과 대내외 신뢰·[[대외신인도]]가 훼손될 수 있다고 강조했다.",
+      "“급작스러운 본점 이동은 ==심장을 몸에서 분리하는 것과 같다==”고 비유했다. 독일·호주도 중앙은행을 금융 중심지에 둔다.",
+      "정부는 23일 ==제2차 [[공공기관 지방 이전]] 계획==을 발표한다. 수도권 공공기관 350여 곳이 대상이다.",
+      "현행 한국은행법 제7조는 본점을 서울에 두도록 해 실제 이전에는 ==법 개정이 필요==하다. 한은 노조도 법적 대응을 예고했다."
+    ],
+    quiz: {
+      question: "신현송 총재가 한국은행 본점을 옮기면 안 된다고 본 핵심 이유는?",
+      options: ["본점 이전 비용이 너무 비싸서", "중앙은행 독립성과 대내외 신뢰가 훼손될 수 있어서", "한국은행 직원 수가 너무 많아서"],
+      answer: 1,
+      explain: "신 총재는 중앙은행 제도에 대한 대내외 신뢰와 대외신인도가 훼손될 수 있다는 점을 핵심 이유로 들었어요."
+    },
+    background: {
+      title: "한국은행 본점을 세종으로 옮기려는 논의와 쟁점",
+      toc: ["정부의 2차 공공기관 지방이전 계획", "중앙은행 본점은 왜 금융 중심지에 두나", "법 개정과 한은 노조의 반대, 향후 일정"],
+      sections: [
+        {
+          heading: "정부의 2차 공공기관 지방이전 계획",
+          items: [
+            "정부는 오는 23일 한성숙 국무총리 주재로 ==제2차 공공기관 지방이전 계획==을 발표합니다. 이전 대상은 수도권 소재 공공기관 350여 곳이고, ‘수도권 잔류 최소화’가 원칙입니다.",
+            "지난 10월에도 정부는 수도권 중앙행정기관 44곳을 ==2027년부터 2031년까지 세종시로 옮기는 계획==을 확정했습니다. 금융위원회 등이 내년 하반기 세종으로 이동하는 만큼 한국은행 거론이 힘을 받았습니다.",
+            "한국은행은 그동안 이전 대상에 거론되지 않다가 ==최근 여권을 중심으로 급부상==한 것으로 전해집니다. 다만 한은은 아직 정부로부터 공식 통보를 받지는 않았습니다."
+          ]
+        },
+        {
+          heading: "중앙은행 본점은 왜 금융 중심지에 두나",
+          items: [
+            "[[중앙은행 독립성]]은 중앙은행이 ==정치와 행정으로부터 독립적으로 [[통화정책]]을 수행한다는 신뢰== 위에서 작동합니다. 신 총재는 정부 방침으로 본점을 이전하면 이 신뢰와 [[대외신인도]]가 훼손될 수 있다고 봤습니다.",
+            "한은 본점이 서울에 있어야 하는 실무적 이유도 있습니다. ==은행들이 큰돈을 실시간으로 주고받는 [[금융결제망(한은금융망)]]==과 금융회사들이 밀집한 곳에 있어야 정책 대응이 빠릅니다.",
+            "신 총재는 ==독일 연방은행은 프랑크푸르트에, 호주 중앙은행은 시드니에 있다==는 사례를 들며 주요국도 중앙은행을 금융 중심지에 둔다고 설명했습니다."
+          ]
+        },
+        {
+          heading: "법 개정과 한은 노조의 반대, 향후 일정",
+          items: [
+            "현행 ==한국은행법 제7조는 한은의 주된 사무소를 서울특별시에 두도록 규정==합니다. 다른 공공기관과 달리 본점을 세종으로 옮기려면 국회에서 법을 고쳐야 합니다.",
+            "한은 노동조합은 성명을 내고 ==‘졸속 불법 행정’이라며 총력 저지와 법적 대응==을 예고했습니다. 신 총재도 “[[금융통화위원회]]와 경영진 모두가 문제의 중요성을 깊이 인식하고 있다”고 밝혔습니다.",
+            "오는 23일 발표에서 한국은행이 이전 대상에 포함되는지가 관건입니다. ==이전이 결정돼도 법 개정과 한은의 반발을 거쳐야 해 논의가 길어질 가능성==이 있습니다."
+          ]
+        }
+      ]
+    },
+    bgQuiz: {
+      question: "한국은행 본점을 세종으로 옮기기 위해 꼭 필요한 것은?",
+      options: ["국회의 한국은행법 개정", "미국 연준의 승인", "세종시 주민투표"],
+      answer: 0,
+      explain: "현행 한국은행법 제7조가 본점을 서울에 두도록 규정해 이전하려면 법 개정이 필요해요."
+    }
+  },
+  "news-2026-12-17-5": {
+    lead: "금융감독원의 올해 정기 신용위험평가에서 부실징후기업이 308곳으로 1년 새 39.4% 늘었다. 부동산업이 두 배 넘게 늘며 전체 증가분의 절반을 차지했다.",
+    keyPoints: [
+      "금감원은 16일 ==2026년 정기 신용위험평가 결과==를 발표했다. 4,515개사 중 308개사가 [[부실징후기업]](C·D등급)으로 선정됐다.",
+      "전년(221개사)보다 ==87개사(39.4%) 늘어 2009년 이후 17년 만에 최다==다.",
+      "회생절차 대상인 D등급은 186개사로 59.0% 급증했고, [[워크아웃]] 대상 C등급은 122개사로 18개사 늘었다.",
+      "부동산업 부실징후기업이 지난해 38개사에서 ==올해 82개사로 두 배 이상 늘어 전체의 26.6%==를 차지했다.",
+      "은행권 [[BIS 자본비율]] 하락은 0.03%포인트로 ==건전성 영향은 제한적==이라고 금감원은 밝혔다."
+    ],
+    quiz: {
+      question: "올해 부실징후기업 증가분의 절반 이상을 차지한 업종은?",
+      options: ["반도체업", "부동산업", "자동차업"],
+      answer: 1,
+      explain: "부동산업 부실징후기업이 38곳에서 82곳으로 늘며, 전체 증가분(87곳)의 절반 이상을 차지했어요."
+    },
+    background: {
+      title: "반도체는 호황인데 부동산업 부실이 늘어난 까닭",
+      toc: ["부실징후기업 308곳, 17년 만에 최다", "부동산업·대기업으로 번진 부실", "은행 영향은 제한적, 구조조정 본격화"],
+      sections: [
+        {
+          heading: "부실징후기업 308곳, 17년 만에 최다",
+          items: [
+            "채권은행은 매년 거래 기업의 재무 상태와 빚 갚을 능력을 평가해 A~D등급을 매기고, ==C·D등급을 받은 곳을 [[부실징후기업]]==으로 분류합니다.",
+            "올해는 평가 대상 4,515개사 가운데 308개사가 [[부실징후기업]]으로 선정됐습니다. ==평가 대상은 0.7% 늘었는데 부실징후기업은 39.4% 늘어난 것==입니다.",
+            "정도도 심해졌습니다. 회생 가능성이 낮아 법원 [[회생절차]] 대상이 되는 ==D등급이 186개사로 69개사(59.0%) 급증==하며, 전체 증가분의 약 80%를 차지했습니다."
+          ]
+        },
+        {
+          heading: "부동산업·대기업으로 번진 부실",
+          items: [
+            "업종별로는 부동산업이 ==38개사에서 82개사로 두 배 이상 늘어 전체의 26.6%==를 차지했습니다. 전체 증가분의 절반 이상이 부동산업에서 나왔습니다.",
+            "부동산 경기 침체와 고금리·내수 부진이 겹치며 ==무리한 [[프로젝트파이낸싱(PF)]]이 신용위험으로 번진 모습==이라는 분석이 나옵니다.",
+            "대기업(신용공여 500억원 이상) 부실징후기업도 ==17개사에서 36개사로 두 배 넘게 늘었습니다==. 반도체 호황과 부동산 침체가 대비되며 업종별 경기 양극화가 뚜렷해졌습니다."
+          ]
+        },
+        {
+          heading: "은행 영향은 제한적, 구조조정 본격화",
+          items: [
+            "부실징후기업에 대한 금융권 [[신용공여]]액은 6조4,000억원이고, ==은행권 신용공여는 3조7,000억원으로 전체의 0.1% 수준==입니다.",
+            "은행권은 [[대손충당금]] 약 5,738억원을 추가로 쌓아야 하지만, ==[[BIS 자본비율]] 하락은 0.03%포인트에 그쳐 건전성 영향은 크지 않다==고 금감원은 밝혔습니다.",
+            "금감원은 부실징후기업이 [[워크아웃]]이나 법원 [[회생절차]]를 통해 ==신속하게 경영정상화에 나서도록 유도==하고, 일시적 유동성 위기 기업에는 신속금융지원과 프리워크아웃을 추진할 계획입니다."
+          ]
+        }
+      ]
+    },
+    bgQuiz: {
+      question: "금감원이 밝힌, 부실징후기업 증가가 은행 건전성에 미치는 영향은?",
+      options: ["BIS 자본비율이 3%포인트 하락해 치명적", "신용공여 비중이 0.1% 수준이라 영향이 제한적", "은행 20곳이 모두 적자로 전환"],
+      answer: 1,
+      explain: "부실징후기업에 대한 은행권 신용공여는 전체의 0.1%, BIS 자본비율 하락은 0.03%포인트로 추정돼 영향이 제한적이에요."
+    }
+  },
+  "news-2026-12-17-6": {
+    lead: "호르무즈 해협을 비롯한 중동 해상에서 유조선 피격이 잇따르고, 미국 원유 재고가 예상과 달리 줄면서 국제유가가 3% 안팎 급등했다.",
+    keyPoints: [
+      "16일(현지시간) 뉴욕에서 [[WTI]] 1월물은 ==2.97% 오른 78.34달러==, [[브렌트유]] 2월물은 3.62% 오른 86.18달러에 마감했다.",
+      "이란 혁명수비대는 ==[[호르무즈 해협]]에서 유조선 4척이 폭발·화재==했다고 주장했다. 로이터는 독립적으로 확인하지 못했다.",
+      "이라크 바스라와 사우디 인근 해상에서도 유조선 피격 소식이 이어졌다.",
+      "미국 [[원유 재고]]는 ==207만 배럴 줄어 6주 만에 감소==했다. 시장 예상은 86만 배럴 증가였다.",
+      "[[IEA(국제에너지기구)]]는 내년 원유 공급이 수요를 하루 250만 배럴 웃돌 것으로 봤다. ==[[공급과잉]] 우려가 상승 폭을 제한==했다."
+    ],
+    quiz: {
+      question: "국제유가 급등의 원인으로 언급되지 않은 것은?",
+      options: ["호르무즈 해협 등에서의 유조선 피격", "미국 원유 재고의 예상 밖 감소", "국제에너지기구(IEA)의 공급 부족 전망"],
+      answer: 2,
+      explain: "IEA는 오히려 내년 공급과잉(하루 250만 배럴)을 전망해 유가 상승 폭을 제한했어요."
+    },
+    background: {
+      title: "중동 유조선 피격이 국제유가를 밀어 올린 구조",
+      toc: ["호르무즈 해협과 중동 유조선 피격", "미국 원유 재고의 예상 밖 감소", "공급과잉 전망과 국내·세계 경제 파장"],
+      sections: [
+        {
+          heading: "호르무즈 해협과 중동 유조선 피격",
+          items: [
+            "[[호르무즈 해협]]은 중동 걸프 지역의 원유가 전 세계로 나가는 좁은 길목입니다. 이란 혁명수비대는 ==해협에서 유조선 4척이 폭발해 화재가 발생했다고 주장==했습니다.",
+            "이라크 바스라 항구 인근에서도 드론 공격을 받은 유조선이 불에 탔고, 사우디 라스알카프지 인근 해상에서도 유조선 피격이 보고됐습니다. ==로이터는 이란 측 발표를 독립적으로 확인하지 못했다==고 전했습니다.",
+            "공급 차질 우려가 커지자 ==[[WTI]] 1월물은 2.97% 오른 78.34달러, [[브렌트유]] 2월물은 3.62% 오른 86.18달러==에 마감했습니다."
+          ]
+        },
+        {
+          heading: "미국 원유 재고의 예상 밖 감소",
+          items: [
+            "미 에너지정보청(EIA)에 따르면 지난 11일까지 한 주간 미국의 [[원유 재고]]는 ==약 207만 배럴 줄어 6주 만에 감소==했습니다. 시장은 86만 배럴 증가를 예상했습니다.",
+            "재고가 줄면 ==수요에 비해 공급이 빠듯하다는 뜻==이어서 유가에 상승 압력을 줍니다. 여기에 뉴욕증시 강세로 위험선호 심리가 살아난 점도 유가를 받쳤습니다.",
+            "이틀째인 17일 아시아 시간에도 유가는 이어 올라 ==브렌트유가 배럴당 86.68달러, WTI가 78.91달러까지 오르는 등 [[지정학 리스크]]가 계속 반영==됐습니다."
+          ]
+        },
+        {
+          heading: "공급과잉 전망과 국내·세계 경제 파장",
+          items: [
+            "다만 [[IEA(국제에너지기구)]]는 ==내년 세계 원유 공급이 수요를 하루 평균 250만 배럴 웃돌 것==으로 전망했습니다. 중국·인도 수요 둔화 우려와 함께 [[공급과잉]]이 유가 상승 폭을 제한합니다.",
+            "유가 상승은 ==[[인플레이션]] 우려를 키우고 달러 강세와 함께 원·달러 [[환율]]에 상승 압력==으로 작용할 수 있습니다. 미국의 1월 금리 인상 확률이 높아진 배경에도 이런 물가 부담이 있습니다.",
+            "국내에서는 ==정유주 주가와 항공·해운 등 기름을 많이 쓰는 업종의 수익성==에도 영향을 줄 수 있어, 유가 흐름이 당분간 환율·금리와 함께 시장의 주요 변수로 꼽힙니다."
+          ]
+        }
+      ]
+    },
+    bgQuiz: {
+      question: "IEA가 내년 원유 시장에 대해 내놓은 전망은?",
+      options: ["공급이 수요를 하루 250만 배럴 웃도는 공급과잉", "공급이 수요보다 하루 250만 배럴 부족", "원유 수요가 완전히 사라짐"],
+      answer: 0,
+      explain: "IEA는 내년 세계 원유 공급이 수요를 하루 평균 250만 배럴 웃돌 것으로 전망했어요. 그래서 유가 상승 폭이 제한됐어요."
+    }
+  }
+};
+
+/* ---------------------------------------------------------
+   초기 샘플 데이터 (단어장 8개 · 스크랩 2개)
+   --------------------------------------------------------- */
+const SAMPLE_VOCAB_DEF = [
+  ["기준금리", "news-2026-12-17-3", "미국 소비 호조로 1월 기준금리 인상 확률이 80.4%까지 높아졌어요.", "memorized"],
+  ["환율", "news-2026-12-17-3", "원·달러 환율이 1350원 안팎에서 등락하고 있어요.", "learning"],
+  ["주주환원", "news-2026-12-17-2", "삼성전자의 올해 주주환원 규모가 100조원을 넘을 것으로 추산됐어요.", "learning"],
+  ["자사주 매입·소각", "news-2026-12-17-2", "DS투자증권은 우선주를 활용해 10조~20조원 자사주 매입·소각이 가능하다고 봤어요.", "learning"],
+  ["PBR(주가순자산비율)", "news-2026-12-17-2", "삼성전자 주가가 12개월 선행 PBR 1.0배 내외까지 내려왔다는 분석이 나왔어요.", "learning"],
+  ["HBM(고대역폭메모리)", "news-2026-12-17-2", "HBM과 장기 공급 계약으로 실적 변동성이 줄었다는 평가예요.", "learning"],
+  ["코스피", "news-2026-12-17-1", "美 반도체주 급등에 코스피가 5,000선 위에서 상승 출발했어요.", "memorized"],
+  ["부실징후기업", "news-2026-12-17-5", "올해 부실징후기업이 308곳으로 17년 만에 가장 많았어요.", "learning"]
+];
+const SAMPLE_VOCAB = SAMPLE_VOCAB_DEF.map(function(d, i){
+  const t = TERMS[d[0]];
+  return {
+    id: "voc-sample-" + (i + 1),
+    word: d[0], sub: t.sub, meaning: t.meaning, analogy: t.analogy,
+    context: d[2], articleId: d[1], scrapId: null,
+    status: d[3], createdAt: T0 - i * 60000, updatedAt: T0 - i * 60000
+  };
+});
+function makeSampleScrap(id, newsId, memo, offset){
+  const n = NEWS.filter(function(x){ return x.id === newsId; })[0];
+  return {
+    id: id, newsId: newsId, title: n.title, url: n.sources[0].url,
+    date: n.date, category: n.category, memo: memo, summary: n.summary,
+    createdAt: T0 - offset, updatedAt: T0 - offset
+  };
+}
+const SAMPLE_SCRAPS = [
+  makeSampleScrap("sc-sample-1", "news-2026-12-17-2",
+    "하나증권·DS투자증권 모두 매수 의견. 핵심 일정은 내년 1월 말 이사회의 새 주주환원 정책 발표. 남은 재원 55조~75조원을 어떻게 쓸지가 관전 포인트.", 1000),
+  makeSampleScrap("sc-sample-2", "news-2026-12-17-4",
+    "신현송 총재가 ‘심장을 몸에서 분리하는 것’에 비유하며 공개 반대. 23일 정부 발표 예정이고, 실제 이전하려면 한국은행법 7조 개정이 필요하다는 점 메모.", 2000)
+];
+
+/* ---------------------------------------------------------
+   상태 · 저장소
+   --------------------------------------------------------- */
+const firstRun = !localStorage.getItem(LS.scraps);
+let scraps = loadJSON(LS.scraps, null);
+if (!Array.isArray(scraps)) scraps = SAMPLE_SCRAPS.slice();
+let vocab = loadJSON(LS.vocab, null);
+if (!Array.isArray(vocab)) vocab = SAMPLE_VOCAB.slice();
+let deletedScraps = loadJSON(LS.delS, {}) || {};
+let deletedVocab = loadJSON(LS.delV, {}) || {};
+let cfg = Object.assign({ apiKey: "", autoSync: true }, loadJSON(LS.cfg, {}) || {});
+let syncCfg = Object.assign({ repo: "minmiuu7/readin-journal", token: "", lastSyncAt: 0, pauseUntil: 0 }, loadJSON(LS.sync, {}) || {});
+let streak = loadJSON(LS.state, null) || { count: 1, lastDate: todayStr() };
+
+if (firstRun) { saveScraps({ silent: true }); saveVocab({ silent: true }); saveState(); }
+
+let activeTab = "news";
+let currentArticleId = null;
+let currentScrapId = null;
+let termCtx = null;
+let wfEditId = null;
+let wfSource = { articleId: null, scrapId: null };
+let flash = null;
+let syncBusy = false, syncQueued = false, syncTimer = null, syncLastAttemptAt = 0, syncStatus = "ok";
+
+const ui = {
+  cat: "전체",
+  scrapCat: "전체",
+  scrapQ: "",
+  vocabFilter: "전체",
+  searchQ: "",
+  gemini: null
+};
+
+function $(id){ return document.getElementById(id); }
+function loadJSON(key, fb){
+  try { const v = JSON.parse(localStorage.getItem(key)); return v === null ? fb : v; } catch(e){ return fb; }
+}
+function saveJSON(key, v){ try { localStorage.setItem(key, JSON.stringify(v)); } catch(e){} }
+function saveScraps(o){ saveJSON(LS.scraps, scraps); if (!o || !o.silent) scheduleAutoSync(); }
+function saveVocab(o){ saveJSON(LS.vocab, vocab); if (!o || !o.silent) scheduleAutoSync(); }
+function saveDel(){ saveJSON(LS.delS, deletedScraps); saveJSON(LS.delV, deletedVocab); }
+function saveCfg(){ saveJSON(LS.cfg, cfg); }
+function saveSyncCfg(){ saveJSON(LS.sync, syncCfg); }
+function saveState(){ saveJSON(LS.state, streak); }
+function esc(s){
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+}
+function uid(p){ return p + "-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+function todayStr(){
+  const t = new Date();
+  return t.getFullYear() + "-" + String(t.getMonth() + 1).padStart(2, "0") + "-" + String(t.getDate()).padStart(2, "0");
+}
+function fmtDot(d){ return String(d || "").replace(/-/g, "."); }
+function fmtDateKo(d){
+  const p = String(d || "").split("-");
+  if (p.length !== 3) return d || "";
+  return p[0] + "년 " + Number(p[1]) + "월 " + Number(p[2]) + "일";
+}
+function fmtUrlShort(u){
+  try { const x = new URL(u); return (x.hostname.replace(/^www\./, "") + x.pathname).replace(/\/$/, ""); } catch(e){ return u || ""; }
+}
+function starSvg(on, size){
+  const s = size || 20;
+  return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="' + (on ? "currentColor" : "none") + '" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.6 9.7l5.8-.8L12 3.6z"/></svg>';
+}
+const DOC_SVG = '<svg class="t-doc" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>';
+function catChip(cat){ return '<span class="cat-chip ' + (CAT_CLASS[cat] || "c-macro") + '">' + esc(cat) + '</span>'; }
+function isInVocab(word){ return vocab.some(function(v){ return v.word === word; }); }
+function getScrapByNewsId(newsId){ return scraps.filter(function(s){ return s.newsId === newsId; })[0] || null; }
+function newsById(id){ return NEWS.filter(function(n){ return n.id === id; })[0] || null; }
+
+/* ---------- streak ---------- */
+function touchStreak(){
+  const today = todayStr();
+  if (!streak.lastDate) { streak = { count: 1, lastDate: today }; saveState(); }
+  else if (streak.lastDate !== today) {
+    const d1 = new Date(streak.lastDate + "T00:00:00");
+    const d2 = new Date(today + "T00:00:00");
+    const diff = Math.round((d2 - d1) / 86400000);
+    streak.count = diff === 1 ? (streak.count || 1) + 1 : 1;
+    streak.lastDate = today;
+    saveState();
+  }
+  renderStreak();
+}
+function renderStreak(){
+  const el = $("streakBadge");
+  if (el) el.textContent = "🔥 연속 " + (streak.count || 1) + "일";
+}
+
+/* ---------- toast ---------- */
+let toastTimer = null;
+function toast(msg){
+  const el = $("toast");
+  if (!el) return;
+  el.textContent = msg;
+  el.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ el.hidden = true; }, 2200);
+}
+
+/* ---------- modal stack ---------- */
+const modalStack = [];
+function openModal(id){
+  const m = $(id);
+  if (!m) return;
+  m.hidden = false;
+  if (modalStack.indexOf(id) < 0) modalStack.push(id);
+  document.body.classList.add("modal-open");
+}
+function closeModal(id){
+  const m = $(id);
+  if (!m) return;
+  m.hidden = true;
+  const i = modalStack.indexOf(id);
+  if (i >= 0) modalStack.splice(i, 1);
+  if (id === "detailModal" && !$("termModal").hidden) closeModal("termModal");
+  if (!modalStack.length) document.body.classList.remove("modal-open");
+}
+document.addEventListener("keydown", function(e){
+  if (e.key === "Escape" && modalStack.length) closeModal(modalStack[modalStack.length - 1]);
+});
+document.querySelectorAll(".modal-backdrop").forEach(function(b){
+  b.addEventListener("click", function(e){ if (e.target === b) closeModal(b.id); });
+});
+
+/* ---------------------------------------------------------
+   탭 · 렌더링
+   --------------------------------------------------------- */
+function setTab(tab){
+  activeTab = tab;
+  ["news", "scrap", "vocab", "search"].forEach(function(t){
+    const p = $("pane-" + t);
+    if (p) p.hidden = (t !== tab);
+  });
+  document.querySelectorAll(".tabbar .tb-btn").forEach(function(b){
+    b.classList.toggle("active", b.dataset.tab === tab);
+  });
+  if (tab === "news") renderFeed();
+  else if (tab === "scrap") renderScrapUI();
+  else if (tab === "vocab") renderVocabUI();
+  else if (tab === "search") renderSearch();
+  window.scrollTo({ top: 0 });
+}
+
+function renderCatBar(){
+  const el = $("catBar");
+  if (!el) return;
+  el.innerHTML = CATS.map(function(c){
+    return '<button type="button" class="cat-btn' + (ui.cat === c ? " active" : "") + '" data-act="set-cat" data-cat="' + esc(c) + '">' + esc(c) + '</button>';
+  }).join("");
+}
+
+function renderFeed(){
+  const list = $("feedList");
+  if (!list) return;
+  const sub = $("feedSub");
+  if (sub) sub.textContent = "2026년 12월 17일 목요일 · " + NEWS.length + "건 · 오전 10시 기준";
+  const items = NEWS.filter(function(n){ return ui.cat === "전체" || n.category === ui.cat; });
+  if (!items.length) {
+    list.innerHTML = '<div class="empty-state"><div class="empty-ico">📰</div><div class="empty-title">이 카테고리의 뉴스가 아직 없어요</div><div class="empty-sub">다른 카테고리를 골라 보세요.</div></div>';
+    return;
+  }
+  list.innerHTML = items.map(function(n, i){
+    const on = !!getScrapByNewsId(n.id);
+    return '<article class="feed-item" data-act="open-article" data-id="' + n.id + '">' +
+      '<div class="fi-num">' + (i + 1) + '</div>' +
+      '<div class="fi-main">' +
+        '<h3 class="fi-title">' + esc(n.title) + '</h3>' +
+        '<p class="fi-sum">' + esc(n.summary) + '</p>' +
+        '<div class="fi-meta">' +
+          '<span class="fi-date">' + n.date.slice(5).replace("-", ".") + " " + esc(n.time) + '</span>' +
+          catChip(n.category) +
+          '<span class="vbadge">✓ 언론사 ' + n.sources.length + '곳 교차검증</span>' +
+        '</div>' +
+      '</div>' +
+      '<button type="button" class="star-btn' + (on ? " on" : "") + '" data-act="toggle-star" data-id="' + n.id + '" aria-label="' + (on ? "스크랩 해제" : "스크랩") + '">' + starSvg(on) + '</button>' +
+    '</article>';
+  }).join("");
+}
+
+/* ----------스크랩 탭 ---------- */
+function scrapCounts(){
+  const m = {};
+  CATS.forEach(function(c){ m[c] = 0; });
+  scraps.forEach(function(s){ m["전체"] = (m["전체"] || 0) + 1; if (m[s.category] != null) m[s.category]++; });
+  return m;
+}
+function renderScrapUI(){
+  const counts = scrapCounts();
+  const sub = $("scrapSub");
+  if (sub) sub.textContent = "노션처럼 정리해 두는 기사 보관함 · " + scraps.length + "건";
+  const chips = $("scrapChips");
+  if (chips) {
+    chips.innerHTML = CATS.map(function(c){
+      return '<button type="button" class="fchip' + (ui.scrapCat === c ? " active" : "") + '" data-act="set-scrap-cat" data-cat="' + esc(c) + '">' + esc(c) + '<span class="cnt">' + (counts[c] || 0) + '</span></button>';
+    }).join("");
+  }
+  renderScrapList();
+}
+function renderScrapList(){
+  const wrap = $("scrapListWrap");
+  if (!wrap) return;
+  const q = ui.scrapQ.trim().toLowerCase();
+  const items = scraps.filter(function(s){
+    if (ui.scrapCat !== "전체" && s.category !== ui.scrapCat) return false;
+    if (!q) return true;
+    return [s.title, s.memo, s.summary, s.url, s.category].some(function(x){ return String(x || "").toLowerCase().indexOf(q) >= 0; });
+  }).sort(function(a, b){ return (b.createdAt || 0) - (a.createdAt || 0); });
+
+  if (!items.length) {
+    const hasAny = scraps.length > 0;
+    wrap.innerHTML = '<div class="tablecard"><div class="empty-state">' +
+      '<div class="empty-ico">' + (hasAny ? "🔍" : "📌") + '</div>' +
+      '<div class="empty-title">' + (hasAny ? "조건에 맞는 스크랩이 없어요" : "아직 스크랩한 기사가 없어요") + '</div>' +
+      '<div class="empty-sub">' + (hasAny ? "검색어나 카테고리를 바꿔 보세요." : "오늘의 뉴스에서 ☆를 누르거나 직접 추가해 보세요.") + '</div>' +
+      (hasAny ? "" : '<button type="button" class="btn btn-soft" data-act="tab" data-tab="news">오늘의 뉴스 보러 가기</button>') +
+      '</div></div>';
+    return;
+  }
+
+  const rows = items.map(function(s){
+    const hostPath = s.url ? fmtUrlShort(s.url) : "";
+    const memo = s.memo || s.summary || "";
+    return '<div class="trow" data-act="open-scrap" data-id="' + s.id + '">' +
+      '<div class="t-title">' + DOC_SVG + '<div class="t-tt"><div class="t-name">' + esc(s.title) + '</div>' + (memo ? '<div class="t-memo">' + esc(memo) + '</div>' : '') + '</div></div>' +
+      '<div class="t-date">' + fmtDot(s.date) + '</div>' +
+      '<div class="t-cat">' + catChip(s.category) + '</div>' +
+      (s.url
+        ? '<a class="t-url" href="' + esc(s.url) + '" target="_blank" rel="noopener" data-act="link-out" title="' + esc(s.url) + '">' + esc(hostPath) + '</a>'
+        : '<span class="t-url empty">URL 없음</span>') +
+      '<div class="t-more"><button type="button" class="t-star" data-act="unscrap" data-id="' + s.id + '" aria-label="스크랩 해제" title="스크랩 해제">' + starSvg(true, 18) + '</button></div>' +
+    '</div>';
+  }).join("");
+
+  wrap.innerHTML = '<div class="tablecard">' +
+    '<div class="thead"><div>기사 제목</div><div>날짜</div><div>카테고리</div><div>URL</div><div></div></div>' +
+    rows + '</div>';
+}
+
+/* ---------- 단어장 탭 ---------- */
+function renderVocabUI(){
+  const sub = $("vocabSub");
+  if (sub) sub.textContent = "뉴스에서 만난 단어를 쉬운 뜻과 실생활 비유로 정리해요 · " + vocab.length + "개";
+  const nLearn = vocab.filter(function(v){ return v.status !== "memorized"; }).length;
+  const nMem = vocab.filter(function(v){ return v.status === "memorized"; }).length;
+  const chips = $("vocabChips");
+  if (chips) {
+    const defs = [["전체", vocab.length], ["학습중", nLearn], ["외웠어요", nMem]];
+    chips.innerHTML = defs.map(function(d){
+      return '<button type="button" class="fchip' + (ui.vocabFilter === d[0] ? " active" : "") + '" data-act="set-vocab-filter" data-filter="' + d[0] + '">' + d[0] + '<span class="cnt">' + d[1] + '</span></button>';
+    }).join("");
+  }
+  const list = $("vocabList");
+  if (!list) return;
+  const items = vocab.filter(function(v){
+    if (ui.vocabFilter === "학습중") return v.status !== "memorized";
+    if (ui.vocabFilter === "외웠어요") return v.status === "memorized";
+    return true;
+  }).sort(function(a, b){ return (b.createdAt || 0) - (a.createdAt || 0); });
+
+  if (!items.length) {
+    list.innerHTML = '<div class="tablecard" style="grid-column:1/-1"><div class="empty-state"><div class="empty-ico">📖</div><div class="empty-title">' + (vocab.length ? "이 상태의 단어가 없어요" : "아직 저장한 단어가 없어요") + '</div><div class="empty-sub">오늘의 뉴스에서 용어 칩을 누르거나 용어 검색에서 단어를 찾아 저장해 보세요.</div></div></div>';
+    return;
+  }
+  list.innerHTML = items.map(function(v){
+    const mem = v.status === "memorized";
+    const art = v.articleId ? newsById(v.articleId) : null;
+    return '<article class="vcard' + (mem ? " mem" : "") + '">' +
+      '<div class="vhead">' +
+        '<div style="min-width:0">' +
+          '<div class="vword">' + esc(v.word) + '</div>' +
+          (v.sub ? '<div class="vsub">' + esc(v.sub) + '</div>' : '') +
+        '</div>' +
+        '<button type="button" class="vstatus ' + (mem ? "mem" : "learning") + '" data-act="toggle-vocab-status" data-id="' + v.id + '" title="눌러서 상태 바꾸기">' + (mem ? "외웠어요 ✓" : "학습중") + '</button>' +
+      '</div>' +
+      '<div class="vmean">' + esc(v.meaning) + '</div>' +
+      (v.analogy ? '<div class="van"><span class="vlabel">🏠 실생활 비유</span>' + esc(v.analogy) + '</div>' : '') +
+      (v.context ? '<div class="vctx"><span class="vlabel">📰 뉴스 문맥</span>' + esc(v.context) + '</div>' : '') +
+      '<div class="vfoot">' +
+        (art ? '<button type="button" class="vlink" data-act="open-article" data-id="' + art.id + '">관련 기사 보기 ›</button>' : '<span></span>') +
+        '<div class="vfoot-actions">' +
+          '<button type="button" class="mini-btn" data-act="edit-vocab" data-id="' + v.id + '">수정</button>' +
+          '<button type="button" class="mini-btn danger" data-act="delete-vocab" data-id="' + v.id + '">삭제</button>' +
+        '</div>' +
+      '</div>' +
+    '</article>';
+  }).join("");
+}
+
+/* ---------- 용어 검색 탭 ---------- */
+function buildDictEntries(){
+  const mine = vocab.map(function(v){
+    return { word: v.word, sub: v.sub, meaning: v.meaning, analogy: v.analogy, context: v.context, source: "mine", id: v.id, status: v.status };
+  });
+  const mineWords = {};
+  vocab.forEach(function(v){ mineWords[v.word] = true; });
+  const dict = Object.keys(TERMS).filter(function(w){ return !mineWords[w]; }).map(function(w){
+    return { word: w, sub: TERMS[w].sub, meaning: TERMS[w].meaning, analogy: TERMS[w].analogy, source: "dict" };
+  });
+  return { mine: mine, dict: dict };
+}
+function renderSearch(){
+  const box = $("searchResults");
+  if (!box) return;
+  const q = ui.searchQ.trim();
+  const all = buildDictEntries();
+  const ql = q.toLowerCase();
+
+  if (!q) {
+    let html = '<div class="res-head">📖 내 단어장 <span class="n">' + all.mine.length + '개</span></div>';
+    if (all.mine.length) {
+      html += '<div class="dict-list">' + all.mine.map(function(e){
+        return '<button type="button" class="dict-row" data-act="quick-term" data-word="' + esc(e.word) + '"><span class="dr-word">' + esc(e.word) + '</span><span class="dr-mean">' + esc(e.meaning) + '</span><span class="dr-tag">내 단어장</span></button>';
+      }).join("") + '</div>';
+    } else {
+      html += '<div class="tablecard"><div class="empty-state" style="padding:26px 14px"><div class="empty-sub">아직 저장한 단어가 없어요. 아래 용어사전에서 찾아 저장해 보세요.</div></div></div>';
+    }
+    html += '<div class="res-head">📚 기본 경제·시사 용어사전 <span class="n">' + Object.keys(TERMS).length + '개</span></div>';
+    html += '<div class="dict-list">' + Object.keys(TERMS).map(function(w){
+      return '<button type="button" class="dict-row" data-act="quick-term" data-word="' + esc(w) + '"><span class="dr-word">' + esc(w) + '</span><span class="dr-mean">' + esc(TERMS[w].meaning) + '</span></button>';
+    }).join("") + '</div>';
+    box.innerHTML = html;
+    return;
+  }
+
+  const merged = all.mine.concat(all.dict);
+  let results = merged.filter(function(e){
+    return (e.word + " " + e.sub + " " + e.meaning + " " + (e.analogy || "") + " " + (e.context || "")).toLowerCase().indexOf(ql) >= 0;
+  });
+  results.sort(function(a, b){
+    const aw = a.word.toLowerCase(), bw = b.word.toLowerCase();
+    const as = aw.indexOf(ql), bs = bw.indexOf(ql);
+    const a0 = aw === ql ? 0 : (as === 0 ? 1 : 2), b0 = bw === ql ? 0 : (bs === 0 ? 1 : 2);
+    if (a0 !== b0) return a0 - b0;
+    if (a.source !== b.source) return a.source === "mine" ? -1 : 1;
+    return aw.localeCompare(bw);
+  });
+
+  let html = "";
+  if (results.length) {
+    html += '<div class="res-head">검색 결과 <span class="n">' + results.length + '개</span></div>';
+    html += results.map(function(e){
+      const isMine = e.source === "mine";
+      const saved = isMine || isInVocab(e.word);
+      return '<div class="dcard">' +
+        '<div class="dhead">' +
+          '<span class="dword">' + esc(e.word) + '</span>' +
+          (e.sub ? '<span class="dsub">' + esc(e.sub) + '</span>' : '') +
+          '<span class="src-pill ' + (isMine ? "mine" : "dict") + '">' + (isMine ? "내 단어장" : "기본 용어사전") + '</span>' +
+          '<span class="dsave">' + (saved
+            ? '<span class="saved-tag">✓ ' + (isMine ? (e.status === "memorized" ? "외웠어요" : "학습중") : "단어장에 저장됨") + '</span>'
+            : '<button type="button" class="btn btn-soft btn-xs" data-act="dict-save" data-word="' + esc(e.word) + '">＋ 단어장에 저장</button>') + '</span>' +
+        '</div>' +
+        '<div class="dblock"><div class="dlabel">💡 쉬운 뜻</div><div class="dmean">' + esc(e.meaning) + '</div></div>' +
+        (e.analogy ? '<div class="dan"><div class="dlabel">🏠 실생활 비유</div>' + esc(e.analogy) + '</div>' : '') +
+        (e.context ? '<div class="vctx" style="margin-top:9px"><span class="vlabel">📰 뉴스 문맥</span>' + esc(e.context) + '</div>' : '') +
+      '</div>';
+    }).join("");
+  } else {
+    html += '<div class="empty-state" style="padding:26px 12px 18px"><div class="empty-ico">🔎</div><div class="empty-title">‘' + esc(q) + '’에 대한 용어를 찾지 못했어요</div><div class="empty-sub">내 단어장과 기본 용어사전에 없는 단어예요.</div></div>';
+    html += renderGeminiBox(q);
+  }
+  box.innerHTML = html;
+}
+function renderGeminiBox(q){
+  const g = ui.gemini;
+  let inner = "";
+  if (g && g.q === q && g.loading) {
+    inner = '<div class="g-loading"><span class="spinner"></span>Gemini가 뜻과 실생활 비유를 만들고 있어요…</div>';
+  } else if (g && g.q === q && g.error) {
+    inner = '<div class="g-err">' + esc(g.error) + '</div><div class="g-btns"><button type="button" class="btn btn-soft" data-act="gemini-lookup">다시 시도</button></div>';
+  } else if (g && g.q === q && g.result) {
+    const r = g.result;
+    const saved = isInVocab(r.word);
+    inner = '<div class="gcard">' +
+      '<div class="dhead"><span class="dword">' + esc(r.word) + '</span>' + (r.sub ? '<span class="dsub">' + esc(r.sub) + '</span>' : '') + '<span class="src-pill ai">✨ Gemini 생성</span></div>' +
+      '<div class="dblock"><div class="dlabel">💡 쉬운 뜻</div><div class="dmean">' + esc(r.meaning) + '</div></div>' +
+      (r.analogy ? '<div class="dan"><div class="dlabel">🏠 실생활 비유</div>' + esc(r.analogy) + '</div>' : '') +
+      '<div class="save-line">' + (saved
+        ? '<span class="saved-tag">✓ 단어장에 저장됨</span>'
+        : '<button type="button" class="btn btn-primary btn-xs" data-act="gemini-save">＋ 단어장에 저장</button>') + '</div>' +
+    '</div>';
+  } else if (!cfg.apiKey) {
+    inner = '<div class="g-note">✨ Gemini API 키가 아직 설정에 없어요.<br>설정에서 키를 넣으면 없는 용어의 뜻과 실생활 비유를 자동으로 만들어 줄게요.</div>' +
+      '<div class="g-btns"><button type="button" class="btn btn-primary" data-act="open-settings">⚙️ 설정에서 키 넣기</button><button type="button" class="btn btn-ghost" data-act="open-word-direct" data-word="' + esc(q) + '">✍️ 직접 입력하기</button></div>';
+  } else {
+    inner = '<button type="button" class="btn btn-gemini" data-act="gemini-lookup">✨ Gemini로 뜻·실생활 비유 생성하기</button><div class="g-note2">gemini-2.5-flash 모델로 검색해요</div>';
+  }
+  return '<div class="gemini-wrap"><div class="gemini-box">' + inner + '</div></div>';
+}
+async function geminiLookup(){
+  const q = ui.searchQ.trim();
+  if (!q) return;
+  if (!cfg.apiKey) { ui.gemini = null; renderSearch(); return; }
+  ui.gemini = { q: q, loading: true, error: "", result: null };
+  renderSearch();
+  const prompt = '경제·시사 용어 "' + q + '"에 대해 한국어로 정리해줘. ' +
+    '초보자도 바로 이해할 수 있는 쉬운 한 줄 뜻(meaning), 일상생활에서 비슷한 경우를 들어 설명하는 비유(analogy, 2문장 이내), 한자 또는 영문 표기(sub, 없으면 빈 문자열)를 JSON으로만 답해. ' +
+    '형식: {"word":"' + q.replace(/"/g, "") + '","sub":"...","meaning":"...","analogy":"..."}';
+  let lastErr = null;
+  try {
+    let text = "";
+    for (let i = 0; i < GEMINI_MODELS.length; i++) {
+      const model = GEMINI_MODELS[i];
+      try {
+        const res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent?key=" + encodeURIComponent(cfg.apiKey), {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: prompt }] }],
+            generationConfig: { temperature: 0.4, responseMimeType: "application/json" }
+          })
+        });
+        if (!res.ok) {
+          const t = await res.text().catch(function(){ return ""; });
+          const e = new Error("HTTP " + res.status + " " + t.slice(0, 160));
+          e.status = res.status;
+          lastErr = e;
+          if (res.status === 404) continue;
+          throw e;
+        }
+        const data = await res.json();
+        const parts = (data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts) || [];
+        text = parts.map(function(p){ return p.text || ""; }).join("");
+        if (text) break;
+      } catch (err) {
+        lastErr = err;
+        if (err && err.status === 404) continue;
+        throw err;
+      }
+    }
+    if (!text) throw lastErr || new Error("응답이 비어 있어요");
+    const clean = text.replace(/```json/gi, "").replace(/```/g, "").trim();
+    let j;
+    try { j = JSON.parse(clean); }
+    catch(e){ const m = clean.match(/\{[\s\S]*\}/); j = m ? JSON.parse(m[0]) : null; }
+    if (!j || !(j.meaning || j.easyMeaning)) throw new Error("응답 형식을 읽지 못했어요");
+    ui.gemini = {
+      q: q, loading: false, error: "",
+      result: {
+        word: q,
+        sub: j.sub || j.hanja || "",
+        meaning: j.meaning || j.easyMeaning || "",
+        analogy: j.analogy || j.example || ""
+      }
+    };
+  } catch (err) {
+    let msg = "Gemini를 호출하지 못했어요. 네트워크와 API 키를 확인해 주세요.";
+    const raw = (err && err.message) ? err.message : "";
+    if (err && err.status === 400 && /API_KEY_INVALID|API key not valid/i.test(raw)) msg = "Gemini API 키가 올바르지 않아요. 설정에서 키를 확인해 주세요.";
+    else if (err && err.status === 429) msg = "요청이 너무 많아요. 잠시 후 다시 시도해 주세요.";
+    else if (err && err.status === 404) msg = "사용할 수 있는 Gemini 모델을 찾지 못했어요.";
+    ui.gemini = { q: q, loading: false, error: msg, result: null };
+  }
+  renderSearch();
+}
+
+/* ---------------------------------------------------------
+   기사 상세 모달
+   --------------------------------------------------------- */
+const quizState = {};
+function qState(qid){ if (!quizState[qid]) quizState[qid] = { sel: null, checked: false }; return quizState[qid]; }
+function stripRich(s){ return String(s || "").replace(/==/g, "").replace(/\[\[([^\]]+)\]\]/g, "$1"); }
+function richText(str, ctx, articleId){
+  const parts = String(str || "").split(/(==[^=]+==)/g);
+  return parts.map(function(part){
+    let hl = false;
+    if (part.length >= 4 && part.indexOf("==") === 0 && part.lastIndexOf("==") === part.length - 2) { hl = true; part = part.slice(2, -2); }
+    const subs = part.split(/(\[\[[^\]]+\]\])/g);
+    const inner = subs.map(function(sx){
+      const m = sx.match(/^\[\[([^\]]+)\]\]$/);
+      if (m) {
+        const w = m[1];
+        return '<button type="button" class="iterm' + (isInVocab(w) ? " saved" : "") + '" data-act="open-term-inline" data-word="' + esc(w) + '" data-ctx="' + esc(ctx || "") + '" data-article="' + esc(articleId || "") + '">' + esc(w) + '</button>';
+      }
+      return esc(sx);
+    }).join("");
+    return hl ? '<mark class="hl">' + inner + '</mark>' : inner;
+  }).join("");
+}
+function quizHtml(q, qid, kicker){
+  if (!q) return "";
+  const st = qState(qid);
+  const opts = q.options.map(function(o, i){
+    let cls = "quiz-opt";
+    if (st.checked) {
+      if (i === q.answer) cls += " correct";
+      else if (st.sel === i) cls += " wrong";
+    } else if (st.sel === i) cls += " selected";
+    return '<button type="button" class="' + cls + '" data-act="quiz-select" data-qid="' + qid + '" data-idx="' + i + '"><span class="qo-ico"></span><span>' + esc(o) + '</span></button>';
+  }).join("");
+  let tail;
+  if (st.checked) {
+    const ok = st.sel === q.answer;
+    tail = '<div class="quiz-result ' + (ok ? "ok" : "no") + '">' + (ok ? "정답이에요! " : "아쉬워요. 정답은 " + (q.answer + 1) + "번이에요. ") + esc(q.explain || "") + '</div>';
+  } else {
+    tail = '<button type="button" class="quiz-check" ' + (st.sel === null ? "disabled" : "") + ' data-act="quiz-check" data-qid="' + qid + '">⚡ 정답 확인</button>';
+  }
+  return '<div class="quiz-card">' +
+    '<div class="quiz-kicker">' + esc(kicker || "이해도 확인 퀴즈") + '</div>' +
+    '<div class="quiz-q"><span class="qmark">Q</span><span>' + esc(q.question) + '</span></div>' +
+    '<div class="quiz-opts">' + opts + '</div>' + tail +
+  '</div>';
+}
+function bgSectionHtml(n, d){
+  const bg = d.background;
+  let html = '<div class="bg-box">' +
+    '<div class="bg-label">배경 설명</div>' +
+    '<div class="bg-title">' + esc(bg.title) + '</div>' +
+    '<ol class="bg-toc">' + bg.toc.map(function(t, i){
+      return '<li><span class="tn">' + (i + 1) + '.</span> ' + esc(t) + '</li>';
+    }).join("") + '</ol>' +
+  '</div>';
+  bg.sections.forEach(function(sec, i){
+    html += '<div class="bg-sec">' +
+      '<h4>' + (i + 1) + '. ' + esc(sec.heading) + '</h4>' +
+      '<ul>' + sec.items.map(function(it){
+        const plain = stripRich(it);
+        return '<li>' + richText(it, plain, n.id) + '</li>';
+      }).join("") + '</ul>' +
+    '</div>';
+  });
+  html += quizHtml(d.bgQuiz, n.id + ":bg", "배경 이해도 퀴즈");
+  return html;
+}
+function openArticle(id){
+  const n = newsById(id);
+  if (!n) return;
+  currentArticleId = id;
+  renderArticleModal(n, false);
+  openModal("detailModal");
+}
+function renderArticleModal(n, keepScroll){
+  if (!n) return;
+  const d = DETAILS[n.id] || {};
+  const on = !!getScrapByNewsId(n.id);
+  $("detailHead").innerHTML =
+    '<div class="mh-chips">' + catChip(n.category) + '<span class="mh-date">' + fmtDot(n.date) + " " + esc(n.time) + '</span></div>' +
+    '<button type="button" class="icon-btn" data-act="close-modal" data-target="detailModal" aria-label="닫기">✕</button>';
+  const body = $("detailBody");
+  const prevTop = keepScroll ? body.scrollTop : 0;
+
+  const keyHtml = (d.keyPoints || []).map(function(p, i){
+    return '<li><span class="knum">' + (i + 1) + '</span><div>' + richText(p, stripRich(p), n.id) + '</div></li>';
+  }).join("");
+
+  const kwHtml = n.terms.map(function(t){
+    const saved = isInVocab(t.word);
+    return '<button type="button" class="kw-chip' + (saved ? " saved" : "") + '" data-act="open-term" data-word="' + esc(t.word) + '" data-ctx="' + esc(t.context) + '" data-article="' + n.id + '"><span class="plus">' + (saved ? "✓" : "＋") + '</span>' + esc(t.word) + '<span class="arrow">›</span></button>';
+  }).join("") +
+  '<button type="button" class="kw-search" data-act="kw-search" data-word="' + esc(n.terms[0].word) + '">🔍 키워드 검색 ›</button>';
+
+  body.innerHTML =
+    '<h2 class="detail-title">' + esc(n.title) + '</h2>' +
+    (d.lead ? '<p class="detail-lead">' + esc(d.lead) + '</p>' : '') +
+    '<div class="detail-actions">' +
+      (on
+        ? '<button type="button" class="btn btn-starred" data-act="scrap-toggle" data-id="' + n.id + '">★ 스크랩됨</button>'
+        : '<button type="button" class="btn btn-primary" data-act="scrap-toggle" data-id="' + n.id + '">📌 스크랩하기</button>') +
+      '<a class="btn btn-ghost" href="' + esc(n.sources[0].url) + '" target="_blank" rel="noopener">원문 열기 ↗</a>' +
+    '</div>' +
+
+    '<section class="sec">' +
+      '<div class="sec-label"><span class="sec-dot"></span>핵심 요약</div>' +
+      '<ol class="key-list">' + keyHtml + '</ol>' +
+      quizHtml(d.quiz, n.id + ":main", "이해도 확인 퀴즈") +
+    '</section>' +
+
+    '<section class="sec" style="margin-top:16px">' +
+      (d.background ? bgSectionHtml(n, d) : '') +
+      '<div class="kw-wrap">' +
+        '<div class="sec-label" style="font-size:12px"><span class="sec-dot" style="height:12px"></span>핵심 키워드 <span class="sec-hint">눌러서 용어 해설 보기</span></div>' +
+        '<div class="kw-actions">' + kwHtml + '</div>' +
+      '</div>' +
+    '</section>' +
+
+    '<section class="sec">' +
+      '<div class="sec-label"><span class="sec-dot"></span>중립 교차검증 요약</div>' +
+      '<p class="sec-desc">여러 언론사가 공통으로 보도한 사실만 정리했어요.</p>' +
+      '<ul class="sum-list">' + n.neutral.map(function(t){ return '<li>' + esc(t) + '</li>'; }).join("") + '</ul>' +
+    '</section>' +
+
+    '<section class="sec">' +
+      '<div class="sec-label"><span class="sec-dot"></span>언론사별 시각 차이</div>' +
+      '<div class="persp-grid">' + n.perspectives.map(function(p){
+        const cls = p.tone === "pos" ? "p-pos" : (p.tone === "caution" ? "p-caution" : "p-neutral");
+        return '<div class="pcard ' + cls + '">' +
+          '<div class="p-label">' + esc(p.label) + '</div>' +
+          '<ul>' + p.points.map(function(pt){ return '<li>' + esc(pt) + '</li>'; }).join("") + '</ul>' +
+          '<div class="p-src">' + p.sources.map(function(s){
+            return '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.name) + ' ↗</a>';
+          }).join("") + '</div>' +
+        '</div>';
+      }).join("") + '</div>' +
+    '</section>' +
+
+    '<section class="sec">' +
+      '<div class="sec-label"><span class="sec-dot"></span>참고 기사 · 언론사 ' + n.sources.length + '곳</div>' +
+      '<div class="src-list">' + n.sources.map(function(s){
+        return '<a class="src-row" href="' + esc(s.url) + '" target="_blank" rel="noopener">' +
+          '<span class="src-media">' + esc(s.name) + '</span>' +
+          '<span class="src-title">' + esc(s.title) + '</span>' +
+          '<span class="src-arrow">↗</span></a>';
+      }).join("") + '</div>' +
+    '</section>';
+  body.scrollTop = prevTop;
+}
+function toggleScrapNews(newsId){
+  const n = newsById(newsId);
+  if (!n) return;
+  const ex = getScrapByNewsId(newsId);
+  if (ex) {
+    scraps = scraps.filter(function(s){ return s.id !== ex.id; });
+    deletedScraps[ex.id] = Date.now();
+    saveDel();
+    toast("스크랩을 해제했어요");
+  } else {
+    const now = Date.now();
+    scraps.unshift({
+      id: uid("sc"), newsId: n.id, title: n.title, url: n.sources[0].url,
+      date: n.date, category: n.category, memo: "", summary: n.summary,
+      createdAt: now, updatedAt: now
+    });
+    touchStreak();
+    toast("내 스크랩에 저장했어요 📌");
+  }
+  saveScraps();
+  renderFeed();
+  renderScrapUI();
+}
+
+/* ---------------------------------------------------------
+   용어 팝업
+   --------------------------------------------------------- */
+function openTerm(word, ctx, articleId){
+  const t = TERMS[word];
+  if (!t) return;
+  termCtx = { word: word, context: ctx || "", articleId: articleId || null };
+  renderTermModal();
+  openModal("termModal");
+}
+function renderTermModal(){
+  if (!termCtx) return;
+  const t = TERMS[termCtx.word];
+  if (!t) return;
+  const saved = isInVocab(termCtx.word);
+  $("termBody").innerHTML =
+    '<div class="term-top">' +
+      '<div><div class="term-word">' + esc(termCtx.word) + '</div>' + (t.sub ? '<div class="term-sub">' + esc(t.sub) + '</div>' : '') + '</div>' +
+      '<button type="button" class="icon-btn" style="margin-left:auto;background:#F1F5F9" data-act="close-modal" data-target="termModal" aria-label="닫기">✕</button>' +
+    '</div>' +
+    '<div class="tsec"><div class="tlabel">💡 쉬운 뜻</div><div class="tmean">' + esc(t.meaning) + '</div></div>' +
+    '<div class="tsec"><div class="tlabel">🏠 실생활 비유</div><div class="tan">' + esc(t.analogy) + '</div></div>' +
+    (termCtx.context ? '<div class="tsec"><div class="tlabel">📰 기사 속 문맥</div><div class="tctx">' + esc(termCtx.context) + '</div></div>' : '') +
+    '<div class="tmodal-actions">' +
+      (saved
+        ? '<button type="button" class="btn btn-soft" disabled style="opacity:.9">✓ 단어장에 저장됨</button>'
+        : '<button type="button" class="btn btn-primary" data-act="term-save">＋ 단어장에 저장</button>') +
+      '<button type="button" class="btn btn-ghost" data-act="close-modal" data-target="termModal">닫기</button>' +
+    '</div>';
+}
+function saveTermToVocab(){
+  if (!termCtx) return;
+  const w = termCtx.word;
+  if (isInVocab(w)) { toast("이미 단어장에 있어요"); return; }
+  const t = TERMS[w];
+  const now = Date.now();
+  vocab.unshift({
+    id: uid("voc"), word: w, sub: t.sub, meaning: t.meaning, analogy: t.analogy,
+    context: termCtx.context || "", articleId: termCtx.articleId || null, scrapId: (!$("scrapDetailModal").hidden ? currentScrapId : null),
+    status: "learning", createdAt: now, updatedAt: now
+  });
+  touchStreak();
+  saveVocab();
+  toast("단어장에 저장했어요 📖");
+  renderTermModal();
+  renderVocabUI();
+  if (currentArticleId && !$("detailModal").hidden) renderArticleModal(newsById(currentArticleId), true);
+  if (currentScrapId && !$("scrapDetailModal").hidden) renderScrapModal(currentScrapId);
+  renderSearch();
+}
+
+/* ---------------------------------------------------------
+   스크랩 상세 모달
+   --------------------------------------------------------- */
+function openScrap(id){
+  currentScrapId = id;
+  renderScrapModal(id);
+  openModal("scrapDetailModal");
+}
+function renderScrapModal(id){
+  const s = scraps.filter(function(x){ return x.id === id; })[0];
+  if (!s) return;
+  $("scrapHead").innerHTML =
+    '<div class="mh-chips">' + catChip(s.category) + '<span class="mh-date">' + fmtDot(s.date) + '</span></div>' +
+    '<button type="button" class="icon-btn" data-act="close-modal" data-target="scrapDetailModal" aria-label="닫기">✕</button>';
+  const linked = vocab.filter(function(v){
+    return (s.newsId && v.articleId === s.newsId) || v.scrapId === s.id;
+  });
+  const art = s.newsId ? newsById(s.newsId) : null;
+  const quickTerms = art ? art.terms.filter(function(t){ return !isInVocab(t.word); }) : [];
+  const memo = s.memo || s.summary || "";
+
+  $("scrapBody").innerHTML =
+    '<h2 class="sd-title">' + esc(s.title) + '</h2>' +
+    '<div class="sd-actions">' +
+      (s.url ? '<a class="btn btn-primary" href="' + esc(s.url) + '" target="_blank" rel="noopener">원문 열기 ↗</a>' : '') +
+      '<button type="button" class="btn btn-ghost" data-act="edit-scrap" data-id="' + s.id + '">메모 수정</button>' +
+      '<button type="button" class="btn btn-danger" data-act="delete-scrap" data-id="' + s.id + '">삭제</button>' +
+    '</div>' +
+    (s.url ? '<div class="sd-url"><span>🔗</span><a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.url) + '</a></div>' : '') +
+    '<section class="sec" style="margin-top:18px">' +
+      '<div class="sec-label"><span class="sec-dot"></span>내 메모 · AI 요약</div>' +
+      (memo ? '<div class="memo-box">' + esc(memo) + '</div>' : '<div class="memo-box empty">아직 메모가 없어요. ‘메모 수정’을 눌러 다른 AI로 정리한 요약이나 내 생각을 붙여넣어 보세요.</div>') +
+    '</section>' +
+    '<section class="sec">' +
+      '<div class="sec-label"><span class="sec-dot"></span>연결된 단어 <span class="sec-hint">' + linked.length + '개</span></div>' +
+      (linked.length
+        ? '<div class="linked-list">' + linked.map(function(v){
+            return '<div class="linked-item">' +
+              '<div style="min-width:0"><div class="linked-word">' + esc(v.word) + '</div><div class="linked-mean">' + esc(v.meaning) + '</div></div>' +
+              '<span class="linked-status ' + (v.status === "memorized" ? "mem" : "learning") + '">' + (v.status === "memorized" ? "외웠어요" : "학습중") + '</span>' +
+            '</div>';
+          }).join("") + '</div>'
+        : '<p class="sec-desc" style="margin-top:8px">이 기사에서 저장한 단어가 아직 없어요.</p>') +
+      (quickTerms.length
+        ? '<div class="term-chips" style="margin-top:10px">' + quickTerms.map(function(t){
+            return '<button type="button" class="term-chip" data-act="open-term" data-word="' + esc(t.word) + '" data-ctx="' + esc(t.context) + '" data-article="' + (s.newsId || "") + '">' + esc(t.word) + '<span class="tc-ico">＋</span></button>';
+          }).join("") + '</div>'
+        : '') +
+      '<button type="button" class="btn btn-soft btn-full" style="margin-top:13px" data-act="open-word-from-scrap" data-id="' + s.id + '">＋ 모르는 단어 추가</button>' +
+    '</section>';
+}
+
+/* ---------------------------------------------------------
+   스크랩 추가/수정 폼
+   --------------------------------------------------------- */
+function openScrapForm(editId){
+  const modal = $("scrapFormModal");
+  const title = $("scrapFormTitle");
+  const sfDate = $("sfDate");
+  if (editId) {
+    const s = scraps.filter(function(x){ return x.id === editId; })[0];
+    if (!s) return;
+    title.textContent = "✏️ 스크랩 메모 수정";
+    $("sfTitle").value = s.title || "";
+    $("sfUrl").value = s.url || "";
+    sfDate.value = s.date || todayStr();
+    $("sfCat").value = s.category || "거시경제";
+    $("sfMemo").value = s.memo || "";
+    sfDate.closest(".field").style.display = "none";
+    $("sfCat").closest(".field").style.display = "none";
+    $("sfTitle").closest(".field").style.display = "none";
+    $("sfUrl").closest(".field").style.display = "none";
+    modal.dataset.editId = editId;
+  } else {
+    title.textContent = "＋ 직접 스크랩 추가";
+    $("sfTitle").value = "";
+    $("sfUrl").value = "";
+    sfDate.value = todayStr();
+    $("sfCat").value = "거시경제";
+    $("sfMemo").value = "";
+    sfDate.closest(".field").style.display = "";
+    $("sfCat").closest(".field").style.display = "";
+    $("sfTitle").closest(".field").style.display = "";
+    $("sfUrl").closest(".field").style.display = "";
+    delete modal.dataset.editId;
+  }
+  openModal("scrapFormModal");
+  setTimeout(function(){ if (!modal.dataset.editId) $("sfTitle").focus(); else $("sfMemo").focus(); }, 60);
+}
+function saveScrapForm(){
+  const modal = $("scrapFormModal");
+  const editId = modal.dataset.editId;
+  const memo = $("sfMemo").value.trim();
+  if (editId) {
+    const s = scraps.filter(function(x){ return x.id === editId; })[0];
+    if (!s) return;
+    s.memo = memo;
+    s.updatedAt = Date.now();
+    saveScraps();
+    closeModal("scrapFormModal");
+    toast("메모를 저장했어요");
+    renderScrapUI();
+    if (!$("scrapDetailModal").hidden) renderScrapModal(editId);
+    return;
+  }
+  const title = $("sfTitle").value.trim();
+  let url = $("sfUrl").value.trim();
+  if (!title) { toast("기사 제목을 입력해 주세요"); $("sfTitle").focus(); return; }
+  if (url && !/^https?:\/\//i.test(url)) url = "https://" + url;
+  const now = Date.now();
+  const sc = {
+    id: uid("sc"), newsId: null, title: title, url: url,
+    date: $("sfDate").value || todayStr(), category: $("sfCat").value || "거시경제",
+    memo: memo, summary: "", createdAt: now, updatedAt: now
+  };
+  scraps.unshift(sc);
+  touchStreak();
+  saveScraps();
+  closeModal("scrapFormModal");
+  toast("내 스크랩에 추가했어요 📌");
+  if (ui.scrapCat !== "전체" && ui.scrapCat !== sc.category) ui.scrapCat = "전체";
+  renderScrapUI();
+  if (activeTab !== "scrap") setTab("scrap");
+}
+function deleteScrap(id){
+  const s = scraps.filter(function(x){ return x.id === id; })[0];
+  if (!s) return;
+  if (!confirm("스크랩에서 삭제할까요?\n「" + s.title + "」")) return;
+  scraps = scraps.filter(function(x){ return x.id !== id; });
+  deletedScraps[id] = Date.now();
+  saveDel();
+  saveScraps();
+  if (currentScrapId === id) { currentScrapId = null; closeModal("scrapDetailModal"); }
+  toast("스크랩에서 삭제했어요");
+  renderScrapUI();
+  renderFeed();
+}
+
+/* ---------------------------------------------------------
+   단어 추가/수정 폼
+   --------------------------------------------------------- */
+function openWordForm(opts){
+  opts = opts || {};
+  $("wordFormTitle").textContent = opts.editId ? "✏️ 단어 수정" : "＋ 단어장에 단어 추가";
+  pfReset();
+  if (opts.editId) {
+    const v = vocab.filter(function(x){ return x.id === opts.editId; })[0];
+    if (!v) return;
+    wfEditId = v.id;
+    wfSource = { articleId: v.articleId || null, scrapId: v.scrapId || null };
+    $("wfWord").value = v.word || "";
+    $("wfSub").value = v.sub || "";
+    $("wfMeaning").value = v.meaning || "";
+    $("wfAn").value = v.analogy || "";
+    $("wfCtx").value = v.context || "";
+  } else {
+    wfEditId = null;
+    if (opts.word) $("wfWord").value = opts.word;
+    if (opts.context) $("wfCtx").value = opts.context;
+    wfSource = { articleId: opts.articleId || null, scrapId: opts.scrapId || null };
+  }
+  openModal("wordModal");
+  setTimeout(function(){ const f = wfEditId ? $("wfMeaning") : $("wfWord"); if (!f.value) f.focus(); }, 60);
+}
+function pfReset(){
+  ["wfWord", "wfSub", "wfMeaning", "wfAn", "wfCtx"].forEach(function(id){ $(id).value = ""; });
+}
+function saveWordForm(){
+  const word = $("wfWord").value.trim();
+  const meaning = $("wfMeaning").value.trim();
+  if (!word) { toast("단어를 입력해 주세요"); $("wfWord").focus(); return; }
+  if (!meaning) { toast("쉬운 한 줄 뜻을 입력해 주세요"); $("wfMeaning").focus(); return; }
+  let sub = $("wfSub").value.trim();
+  let analogy = $("wfAn").value.trim();
+  if (!sub && TERMS[word]) sub = TERMS[word].sub || "";
+  if (!analogy && TERMS[word]) analogy = TERMS[word].analogy || "";
+  const now = Date.now();
+  if (wfEditId) {
+    const v = vocab.filter(function(x){ return x.id === wfEditId; })[0];
+    if (v) {
+      v.word = word; v.sub = sub; v.meaning = meaning; v.analogy = analogy;
+      v.context = $("wfCtx").value.trim(); v.updatedAt = now;
+    }
+    toast("단어를 수정했어요");
+  } else {
+    const existing = vocab.filter(function(x){ return x.word === word; })[0];
+    if (existing) {
+      existing.sub = sub || existing.sub; existing.meaning = meaning; existing.analogy = analogy || existing.analogy;
+      existing.context = $("wfCtx").value.trim() || existing.context; existing.updatedAt = now;
+      toast("이미 있는 단어라 내용을 업데이트했어요");
+    } else {
+      vocab.unshift({
+        id: uid("voc"), word: word, sub: sub, meaning: meaning, analogy: analogy,
+        context: $("wfCtx").value.trim(), articleId: wfSource.articleId || null, scrapId: wfSource.scrapId || null,
+        status: "learning", createdAt: now, updatedAt: now
+      });
+      toast("단어장에 저장했어요 📖");
+    }
+  }
+  touchStreak();
+  saveVocab();
+  closeModal("wordModal");
+  wfEditId = null;
+  renderVocabUI();
+  renderSearch();
+  if (!$("scrapDetailModal").hidden && currentScrapId) renderScrapModal(currentScrapId);
+  if (!$("detailModal").hidden && currentArticleId) renderArticleModal(newsById(currentArticleId), true);
+}
+function deleteVocab(id){
+  const v = vocab.filter(function(x){ return x.id === id; })[0];
+  if (!v) return;
+  if (!confirm("단어장에서 「" + v.word + "」을(를) 삭제할까요?")) return;
+  vocab = vocab.filter(function(x){ return x.id !== id; });
+  deletedVocab[id] = Date.now();
+  saveDel();
+  saveVocab();
+  toast("단어를 삭제했어요");
+  renderVocabUI();
+  renderSearch();
+  if (ui.gemini && ui.gemini.q) renderSearch();
+}
+function toggleVocabStatus(id){
+  const v = vocab.filter(function(x){ return x.id === id; })[0];
+  if (!v) return;
+  v.status = v.status === "memorized" ? "learning" : "memorized";
+  v.updatedAt = Date.now();
+  touchStreak();
+  saveVocab();
+  toast(v.status === "memorized" ? "외웠어요 ✓" : "학습중으로 바꿨어요");
+  renderVocabUI();
+  renderSearch();
+  if (!$("scrapDetailModal").hidden && currentScrapId) renderScrapModal(currentScrapId);
+}
+
+/* ---------------------------------------------------------
+   플래시카드 복습
+   --------------------------------------------------------- */
+function openFlash(){
+  if (!vocab.length) { toast("먼저 단어를 저장해 주세요"); return; }
+  flash = { list: vocab.slice(), idx: 0, showMean: false, showAn: false, done: false, mem: 0, again: 0 };
+  renderFlash();
+  openModal("flashModal");
+}
+function renderFlash(){
+  const body = $("flashBody");
+  if (!flash) return;
+  if (!flash.list.length) {
+    body.innerHTML = '<div class="flash-done"><div class="big">📖</div><h3>복습할 단어가 없어요</h3><p>단어장에 단어를 먼저 저장해 주세요.</p><button type="button" class="btn btn-primary" style="margin-top:16px" data-act="close-modal" data-target="flashModal">닫기</button></div>';
+    return;
+  }
+  if (flash.done) {
+    body.innerHTML =
+      '<div class="flash-done">' +
+        '<div class="big">🎉</div>' +
+        '<h3>플래시카드 복습 끝!</h3>' +
+        '<p>' + flash.list.length + '개 단어를 돌았어요<br>외웠어요 <b>' + flash.mem + '개</b> · 다시 볼게요 <b>' + flash.again + '개</b></p>' +
+        '<div class="flash-mark" style="margin-top:18px"><button type="button" class="btn btn-soft" data-act="flash-restart">한 번 더 복습</button><button type="button" class="btn btn-primary" data-act="close-modal" data-target="flashModal">닫기</button></div>' +
+      '</div>';
+    return;
+  }
+  const v = flash.list[flash.idx];
+  const pct = Math.round(((flash.idx + 1) / flash.list.length) * 100);
+  body.innerHTML =
+    '<div class="flash-wrap">' +
+      '<div class="flash-top"><span style="font-size:15px;font-weight:800;letter-spacing:-.3px">📇 플래시카드 복습</span><span class="flash-prog">' + (flash.idx + 1) + ' / ' + flash.list.length + '</span><button type="button" class="icon-btn" style="background:#F1F5F9;width:34px;height:34px" data-act="close-modal" data-target="flashModal" aria-label="닫기">✕</button></div>' +
+      '<div class="flash-bar"><i style="width:' + pct + '%"></i></div>' +
+      '<div class="flash-card">' +
+        '<div class="flash-word">' + esc(v.word) + '</div>' +
+        (v.sub ? '<div class="flash-sub">' + esc(v.sub) + '</div>' : '') +
+        (flash.showMean
+          ? '<div class="flash-reveal"><div class="flash-mean">' + esc(v.meaning) + '</div></div>'
+          : '<div class="flash-hidden">뜻이 기억나나요?<br>아래 버튼으로 뜻과 실생활 예시를 확인해 보세요.</div>') +
+        (flash.showAn
+          ? '<div class="flash-reveal">' + (v.analogy ? '<div class="flash-an">🏠 ' + esc(v.analogy) + '</div>' : '') + (v.context ? '<div class="flash-ctx">📰 ' + esc(v.context) + '</div>' : '') + '</div>'
+          : '') +
+      '</div>' +
+      '<div class="flash-controls">' +
+        '<button type="button" class="btn btn-ghost" data-act="flash-toggle-mean">' + (flash.showMean ? "🙈 뜻 가리기" : "👁 뜻 보기") + '</button>' +
+        '<button type="button" class="btn btn-soft" data-act="flash-toggle-an">' + (flash.showAn ? "예시 가리기" : "💡 실생활 예시 보기") + '</button>' +
+      '</div>' +
+      '<div class="flash-mark">' +
+        '<button type="button" class="btn btn-again" data-act="flash-mark-learning">다시 볼게요</button>' +
+        '<button type="button" class="btn btn-memorize" data-act="flash-mark-memorized">외웠어요 ✓</button>' +
+      '</div>' +
+      '<div class="flash-nav">' +
+        '<button type="button" data-act="flash-prev"' + (flash.idx === 0 ? " disabled" : "") + '>‹ 이전</button>' +
+        '<button type="button" data-act="flash-next"' + (flash.idx >= flash.list.length - 1 ? " disabled" : "") + '>다음 ›</button>' +
+      '</div>' +
+    '</div>';
+}
+function flashMove(step){
+  if (!flash) return;
+  const n = flash.idx + step;
+  if (n < 0 || n >= flash.list.length) return;
+  flash.idx = n; flash.showMean = false; flash.showAn = false;
+  renderFlash();
+}
+function flashMark(status){
+  if (!flash || flash.done) return;
+  const v = flash.list[flash.idx];
+  const src = vocab.filter(function(x){ return x.id === v.id; })[0];
+  if (src) {
+    src.status = status;
+    src.updatedAt = Date.now();
+  }
+  if (status === "memorized") flash.mem++; else flash.again++;
+  touchStreak();
+  saveVocab();
+  if (flash.idx >= flash.list.length - 1) { flash.done = true; }
+  else { flash.idx++; flash.showMean = false; flash.showAn = false; }
+  renderFlash();
+  renderVocabUI();
+  renderSearch();
+}
+
+/* ---------------------------------------------------------
+   설정 · Gemini 연결 확인 · 백업
+   --------------------------------------------------------- */
+function openSettings(){
+  $("cfgApiKey").value = cfg.apiKey || "";
+  $("cfgSyncRepo").value = syncCfg.repo || "minmiuu7/readin-journal";
+  $("cfgSyncToken").value = syncCfg.token || "";
+  $("cfgAutoSync").checked = !!cfg.autoSync;
+  $("cfgKeyMsg").textContent = "";
+  $("cfgKeyMsg").style.color = "";
+  renderSyncUI();
+  openModal("settingsModal");
+}
+function readSettingsFields(){
+  cfg.apiKey = $("cfgApiKey").value.trim();
+  cfg.autoSync = !!$("cfgAutoSync").checked;
+  syncCfg.repo = ($("cfgSyncRepo").value.trim() || "minmiuu7/readin-journal");
+  syncCfg.token = $("cfgSyncToken").value.trim();
+  saveCfg();
+  saveSyncCfg();
+}
+async function testGeminiKey(){
+  const k = $("cfgApiKey").value.trim();
+  const msg = $("cfgKeyMsg");
+  if (!k) { msg.style.color = "#B91C1C"; msg.textContent = "API 키를 먼저 넣어 주세요."; return; }
+  msg.style.color = "var(--muted)";
+  msg.textContent = "연결 확인 중…";
+  try {
+    const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models?key=" + encodeURIComponent(k));
+    if (!r.ok) {
+      const d = await r.json().catch(function(){ return {}; });
+      throw new Error(d.error && d.error.message ? d.error.message : ("HTTP " + r.status));
+    }
+    const d = await r.json();
+    const n = (d.models || []).length;
+    msg.style.color = "#047857";
+    msg.textContent = "연결 성공! 사용 가능한 모델 " + n + "개를 확인했어요.";
+  } catch (e) {
+    msg.style.color = "#B91C1C";
+    msg.textContent = "연결 실패 · " + (e.message || "키를 확인해 주세요");
+  }
+}
+function exportData(){
+  const data = { app: "news-note", version: 1, exportedAt: new Date().toISOString(), scraps: scraps, vocab: vocab, streak: streak };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  const t = new Date();
+  a.href = URL.createObjectURL(blob);
+  a.download = "news-note-backup-" + t.getFullYear() + String(t.getMonth() + 1).padStart(2, "0") + String(t.getDate()).padStart(2, "0") + ".json";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
+  toast("JSON 백업 파일을 내려받았어요");
+}
+function importData(file){
+  const reader = new FileReader();
+  reader.onload = function(){
+    try {
+      const d = JSON.parse(String(reader.result || ""));
+      if (!d || !Array.isArray(d.scraps) || !Array.isArray(d.vocab)) throw new Error("형식이 달라요");
+      scraps = mergeById(scraps, d.scraps, deletedScraps);
+      vocab = mergeById(vocab, d.vocab, deletedVocab);
+      saveScraps(); saveVocab();
+      renderAll();
+      toast("백업을 불러왔어요");
+    } catch(e){ toast("올바른 뉴스노트 JSON 파일이 아니에요"); }
+  };
+  reader.readAsText(file);
+}
+
+/* ---------------------------------------------------------
+   GitHub 비공개 저장소 동기화 (data/news-note.json)
+   --------------------------------------------------------- */
+function syncOn(){ return !!(syncCfg.repo && syncCfg.token); }
+function syncPaused(){ return syncCfg.pauseUntil && Date.now() < syncCfg.pauseUntil; }
+function syncPauseLeft(){ return Math.max(0, (syncCfg.pauseUntil || 0) - Date.now()); }
+function setSyncBadge(st){
+  syncStatus = st || "ok";
+  const el = $("syncBadge");
+  if (!el) return;
+  el.hidden = !syncOn();
+  const dot = $("syncBadgeDot"), lab = $("syncBadgeLabel");
+  if (dot) dot.className = "sync-dot " + (syncStatus === "err" ? "" : "ok");
+  if (lab) lab.textContent = syncStatus === "busy" ? "동기화 중…" : (syncStatus === "err" ? "동기화 오류" : "동기화됨");
+}
+function renderSyncUI(err){
+  setSyncBadge(syncStatus);
+  const st = $("syncState");
+  if (!st) return;
+  if (err) { st.style.color = "#B91C1C"; st.textContent = "오류 · " + (err.message || "연결 실패"); return; }
+  st.style.color = "var(--muted)";
+  if (!syncOn()) st.textContent = "저장소와 GitHub 토큰을 넣고 ‘연결 확인’을 눌러 주세요.";
+  else if (syncBusy) st.textContent = "동기화 중…";
+  else if (syncPaused()) st.textContent = "속도 제한으로 잠시 자동 동기화를 쉬고 있어요. ‘지금 동기화’를 눌러 시도할 수 있어요.";
+  else if (syncCfg.lastSyncAt) {
+    const t = new Date(syncCfg.lastSyncAt);
+    st.style.color = "var(--navy)";
+    st.textContent = "연결됨 · 마지막 동기화 " + String(t.getHours()).padStart(2, "0") + ":" + String(t.getMinutes()).padStart(2, "0");
+  } else st.textContent = "연결됨 · ‘지금 동기화’를 눌러 첫 동기화를 해 보세요.";
+}
+function b64EncodeUtf8(str){ return btoa(unescape(encodeURIComponent(str))); }
+function b64DecodeUtf8(b64){ return decodeURIComponent(escape(atob(b64.replace(/\n/g, "")))); }
+async function ghReq(url, opts){
+  opts = opts || {};
+  const res = await fetch(url, Object.assign({}, opts, {
+    cache: "no-store",
+    headers: Object.assign({
+      "Accept": "application/vnd.github+json",
+      "Authorization": "Bearer " + syncCfg.token
+    }, opts.headers || {})
+  }));
+  if (res.status === 403 || res.status === 429) {
+    const err = new Error("GitHub 속도 제한 (2분 후 재시도)");
+    err.rateLimited = true;
+    throw err;
+  }
+  return res;
+}
+async function ghReadSyncFile(repo){
+  const r = await ghReq("https://api.github.com/repos/" + repo + "/contents/" + SYNC_PATH);
+  if (r.status === 404) return { sha: null, payload: null };
+  if (!r.ok) { const d = await r.json().catch(function(){ return {}; }); throw new Error(d.message || ("HTTP " + r.status)); }
+  const data = await r.json();
+  let payload = null;
+  try { payload = JSON.parse(b64DecodeUtf8(data.content || "")); } catch(e){ payload = null; }
+  return { sha: data.sha, payload: payload };
+}
+async function ghWriteSyncFile(repo, payload, sha){
+  const body = { message: "Sync news-note data", content: b64EncodeUtf8(JSON.stringify(payload, null, 2)) };
+  if (sha) body.sha = sha;
+  const r = await ghReq("https://api.github.com/repos/" + repo + "/contents/" + SYNC_PATH, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body)
+  });
+  if (r.status === 409) { const e = new Error("Conflict"); e.status = 409; throw e; }
+  if (!r.ok) { const d = await r.json().catch(function(){ return {}; }); throw new Error(d.message || ("HTTP " + r.status)); }
+}
+function mergeById(localArr, remoteArr, delMap){
+  const map = new Map();
+  (remoteArr || []).concat(localArr || []).forEach(function(item){
+    if (!item || !item.id || delMap[item.id]) return;
+    const prev = map.get(item.id);
+    if (!prev) { map.set(item.id, item); return; }
+    const pt = prev.updatedAt || prev.createdAt || 0;
+    const ct = item.updatedAt || item.createdAt || 0;
+    if (ct >= pt) map.set(item.id, item);
+  });
+  return Array.from(map.values()).sort(function(a, b){ return (b.createdAt || b.updatedAt || 0) - (a.createdAt || a.updatedAt || 0); });
+}
+function buildSyncPayload(){
+  return {
+    app: "news-note", version: 1, updatedAt: Date.now(),
+    scraps: scraps, vocab: vocab,
+    deletedScraps: deletedScraps, deletedVocab: deletedVocab,
+    streak: { count: streak.count, lastDate: streak.lastDate }
+  };
+}
+function applyRemotePayload(rp){
+  if (!rp) return false;
+  deletedScraps = Object.assign({}, rp.deletedScraps || {}, deletedScraps);
+  deletedVocab = Object.assign({}, rp.deletedVocab || {}, deletedVocab);
+  saveDel();
+  const mS = mergeById(scraps, rp.scraps || [], deletedScraps);
+  const mV = mergeById(vocab, rp.vocab || [], deletedVocab);
+  const changed = JSON.stringify(mS) !== JSON.stringify(scraps) || JSON.stringify(mV) !== JSON.stringify(vocab);
+  scraps = mS; vocab = mV;
+  if (rp.streak && rp.streak.lastDate && (!streak.lastDate || rp.streak.lastDate > streak.lastDate)) {
+    streak.count = rp.streak.count || 1;
+    streak.lastDate = rp.streak.lastDate;
+    saveState();
+    renderStreak();
+  }
+  saveScraps({ silent: true });
+  saveVocab({ silent: true });
+  if (changed) {
+    renderFeed(); renderScrapUI(); renderVocabUI(); renderSearch();
+    if (!$("detailModal").hidden && currentArticleId) renderArticleModal(newsById(currentArticleId), true);
+    if (!$("scrapDetailModal").hidden && currentScrapId) renderScrapModal(currentScrapId);
+  }
+  return changed;
+}
+async function syncRun(){
+  if (!syncOn()) return { ok: false };
+  if (syncBusy) { syncQueued = true; return { ok: true, queued: true }; }
+  const repo = (syncCfg.repo || "").trim();
+  if (!/^[^/]+\/[^/]+$/.test(repo)) throw new Error("저장소를 아이디/저장소이름 형식으로 넣어 주세요.");
+  syncBusy = true;
+  syncLastAttemptAt = Date.now();
+  setSyncBadge("busy");
+  renderSyncUI();
+  try {
+    const remote = await ghReadSyncFile(repo);
+    applyRemotePayload(remote.payload);
+    const norm = function(p){
+      if (!p) return null;
+      return {
+        scraps: (p.scraps || []).slice().sort(function(a,b){ return String(a.id).localeCompare(String(b.id)); }),
+        vocab: (p.vocab || []).slice().sort(function(a,b){ return String(a.id).localeCompare(String(b.id)); }),
+        deletedScraps: p.deletedScraps || {}, deletedVocab: p.deletedVocab || {},
+        streak: p.streak || null
+      };
+    };
+    const nextPayload = buildSyncPayload();
+    const remoteStr = remote.payload ? JSON.stringify(norm(remote.payload)) : "";
+    const localStr = JSON.stringify(norm(nextPayload));
+    if (!remote.sha || remoteStr !== localStr) {
+      let curSha = remote.sha;
+      let curPayload = nextPayload;
+      for (let attempt = 0; attempt < 3; attempt++) {
+        try { await ghWriteSyncFile(repo, curPayload, curSha); break; }
+        catch (e) {
+          if (e.status !== 409 || attempt === 2) throw e;
+          await new Promise(function(r){ setTimeout(r, 250 + Math.floor(Math.random() * 350)); });
+          const again = await ghReadSyncFile(repo);
+          applyRemotePayload(again.payload);
+          curSha = again.sha;
+          curPayload = buildSyncPayload();
+        }
+      }
+    }
+    syncCfg.lastSyncAt = Date.now();
+    syncCfg.pauseUntil = 0;
+    saveSyncCfg();
+    syncBusy = false;
+    setSyncBadge("ok");
+    renderSyncUI();
+    return { ok: true };
+  } catch (err) {
+    if (err && err.rateLimited) { syncCfg.pauseUntil = Date.now() + 120000; saveSyncCfg(); }
+    syncBusy = false;
+    setSyncBadge("err");
+    renderSyncUI(err);
+    throw err;
+  } finally {
+    syncBusy = false;
+    if (syncQueued) {
+      syncQueued = false;
+      if (!syncPaused()) setTimeout(function(){ syncRun().catch(function(){}); }, 500);
+    }
+  }
+}
+function scheduleAutoSync(){
+  if (!syncOn() || !cfg.autoSync) return;
+  if (syncBusy) { syncQueued = true; return; }
+  clearTimeout(syncTimer);
+  if (syncPaused()) { syncTimer = setTimeout(scheduleAutoSync, syncPauseLeft() + 500); return; }
+  syncTimer = setTimeout(function(){
+    if (syncOn() && cfg.autoSync && !syncBusy && !syncPaused()) syncRun().catch(function(){});
+  }, 1500);
+}
+function maybeAutoPull(force){
+  if (!syncOn() || !cfg.autoSync || syncBusy || syncPaused()) return;
+  if (!force && Date.now() - syncLastAttemptAt < 4000) return;
+  syncRun().catch(function(){});
+}
+
+/* ---------------------------------------------------------
+   이벤트
+   --------------------------------------------------------- */
+document.addEventListener("click", function(e){
+  const el = e.target.closest("[data-act]");
+  if (!el) return;
+  const act = el.dataset.act;
+
+  if (act === "tab") { setTab(el.dataset.tab); return; }
+  if (act === "quick-search") {
+    setTab("search");
+    setTimeout(function(){ const s = $("searchInput"); if (s) { s.focus(); s.select(); } }, 80);
+    return;
+  }
+  if (act === "set-cat") { ui.cat = el.dataset.cat; renderCatBar(); renderFeed(); return; }
+  if (act === "open-settings") { openSettings(); return; }
+  if (act === "close-modal") { closeModal(el.dataset.target); return; }
+  if (act === "sync-now") {
+    if (!syncOn()) { openSettings(); return; }
+    syncRun().then(function(r){ toast(r && r.ok ? "동기화를 마쳤어요" : "저장소와 토큰을 먼저 넣어 주세요"); }).catch(function(er){ toast(er.message || "동기화 실패"); });
+    return;
+  }
+
+  if (act === "open-article") { openArticle(el.dataset.id); return; }
+  if (act === "toggle-star") { toggleScrapNews(el.dataset.id); return; }
+  if (act === "scrap-toggle") {
+    toggleScrapNews(el.dataset.id);
+    const n = newsById(el.dataset.id);
+    if (n && !$("detailModal").hidden) renderArticleModal(n, true);
+    return;
+  }
+  if (act === "open-term-inline") { openTerm(el.dataset.word, el.dataset.ctx || "", el.dataset.article || currentArticleId || ""); return; }
+  if (act === "quiz-select") {
+    const st = qState(el.dataset.qid);
+    if (st.checked) return;
+    st.sel = Number(el.dataset.idx);
+    if (currentArticleId && !$("detailModal").hidden) renderArticleModal(newsById(currentArticleId), true);
+    return;
+  }
+  if (act === "quiz-check") {
+    const st = qState(el.dataset.qid);
+    if (st.sel === null) return;
+    st.checked = true;
+    if (currentArticleId && !$("detailModal").hidden) renderArticleModal(newsById(currentArticleId), true);
+    return;
+  }
+  if (act === "kw-search") {
+    const w = el.dataset.word || "";
+    closeModal("detailModal");
+    ui.searchQ = w; ui.gemini = null;
+    const inp = $("searchInput"); if (inp) inp.value = w;
+    setTab("search");
+    renderSearch();
+    return;
+  }
+  if (act === "link-out") { e.stopPropagation(); return; }
+  if (act === "open-term") { openTerm(el.dataset.word, el.dataset.ctx || "", el.dataset.article || ""); return; }
+  if (act === "term-save") { saveTermToVocab(); return; }
+
+  /* 스크랩 탭 */
+  if (act === "set-scrap-cat") { ui.scrapCat = el.dataset.cat; renderScrapUI(); return; }
+  if (act === "open-scrap") { openScrap(el.dataset.id); return; }
+  if (act === "unscrap") {
+    e.stopPropagation();
+    const s = scraps.filter(function(x){ return x.id === el.dataset.id; })[0];
+    if (!s) return;
+    scraps = scraps.filter(function(x){ return x.id !== s.id; });
+    deletedScraps[s.id] = Date.now();
+    saveDel();
+    saveScraps();
+    toast("스크랩을 해제했어요");
+    renderScrapUI(); renderFeed();
+    return;
+  }
+  if (act === "open-scrap-form") { openScrapForm(null); return; }
+  if (act === "edit-scrap") { openScrapForm(el.dataset.id); return; }
+  if (act === "save-scrap-form") { saveScrapForm(); return; }
+  if (act === "delete-scrap") { deleteScrap(el.dataset.id); return; }
+  if (act === "open-word-from-scrap") {
+    const s = scraps.filter(function(x){ return x.id === el.dataset.id; })[0];
+    if (!s) return;
+    openWordForm({ context: "「" + s.title + "」 기사에서", articleId: s.newsId || null, scrapId: s.id });
+    return;
+  }
+
+  /* 단어장 */
+  if (act === "set-vocab-filter") { ui.vocabFilter = el.dataset.filter; renderVocabUI(); return; }
+  if (act === "toggle-vocab-status") { toggleVocabStatus(el.dataset.id); return; }
+  if (act === "edit-vocab") { openWordForm({ editId: el.dataset.id }); return; }
+  if (act === "delete-vocab") { deleteVocab(el.dataset.id); return; }
+  if (act === "open-word-form") { openWordForm({}); return; }
+  if (act === "open-word-direct") { openWordForm({ word: el.dataset.word || "" }); return; }
+  if (act === "save-word-form") { saveWordForm(); return; }
+
+  /* 플래시카드 */
+  if (act === "open-flash") { openFlash(); return; }
+  if (act === "flash-toggle-mean") { flash.showMean = !flash.showMean; renderFlash(); return; }
+  if (act === "flash-toggle-an") { flash.showAn = !flash.showAn; renderFlash(); return; }
+  if (act === "flash-mark-learning") { flashMark("learning"); return; }
+  if (act === "flash-mark-memorized") { flashMark("memorized"); return; }
+  if (act === "flash-prev") { flashMove(-1); return; }
+  if (act === "flash-next") { flashMove(1); return; }
+  if (act === "flash-restart") { flash = { list: vocab.slice(), idx: 0, showMean: false, showAn: false, done: false, mem: 0, again: 0 }; renderFlash(); return; }
+
+  /* 용어 검색 */
+  if (act === "quick-term") {
+    ui.searchQ = el.dataset.word; ui.gemini = null;
+    const inp = $("searchInput"); if (inp) inp.value = ui.searchQ;
+    renderSearch();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    return;
+  }
+  if (act === "dict-save") {
+    const w = el.dataset.word;
+    if (!TERMS[w] || isInVocab(w)) { renderSearch(); return; }
+    const t = TERMS[w];
+    const now = Date.now();
+    vocab.unshift({
+      id: uid("voc"), word: w, sub: t.sub, meaning: t.meaning, analogy: t.analogy,
+      context: "기본 경제·시사 용어사전에서 저장", articleId: null, scrapId: null,
+      status: "learning", createdAt: now, updatedAt: now
+    });
+    touchStreak(); saveVocab();
+    toast("단어장에 저장했어요 📖");
+    renderVocabUI(); renderSearch();
+    return;
+  }
+  if (act === "gemini-lookup") { geminiLookup(); return; }
+  if (act === "gemini-save") {
+    const r = ui.gemini && ui.gemini.result;
+    if (!r || isInVocab(r.word)) { renderSearch(); return; }
+    const now = Date.now();
+    vocab.unshift({
+      id: uid("voc"), word: r.word, sub: r.sub || "", meaning: r.meaning, analogy: r.analogy || "",
+      context: "용어 검색에서 Gemini로 생성", articleId: null, scrapId: null,
+      status: "learning", createdAt: now, updatedAt: now
+    });
+    touchStreak(); saveVocab();
+    toast("단어장에 저장했어요 📖");
+    renderVocabUI(); renderSearch();
+    return;
+  }
+});
+
+/* 입력 이벤트 */
+$("scrapSearch").addEventListener("input", function(e){ ui.scrapQ = e.target.value; renderScrapList(); });
+$("searchInput").addEventListener("input", function(e){
+  ui.searchQ = e.target.value;
+  if (ui.gemini && ui.gemini.q !== ui.searchQ.trim()) ui.gemini = null;
+  renderSearch();
+});
+$("searchInput").addEventListener("keydown", function(e){
+  if (e.key === "Enter") { e.preventDefault(); if (ui.searchQ.trim()) geminiLookupIfEmpty(); }
+});
+function geminiLookupIfEmpty(){ /* Enter는 결과가 없을 때만 Gemini 호출 */ const box = $("searchResults"); if (box && box.querySelector(".gemini-box") && cfg.apiKey && box.querySelector("[data-act=gemini-lookup]")) geminiLookup(); }
+
+$("btnKeyTest").addEventListener("click", testGeminiKey);
+$("btnSyncCheck").addEventListener("click", async function(){
+  readSettingsFields();
+  const st = $("syncState");
+  st.style.color = "var(--muted)";
+  st.textContent = "연결 확인 중…";
+  try {
+    const r = await ghReq("https://api.github.com/repos/" + syncCfg.repo);
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    renderSyncUI();
+    toast("비공개 저장소 연결을 확인했어요!");
+  } catch (e) { renderSyncUI(e); }
+});
+$("btnSyncNow").addEventListener("click", async function(){
+  readSettingsFields();
+  try {
+    const r = await syncRun();
+    toast(r && r.ok ? "동기화가 완료됐어요!" : "먼저 저장소와 GitHub 토큰을 넣어 주세요.");
+  } catch (e) { toast(e.message || "동기화 실패"); }
+});
+$("btnSaveSettings").addEventListener("click", function(){
+  readSettingsFields();
+  closeModal("settingsModal");
+  toast("설정을 저장했어요");
+  setSyncBadge(syncStatus);
+  renderSyncUI();
+  if (syncOn() && cfg.autoSync) scheduleAutoSync();
+  renderSearch();
+});
+$("btnExport").addEventListener("click", exportData);
+$("btnImport").addEventListener("click", function(){ $("importFile").click(); });
+$("importFile").addEventListener("change", function(e){
+  const f = e.target.files && e.target.files[0];
+  if (f) importData(f);
+  e.target.value = "";
+});
+
+function renderAll(){
+  renderCatBar();
+  renderFeed();
+  renderScrapUI();
+  renderVocabUI();
+  renderSearch();
+  renderStreak();
+  renderSyncBadgeState();
+}
+function renderSyncBadgeState(){ setSyncBadge(syncStatus); }
+
+document.addEventListener("visibilitychange", function(){ if (!document.hidden) maybeAutoPull(false); });
+window.addEventListener("focus", function(){ maybeAutoPull(false); });
+window.addEventListener("pageshow", function(){ maybeAutoPull(false); });
+
+/* Init */
+touchStreak();
+renderAll();
+renderSyncUI();
+if (syncOn() && cfg.autoSync) maybeAutoPull(true);
+</script>
+</body>
+</html>
