@@ -246,113 +246,177 @@ input,select,textarea{font-family:inherit;font-size:16px}
 .tb-btn:hover{background:#F8FAFC}
 .tb-btn.active:hover{background:var(--blue-wash)}
 
-/* ---------- 필기 요약 (패스포트 노트 88×125mm) ---------- */
+/* ---------- 필기 요약 (패스포트 노트 88×125mm · 상식노트 흐름) ---------- */
 .pp-tools{background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px 13px 11px;box-shadow:var(--shadow-sm);margin-bottom:14px}
 .pp-tools-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .pp-date{font-size:13px;font-weight:800;letter-spacing:.1px;color:var(--navy-deep);font-variant-numeric:tabular-nums}
 .pp-progress{margin-left:auto;font-size:11.5px;font-weight:700;color:var(--muted);white-space:nowrap}
 .pp-progress b{color:var(--navy);font-weight:800;font-variant-numeric:tabular-nums}
 .pp-bar{height:5px;border-radius:99px;background:#E8EEF7;overflow:hidden;margin-top:9px}
-.pp-bar > i{display:block;height:100%;width:0;background:linear-gradient(90deg,#B45309,#F59E0B);border-radius:99px;transition:width .25s ease}
+.pp-bar > i{display:block;height:100%;width:0;background:linear-gradient(90deg,#1E3A8A,#3B82F6);border-radius:99px;transition:width .25s ease}
 .pp-segs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
-.pp-seg{display:inline-flex;gap:2px;background:#F1F5F9;border-radius:999px;padding:3px}
-.pp-seg button{border:none;background:transparent;border-radius:999px;padding:6px 11px;font-size:12px;font-weight:700;color:var(--muted);letter-spacing:-.2px;white-space:nowrap}
+.pp-seg{display:inline-flex;gap:2px;background:#F1F5F9;border-radius:8px;padding:3px}
+.pp-seg button{border:none;background:transparent;border-radius:6px;padding:6px 11px;font-size:12px;font-weight:700;color:var(--muted);letter-spacing:-.2px;white-space:nowrap}
 .pp-seg button.active{background:#fff;color:var(--navy);font-weight:800;box-shadow:0 1px 3px rgba(15,23,42,.12)}
 .pp-tools-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
 .pp-tools-hint{font-size:10.5px;font-weight:600;color:var(--faint);letter-spacing:-.1px}
 .pp-stage{max-width:760px;margin:0 auto}
-.pp-spread{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
-.pp-paper{position:relative;background-color:#FCFBF7;border:1px solid #E6DFCE;border-radius:5px;box-shadow:0 8px 22px rgba(15,23,42,.08),inset 0 0 0 1px rgba(255,255,255,.65);padding:13px 12px 9px;overflow:hidden;color:#1F2937}
+.pp-cards{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}
+.pp-paper{position:relative;background-color:#FCFBF7;border:1px solid #E6DFCE;border-radius:5px;box-shadow:0 8px 22px rgba(15,23,42,.08),inset 0 0 0 1px rgba(255,255,255,.65);padding:13px 12px 10px;overflow:hidden;color:#1F2937;min-width:0}
 .pp-paper::before{content:"";position:absolute;inset:0;pointer-events:none}
 .pp-style-grid::before{background-image:linear-gradient(to right,rgba(120,140,170,.15) 1px,transparent 1px),linear-gradient(to bottom,rgba(120,140,170,.15) 1px,transparent 1px);background-size:14px 14px}
 .pp-style-lined::before{background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 21px,rgba(120,140,170,.20) 21px,rgba(120,140,170,.20) 22px)}
 .pp-style-plain::before{background:none}
 .pp-paper > *{position:relative;z-index:1}
-.pp-page{aspect-ratio:88/125;display:flex;flex-direction:column;min-width:0}
+.pp-page{display:flex;flex-direction:column;min-width:0}
 .pp-page-head{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:10.5px;font-weight:800;letter-spacing:.2px;color:#8A7A5C;border-bottom:1px solid rgba(138,122,92,.25);padding-bottom:5px;margin-bottom:2px;flex:0 0 auto}
-.pp-items{flex:1 1 auto;display:flex;flex-direction:column;min-height:0}
-.pp-item{padding:7px 0 6px;border-bottom:1px dashed rgba(138,122,92,.3);min-width:0}
-.pp-item:last-child{border-bottom:none}
-.pp-item-top{display:flex;align-items:center;gap:5px;min-width:0}
-.pp-num{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-width:17px;height:17px;padding:0 4px;border-radius:50px;background:#1E3A8A;color:#fff;font-size:10px;font-weight:800;line-height:1}
-.pp-item-top .cat-chip{font-size:10px;padding:1px 6px}
-.pp-mini{margin-left:auto;flex:0 0 auto;border:1px solid rgba(138,122,92,.35);background:rgba(255,255,255,.65);color:#6B5E45;border-radius:999px;padding:2px 8px;font-size:10px;font-weight:700;letter-spacing:-.1px;white-space:nowrap}
+.pp-meta{display:flex;align-items:center;gap:6px;min-width:0;margin-top:8px}
+.pp-idx{flex:0 0 auto;font-size:11.5px;font-weight:800;letter-spacing:.4px;color:var(--navy);font-variant-numeric:tabular-nums;line-height:1}
+.pp-meta .cat-chip{font-size:10px;padding:1px 6px}
+.pp-mini{flex:0 0 auto;border:1px solid rgba(138,122,92,.35);background:rgba(255,255,255,.65);color:#6B5E45;border-radius:6px;padding:3px 8px;font-size:10.5px;font-weight:700;letter-spacing:-.1px;line-height:1.35;white-space:nowrap}
 .pp-mini:hover{border-color:var(--navy);color:var(--navy);background:#fff}
-.pp-title{margin-top:4px;font-size:14px;font-weight:800;line-height:1.34;letter-spacing:-.35px;color:#111827}
-.pp-line{margin:3px 0 0;font-size:12.5px;line-height:1.55;letter-spacing:-.15px;color:#334155;font-weight:500}
-.pp-terms{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
-.pp-term{display:inline-flex;align-items:center;border:1px solid rgba(30,58,138,.22);background:rgba(238,244,255,.85);color:var(--navy);border-radius:999px;padding:2px 8px;font-size:10.5px;font-weight:700;letter-spacing:-.1px;line-height:1.45;white-space:nowrap}
+.pp-meta .pp-mini{margin-left:auto}
+.pp-title{margin:5px 0 0;font-size:16px;font-weight:800;line-height:1.36;letter-spacing:-.35px;color:#111827}
+.pp-block{margin-top:12px;min-width:0}
+.pp-label{display:flex;align-items:baseline;gap:6px;font-size:10.5px;font-weight:800;letter-spacing:.25px;color:#8A7A5C;margin-bottom:4px;line-height:1.4}
+.pp-label-hint{margin-left:auto;font-size:10px;font-weight:600;letter-spacing:-.1px;color:#A89A7E}
+.pp-headline{font-size:16.5px;font-weight:800;line-height:1.46;letter-spacing:-.38px;color:#111827}
+.pp-headline .iterm{font-weight:800}
+.pp-subnotes{margin-top:5px;display:flex;flex-direction:column;gap:2px}
+.pp-subnote{font-size:11.5px;line-height:1.55;color:#6B5E45;letter-spacing:-.1px}
+.pp-subnote b{font-weight:800;color:#4B5563}
+.pp-nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.pp-numitem{min-width:0;padding:6px 8px 7px;border:1px solid rgba(138,122,92,.28);border-radius:6px;background:rgba(255,255,255,.58)}
+.pp-numl{display:block;font-size:10px;font-weight:700;color:#7A6C52;letter-spacing:.05px;line-height:1.4}
+.pp-numv{display:block;margin-top:1px;font-size:12.5px;font-weight:800;color:var(--navy-deep);line-height:1.42;letter-spacing:-.15px;font-variant-numeric:tabular-nums}
+.pp-calc{margin-top:6px;font-size:11.5px;line-height:1.55;color:#5B5240;letter-spacing:-.1px}
+.pp-calc b{font-weight:800;color:#8A7A5C;margin-right:4px}
+.pp-flowlabel{display:flex;align-items:baseline;gap:6px;margin-bottom:5px;font-size:13px;font-weight:800;color:#111827;letter-spacing:-.2px;line-height:1.45}
+.pp-flowtag{flex:0 0 auto;display:inline-block;padding:1px 5px;border-radius:4px;background:var(--blue-wash);border:1px solid var(--blue-edge);color:var(--navy);font-size:10px;font-weight:800;letter-spacing:.3px;line-height:1.5}
+.pp-flow{display:flex;flex-direction:column}
+.pp-step{display:flex;align-items:flex-start;gap:6px;min-width:0}
+.pp-stepno{flex:0 0 auto;font-size:13px;font-weight:800;color:var(--navy);line-height:1.62}
+.pp-steptext{min-width:0;font-size:13.5px;line-height:1.64;color:#273244;letter-spacing:-.15px;font-weight:500}
+.pp-arrow{font-size:10.5px;line-height:1;color:#9AA3B2;font-weight:800;padding:3px 0 3px 3px}
+.pp-notes{display:flex;flex-direction:column;gap:5px}
+.pp-note{font-size:12.5px;line-height:1.58;color:#334155;letter-spacing:-.12px}
+.pp-noteterm{display:inline;border:none;background:transparent;padding:0;margin:0;font:inherit;font-weight:800;color:var(--navy);border-bottom:1.5px solid rgba(30,58,138,.32);line-height:1.35;cursor:pointer}
+.pp-noteterm:hover{background:var(--blue-wash);border-bottom-color:var(--navy)}
+.pp-noteterm .pp-arr{font-weight:700;opacity:.6;margin-left:1px;font-size:11px}
+.pp-noteterm-plain{cursor:default;border-bottom:none;color:#334155}
+.pp-notedef{color:#334155}
+.pp-concl{display:flex;align-items:flex-start;gap:7px;margin-top:12px;padding:9px 11px;border:1.5px solid rgba(30,58,138,.3);border-radius:8px;background:rgba(238,244,255,.72)}
+.pp-concl-mark{flex:0 0 auto;font-size:13.5px;font-weight:800;color:var(--navy);line-height:1.55}
+.pp-concl-text{min-width:0;font-size:13.5px;font-weight:700;line-height:1.6;color:var(--navy-deep);letter-spacing:-.18px}
+.pp-prompt{margin-top:10px;padding:7px 9px;border-radius:6px;background:rgba(255,255,255,.72);border:1px dashed rgba(138,122,92,.4);font-size:11.5px;line-height:1.52;color:#5B5240;letter-spacing:-.1px}
+.pp-prompt b{display:block;font-size:10px;font-weight:800;letter-spacing:.2px;color:#8A7A5C;margin-bottom:1px}
+.pp-terms{display:flex;flex-wrap:wrap;gap:4px;min-width:0}
+.pp-term{display:inline-flex;align-items:center;border:1px solid rgba(30,58,138,.22);background:rgba(238,244,255,.85);color:var(--navy);border-radius:6px;padding:2px 7px;font-size:10.5px;font-weight:700;letter-spacing:-.1px;line-height:1.45;white-space:nowrap}
 .pp-term:hover{background:#DFEAFF;border-color:var(--navy)}
 .pp-term .pp-hash{opacity:.55;margin-right:2px}
-.pp-item-foot{display:flex;align-items:center;justify-content:space-between;gap:4px 6px;flex-wrap:wrap;margin-top:5px}
-.pp-item-foot .pp-terms{margin-top:0}
 .pp-check{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:700;color:#6B5E45;cursor:pointer;white-space:nowrap;line-height:1.3}
-.pp-check input{width:14px;height:14px;margin:0;accent-color:#B45309;flex:0 0 auto}
-.pp-item.done .pp-title{color:#78716C}
-.pp-item.done .pp-line{color:#8A8375}
-.pp-item.done .pp-check{color:#047857}
-.pp-page-foot{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:9.5px;font-weight:700;letter-spacing:.3px;color:#A89A7E;padding-top:6px;border-top:1px solid rgba(138,122,92,.25);margin-top:4px}
+.pp-check input{width:14px;height:14px;margin:0;accent-color:var(--navy);flex:0 0 auto}
 /* 1장씩 보기 */
-.pp-single{max-width:370px;margin:0 auto}
+.pp-single{max-width:390px;margin:0 auto}
 .pp-single-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
 .pp-single-count{font-size:12px;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums}
 .pp-single-nav .btn{min-width:78px}
 .pp-single-nav .btn:disabled{opacity:.4;pointer-events:none}
-.pp-page-single{padding:16px 15px 10px}
-.pp-page-single .pp-title{font-size:17px;line-height:1.36}
-.pp-page-single .pp-line{font-size:14.5px;line-height:1.62;margin-top:6px}
-.pp-page-single .pp-terms{margin-top:8px}
-.pp-page-single .pp-term{font-size:11.5px;padding:3px 10px}
+.pp-page-single{padding:15px 14px 10px}
+.pp-page-single .pp-title{font-size:18px;line-height:1.36}
 .pp-single-body{flex:1 1 auto;min-height:0}
-.pp-prompt{margin-top:9px;padding:7px 9px;border-radius:8px;background:rgba(255,255,255,.72);border:1px dashed rgba(138,122,92,.4);font-size:11.5px;line-height:1.5;color:#5B5240;letter-spacing:-.1px}
-.pp-prompt b{display:block;font-size:10px;font-weight:800;letter-spacing:.2px;color:#B45309;margin-bottom:1px}
-.pp-memo-label{display:block;margin-top:9px;font-size:10.5px;font-weight:800;letter-spacing:.2px;color:#6B5E45}
+.pp-page-single.done .pp-title{color:#78716C}
+.pp-memo-label{display:block;margin-top:12px;font-size:10.5px;font-weight:800;letter-spacing:.2px;color:#8A7A5C}
 .pp-memo{width:100%;margin-top:4px;height:34px;border:none;border-bottom:1.5px solid rgba(138,122,92,.45);border-radius:0;background:transparent;padding:0 2px;font-size:15px;color:#1F2937;outline:none}
 .pp-memo::placeholder{color:#B3A88F;font-size:11.5px}
 .pp-memo:focus{border-bottom-color:var(--navy)}
+.pp-page-foot{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:9.5px;font-weight:700;letter-spacing:.3px;color:#A89A7E;padding-top:7px;border-top:1px solid rgba(138,122,92,.25);margin-top:8px}
+.pp-single-foot .pp-check{color:#6B5E45}
 .pp-single-foot-actions{display:flex;gap:5px;margin-left:auto}
-.pp-single-foot .pp-mini{margin-left:0}
 .pp-dots{display:flex;justify-content:center;gap:6px;margin-top:12px}
 .pp-dot{width:7px;height:7px;border:none;padding:0;border-radius:50%;background:#CBD5E1}
-.pp-dot.done{background:#F59E0B}
-.pp-dot.on{background:var(--navy);width:18px;border-radius:99px}
-/* 기사 상세 모달 안 패스포트 박스 */
-.pp-box{margin-top:16px;padding:13px 14px 10px}
-.pp-box-head{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:5px}
-.pp-box-kicker{font-size:12.5px;font-weight:800;letter-spacing:-.2px;color:#7C5A18}
+.pp-dot.done{background:#94B3E8}
+.pp-dot.on{background:var(--navy);width:18px;border-radius:6px}
+/* 한눈에 보기 — 흐름 카드 */
+.pp-card{padding:13px 13px 10px}
+.pp-card .pp-title{font-size:14.5px}
+.pp-card .pp-headline{font-size:14px;line-height:1.5;letter-spacing:-.3px}
+.pp-card .pp-block{margin-top:9px}
+.pp-card .pp-numitem{padding:4px 7px 5px}
+.pp-card .pp-numl{font-size:9.5px}
+.pp-card .pp-numv{font-size:11.5px}
+.pp-card .pp-steptext{font-size:12.5px;line-height:1.58}
+.pp-card .pp-stepno{font-size:12px;line-height:1.6}
+.pp-card .pp-note{font-size:12px}
+.pp-card .pp-flowlabel{font-size:12px}
+.pp-card .pp-concl{margin-top:10px;padding:7px 9px}
+.pp-card .pp-concl-text{font-size:12.5px;line-height:1.55}
+.pp-card.done .pp-title{color:#78716C}
+.pp-card-foot{display:flex;flex-direction:column;gap:7px;margin-top:10px;padding-top:8px;border-top:1px solid rgba(138,122,92,.25)}
+.pp-card-footrow{display:flex;align-items:center;gap:6px}
+.pp-card-footrow .pp-check{margin-right:auto}
+/* 기사 상세 모달 안 필기 요약 박스 (compact 흐름 카드) */
+.pp-box{margin-top:16px;padding:11px 12px 8px}
+.pp-box-head{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:2px}
+.pp-box-kicker{font-size:12px;font-weight:800;letter-spacing:-.2px;color:#7C5A18}
 .pp-box-hint{margin-left:auto;font-size:10px;font-weight:700;color:#A89A7E;letter-spacing:.1px}
-.pp-box .pp-title{font-size:16.5px;margin-top:0}
-.pp-box .pp-line{font-size:14px}
-.pp-box .pp-term{font-size:11.5px;padding:3px 10px}
-.pp-box .pp-prompt{margin-top:8px}
-.pp-box-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:9px;padding-top:8px;border-top:1px solid rgba(138,122,92,.25)}
+.pp-box .pp-title{font-size:15px;margin-top:1px}
+.pp-box .pp-meta{margin-top:5px}
+.pp-box .pp-block{margin-top:8px}
+.pp-box .pp-label{margin-bottom:3px}
+.pp-box .pp-headline{font-size:14px;line-height:1.45}
+.pp-box .pp-subnotes{margin-top:3px;gap:1px}
+.pp-box .pp-subnote{font-size:10.5px;line-height:1.45}
+.pp-box .pp-nums{gap:4px}
+.pp-box .pp-numitem{padding:4px 6px 5px}
+.pp-box .pp-numl{font-size:9px}
+.pp-box .pp-numv{font-size:11.5px;line-height:1.35}
+.pp-box .pp-calc{font-size:10.5px;line-height:1.45;margin-top:4px}
+.pp-box-toggle{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;margin-top:8px;padding:6px 9px;border:1px dashed rgba(138,122,92,.4);border-radius:6px;background:rgba(255,255,255,.6);font-size:11px;font-weight:800;color:#5B5240;letter-spacing:-.1px;line-height:1.45;text-align:left}
+.pp-box-toggle:hover{border-color:var(--navy);color:var(--navy)}
+.pp-box-toggle .pp-chev{flex:0 0 auto;font-size:10px;color:#8A7A5C;transition:transform .15s ease}
+.pp-box-toggle[aria-expanded="true"] .pp-chev{transform:rotate(180deg)}
+.pp-box-more{margin-top:0}
+.pp-box .pp-flowlabel{font-size:11.5px;margin-bottom:3px}
+.pp-box .pp-steptext{font-size:12px;line-height:1.52}
+.pp-box .pp-stepno{font-size:11.5px;line-height:1.55}
+.pp-box .pp-arrow{font-size:9px;padding:1px 0 1px 2px}
+.pp-box .pp-notes{gap:3px}
+.pp-box .pp-note{font-size:11.5px;line-height:1.5}
+.pp-box .pp-concl{margin-top:8px;padding:6px 8px}
+.pp-box .pp-concl-text{font-size:12px;line-height:1.5}
+.pp-box .pp-prompt{margin-top:6px;padding:5px 7px;font-size:10.5px;line-height:1.45}
+.pp-box-foot{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:7px;padding-top:6px;border-top:1px solid rgba(138,122,92,.25)}
 .pp-box-foot .pp-check{font-size:12px}
 .pp-box-foot .pp-check input{width:16px;height:16px}
 .pp-box-foot .pp-mini{font-size:11px;padding:4px 10px}
 .pp-box-foot .pp-open{margin-left:auto}
-@media (max-width:680px){
-  .pp-spread{grid-template-columns:1fr}
-  .pp-spread .pp-page{width:100%;max-width:370px;margin:0 auto}
+@media (min-width:760px){
+  .pp-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:359px){
-  .pp-paper{padding:10px 9px 7px}
-  .pp-item{padding:5px 0 4px}
-  .pp-item-top{gap:4px}
-  .pp-item-top .cat-chip{font-size:9px;padding:1px 5px}
-  .pp-mini{font-size:9px;padding:1px 6px}
-  .pp-title{font-size:12.5px;margin-top:3px}
-  .pp-line{font-size:11px;line-height:1.5}
-  .pp-term{font-size:9.5px;padding:1px 6px}
-  .pp-item-foot{margin-top:3px}
-  .pp-check{font-size:9.5px}
+  .pp-paper{padding:10px 9px 8px}
+  .pp-meta .cat-chip{font-size:9px;padding:1px 5px}
+  .pp-mini{font-size:9.5px;padding:2px 6px}
+  .pp-title{font-size:15px}
+  .pp-headline{font-size:14.5px}
+  .pp-nums{gap:5px}
+  .pp-numitem{padding:5px 6px}
+  .pp-numl{font-size:9px}
+  .pp-numv{font-size:11px}
+  .pp-steptext{font-size:12px;line-height:1.58}
+  .pp-stepno{font-size:12px;line-height:1.6}
+  .pp-note{font-size:11.5px}
+  .pp-concl-text{font-size:12px}
+  .pp-flowlabel{font-size:12px}
+  .pp-subnote{font-size:10.5px}
+  .pp-check{font-size:10px}
   .pp-check input{width:13px;height:13px}
-  .pp-page-head{font-size:9.5px;padding-bottom:3px}
-  .pp-page-foot{font-size:8.5px;padding-top:4px}
-  .pp-single-foot .pp-mini{font-size:9px}
-  /* 아주 좁은 화면: 88×125 비율 높이를 최소값으로 두고, 내용이 넘치면 세로로 늘어나게 */
-  .pp-page{aspect-ratio:auto;min-height:calc((100vw - 28px) * 1.4205)}
-  .pp-items{flex:0 0 auto}
-  .pp-page-foot{margin-top:auto}
+  .pp-page-head{font-size:9.5px}
+  .pp-page-single{padding:12px 10px 8px}
+  .pp-page-single .pp-title{font-size:16px}
+  .pp-box{padding:11px 11px 9px}
+  .pp-box .pp-headline{font-size:14px}
 }
 
 /* ---------- modals ---------- */
@@ -511,8 +575,8 @@ input,select,textarea{font-family:inherit;font-size:16px}
 #searchResults .dword,#searchResults .dmean,#searchResults .dan,
 #flashBody .flash-word,#flashBody .flash-mean,#flashBody .flash-an,#flashBody .flash-ctx,
 #termBody .term-word,#termBody .tmean,#termBody .tan,#termBody .tctx,
-#pane-passport .pp-title,#pane-passport .pp-line,#pane-passport .pp-prompt,
-#detailBody .pp-box .pp-title,#detailBody .pp-box .pp-line{font-family:var(--font-read)}
+#pane-passport .pp-title,#pane-passport .pp-headline,#pane-passport .pp-steptext,#pane-passport .pp-note,#pane-passport .pp-notedef,#pane-passport .pp-concl-text,#pane-passport .pp-subnote,#pane-passport .pp-prompt,#pane-passport .pp-calc,#pane-passport .pp-flowlabel,#pane-passport .pp-numv,
+#detailBody .pp-box .pp-title,#detailBody .pp-box .pp-headline,#detailBody .pp-box .pp-steptext,#detailBody .pp-box .pp-note,#detailBody .pp-box .pp-notedef,#detailBody .pp-box .pp-concl-text,#detailBody .pp-box .pp-subnote,#detailBody .pp-box .pp-prompt,#detailBody .pp-box .pp-calc,#detailBody .pp-box .pp-flowlabel,#detailBody .pp-box .pp-numv{font-family:var(--font-read)}
 
 /* flashcard */
 .flash-wrap{padding:4px 2px 2px}
@@ -754,7 +818,7 @@ mark.hl{background:#EAF2FF;color:inherit;padding:1px 2px;border-radius:3px;-webk
       <div class="page-head">
         <div>
           <h1>✍️ 필기 요약</h1>
-          <p class="page-sub">무인양품 패스포트 노트(88×125mm)에 옮겨 적는 초간단 요약</p>
+          <p class="page-sub">이해하며 옮겨 적는 상식노트 흐름 · 패스포트 노트(88×125mm)</p>
         </div>
       </div>
       <div id="passportBody"></div>
@@ -1533,7 +1597,67 @@ const NEWS = [
         "코스피",
         "순환매"
       ],
-      "memoPrompt": "외국인 순매도 12거래일째 이어지는지, 조선·자동차 순환매가 지속되는지"
+      "memoPrompt": "외국인 순매도 12거래일째 이어지는지, 조선·자동차 순환매가 지속되는지",
+      "headline": "▶ 마이크론 실망·일본은행 인상·호르무즈 긴장에도 코스피 ==0.06%↓ 5,150.48== 약보합",
+      "subnotes": [
+        {
+          "word": "약보합",
+          "note": "거의 제자리(0% 근처)에서 아주 조금 내린 마감"
+        },
+        {
+          "word": "호르무즈 해협",
+          "note": "원유 수송의 길목 — 유조선 피격 소식에 국제유가 상승 압력"
+        }
+      ],
+      "numbers": [
+        {
+          "label": "코스피",
+          "val": "5,150.48 (-0.06%)"
+        },
+        {
+          "label": "외국인",
+          "val": "-2,909억 · 11일 연속 순매도"
+        },
+        {
+          "label": "기관",
+          "val": "+4,228억 순매수"
+        },
+        {
+          "label": "개인",
+          "val": "-2,008억 순매도"
+        },
+        {
+          "label": "코스닥",
+          "val": "746.92 (+0.47%)"
+        },
+        {
+          "label": "원·달러",
+          "val": "1,338.1원 (-6.7원)"
+        }
+      ],
+      "calcNote": "순매도 = 판 금액 − 산 금액 (양수면 더 많이 판 것)",
+      "flowTitle": "WHY? 악재가 겹쳤는데 왜 버텼을까",
+      "flow": [
+        "① 마이크론 실적·주주환원 실망 + 일본은행 금리 인상 + 호르무즈 유조선 피격 → 장중 5,236.44까지 올랐다 5,113.76까지 밀리는 롤러코스터",
+        "② 외국인은 11거래일 연속 순매도(-2,909억) — 6~7월 13거래일 연속 이후 가장 긴 매도 행진",
+        "③ 반도체에서 빠진 돈이 조선(HD현대중공업 +6.18%)·자동차(현대차 +2.83%)·건설(현대건설 +5.48%)로 이동 = 순환매",
+        "④ 기관이 4,228억 순매수로 받아내며 낙폭을 거의 메움 → 0.06% 하락에 그친 약보합"
+      ],
+      "notes": [
+        {
+          "term": "순매도",
+          "def": "판 금액 − 산 금액이 플러스인 것. 외국인은 이날 2,909억원어치를 더 팔았다."
+        },
+        {
+          "term": "순환매",
+          "def": "한 업종에서 빠진 자금이 다른 업종으로 옮겨 가는 것. 이날은 반도체 → 조선·자동차·건설."
+        },
+        {
+          "term": "기관투자자",
+          "def": "증권사·자산운용사·연기금처럼 기관 명의로 투자하는 주체. 이날 4,228억 순매수로 지수를 받쳤다."
+        }
+      ],
+      "conclusion": "반도체 악재는 컸지만 기관이 조선·자동차·건설을 받아내며 지수는 제자리에서 버텼다 — 핵심은 수급의 이동"
     },
     "investmentInsight": {
       "view": "이날은 지수보다 '수급의 이동'이 핵심이에요. 마이크론 실적이 기대에 못 미치며 반도체 투자심리가 꺾인 자리에서 외국인은 11거래일째 팔았지만, 기관이 조선·자동차·건설을 받아내며 지수를 5,150선에 붙잡아 뒀어요. 다음 주 관전 포인트는 반도체에서 빠진 수급이 이 순환매 업종에 머무는지, 아니면 마이크론 급락(6.22%)과 일본은행 추가 긴축·유가 상승이 겹쳐 지수 전체를 끌어내리는지예요.",
@@ -1677,7 +1801,67 @@ const NEWS = [
         "네 마녀의 날",
         "시가총액"
       ],
-      "memoPrompt": "23일 미국 PCE 물가와 1월 금리 인상 확률 85% — 랠리 지속을 가를 변수"
+      "memoPrompt": "23일 미국 PCE 물가와 1월 금리 인상 확률 85% — 랠리 지속을 가를 변수",
+      "headline": "▶ 마이크론 ==6.22%↓==에도 뉴욕증시 사흘째 상승 — 나스닥 ==1.92%↑ 24,888==",
+      "subnotes": [
+        {
+          "word": "마이크론",
+          "note": "미국 메모리 반도체 기업 — 사상 최대 매출에도 다음 분기 전망이 기대를 소폭 웃도는 데 그쳐 급락"
+        },
+        {
+          "word": "나스닥",
+          "note": "미국 기술주 중심 주가지수 (다우=우량주 30개, S&P500=대형주 500개)"
+        }
+      ],
+      "numbers": [
+        {
+          "label": "나스닥",
+          "val": "24,888.18 (+1.92%)"
+        },
+        {
+          "label": "S&P500",
+          "val": "7,301.33 (+1.46%)"
+        },
+        {
+          "label": "다우",
+          "val": "49,574.63 (+1.23%)"
+        },
+        {
+          "label": "마이크론",
+          "val": "-6.22%"
+        },
+        {
+          "label": "앤트로픽",
+          "val": "+12.78% · 시총 2조 달러 돌파"
+        },
+        {
+          "label": "VIX(공포지수)",
+          "val": "17.39 (-14.67%)"
+        }
+      ],
+      "calcNote": "사흘간 상승률: 나스닥 +7.7% · S&P500 +5.9% — 2025년 4월 이후 최대",
+      "flowTitle": "WHY? 마이크론 급락에도 지수가 오른 이유",
+      "flow": [
+        "① 미중 정상회담·러트닉 미 상무장관 청문회 마무리 → 중국 측 '건설적인 대화' → 반도체 갈등 완화 기대",
+        "② 미시간대 12월 소비자심리지수 56.4 (전월 51.5·예상 55.7 상회) → 투자심리 개선 + 저가 매수 유입",
+        "③ 마이크론 급락은 반도체지수(+0.14%)를 제자리에 묶었을 뿐 — 앤트로픽 +12.78%(21일 나스닥100 편입 앞), 사이버 공격 우려에 보안주 동반 강세",
+        "④ S&P500 11개 업종 모두 상승 → 나스닥 사흘간 +7.7%로 2025년 4월 이후 최대"
+      ],
+      "notes": [
+        {
+          "term": "네 마녀의 날",
+          "def": "주가지수·개별주식의 선물과 옵션 만기가 한날 겹치는 날. 약 7조6,000억 달러(역대 최대)가 만기됐는데도 VIX는 오히려 떨어졌다."
+        },
+        {
+          "term": "시가총액",
+          "def": "주가 × 발행 주식 수 = 기업의 시장가치. 앤트로픽이 2조 달러를 넘어 미국 기업 중 8번째가 됐다."
+        },
+        {
+          "term": "변동성지수(VIX)",
+          "def": "향후 30일 주가 변동성에 대한 시장의 기대. 낮아지면(이날 -14.67%) 불안이 줄었다는 뜻."
+        }
+      ],
+      "conclusion": "마이크론 실망은 반도체에 갇혔고, 갈등 완화·소비심리 개선·앤트로픽 랠리가 지수를 사흘째 끌어올렸다"
     },
     "investmentInsight": {
       "view": "이번 상승은 실적이 아니라 '수급과 심리'가 만든 반등이라는 점을 기억해야 해요. 마이크론 급락에도 S&P500 11개 업종이 모두 오르고 VIX가 17대로 내려온 것은, 최근 두 달간 과도하게 눌렸던 종목에 저가 매수와 옵션 만기 수급이 겹친 결과예요. 다만 뉴욕 연은 총재가 추가 긴축을 시사했고 금리선물은 1월 인상 확률을 85%로 반영하고 있어, 23일 11월 PCE 물가지수와 3분기 GDP 확정치가 랠리의 지속성을 가를 변수예요.",
@@ -1835,7 +2019,67 @@ const NEWS = [
         "정책금리",
         "엔저"
       ],
-      "memoPrompt": "엔·달러 161엔대 — 엔저가 이어지면 추가 인상이 앞당겨질까?"
+      "memoPrompt": "엔·달러 161엔대 — 엔저가 이어지면 추가 인상이 앞당겨질까?",
+      "headline": "▶ 일본은행, 기준금리 ==1.25% → 1.5%==로 인상 — 31년 만에 최고",
+      "subnotes": [
+        {
+          "word": "일본은행(BOJ)",
+          "note": "일본 중앙은행 — 금융정책결정회의에서 정책금리 목표를 결정"
+        },
+        {
+          "word": "기준금리",
+          "note": "중앙은행이 시중은행과 거래할 때 기준이 되는 금리"
+        }
+      ],
+      "numbers": [
+        {
+          "label": "정책금리",
+          "val": "1.25% → 1.5% (+0.25%p)"
+        },
+        {
+          "label": "31년 만 최고",
+          "val": "1995년 이후 최고 수준"
+        },
+        {
+          "label": "올해 인상",
+          "val": "3번째 (6·9·12월, 3개월 간격)"
+        },
+        {
+          "label": "표결",
+          "val": "9명 중 7명 찬성"
+        },
+        {
+          "label": "엔·달러",
+          "val": "발표 직후 160엔대 → 161엔대"
+        },
+        {
+          "label": "중립금리 추정",
+          "val": "1.1 ~ 2.5%"
+        }
+      ],
+      "calcNote": "미국 연준 4.00~4.25% vs 일본 1.5% — 미일 금리차가 커질수록 엔화는 약해진다",
+      "flowTitle": "WHY? 일본은 왜 세 번째로 금리를 올렸나",
+      "flow": [
+        "① 10월 전망보고서에서 기조적 물가상승률이 목표 2%에 도달 → '물가가 2%를 웃도는 것'을 막는 쪽으로 정책 무게 이동",
+        "② 엔저 부담: 이달 중순 달러당 162엔대까지 밀리며 수입 에너지·식료품 가격과 기대인플레이션을 밀어 올림",
+        "③ 연준(4.00~4.25%)·ECB 인상으로 커진 미일 금리차도 엔저를 키움 → 금리를 올려 엔화 약세를 완화",
+        "④ 우에다 총재 '계속 금리 인상' → 다음 변수는 내년 봄 춘투·환율·식료품 소비세 인하"
+      ],
+      "notes": [
+        {
+          "term": "정책금리",
+          "def": "중앙은행이 통화정책의 기준으로 삼는 금리. 일본은 무담보 익일물 콜금리 목표를 연 1.5%로 올렸다."
+        },
+        {
+          "term": "엔저",
+          "def": "엔화 가치 하락(엔·달러 상승). 162엔대까지 떨어지면 수입 물가와 기대인플레이션이 올라 인상 요인이 된다."
+        },
+        {
+          "term": "중립금리",
+          "def": "경기를 과열시키지도 꺾지도 않는 '중간' 금리. 일본은행 추정 1.1~2.5% — 1.5%는 아직 범위 안이다."
+        }
+      ],
+      "conclusion": "31년 만의 최고 금리지만 중립금리 범위(1.1~2.5%) 아래라, 엔저와 춘투에 따라 추가 인상 여지가 남았다"
     },
     "investmentInsight": {
       "view": "일본은행의 이번 인상은 '엔저발 인플레이션'을 막기 위한 속도전이에요. 미일 금리차가 2.5%포인트 넘게 벌어진 상태에서 일본이 세 차례나 금리를 올린 만큼, 내년에는 엔캐리 자금 청산과 글로벌 금리 상방 압력이 커질 수 있어요. 다만 발표 직후 엔화가 다시 161엔대로 밀린 것은 시장이 '추가 인상 속도가 완만할 것'으로 봤다는 뜻이고, 국내 증시에는 외국인 수급·원화·국채금리 경로로 영향을 줄 변수예요.",
@@ -1989,7 +2233,67 @@ const NEWS = [
         "회생절차",
         "차환"
       ],
-      "memoPrompt": "8,500억 만기 차입금, M&A·ARS 신청으로 갚을 길이 열릴까?"
+      "memoPrompt": "8,500억 만기 차입금, M&A·ARS 신청으로 갚을 길이 열릴까?",
+      "headline": "▶ 농기계 1위 대동, 회생절차 신청 — ==1년 내 만기 8,500억== vs ==현금 557억==",
+      "subnotes": [
+        {
+          "word": "회생절차",
+          "note": "갚을 능력이 없어진 기업을 법원 절차로 살려내는 제도 — 대동은 자율구조조정지원(ARS)도 함께 신청"
+        },
+        {
+          "word": "ARS",
+          "note": "법원이 회생절차 개시 결정을 최장 3개월 보류하고 회사·채권자 자율 협의를 돕는 제도"
+        }
+      ],
+      "numbers": [
+        {
+          "label": "1년 내 만기",
+          "val": "8,500억 (총차입금의 79.7%)"
+        },
+        {
+          "label": "현금성 자산",
+          "val": "557억"
+        },
+        {
+          "label": "총차입금",
+          "val": "1조660억"
+        },
+        {
+          "label": "1~3분기 영업이익",
+          "val": "79억 (-83.3%)"
+        },
+        {
+          "label": "당기순이익",
+          "val": "-580억 (전년 +122억)"
+        },
+        {
+          "label": "풋옵션 대금",
+          "val": "10월부터 506억 지급"
+        }
+      ],
+      "calcNote": "1년 내 갚을 빚 8,500억 ÷ 현금 557억 ≈ 15배 — 돌려 막을(차환) 여력이 없다",
+      "flowTitle": "WHY? 1위 기업이 왜 법원을 찾았나",
+      "flow": [
+        "① 총차입금 1조660억 중 8,500억이 1년 안에 만기 — 새 빚으로 돌려 막는 차환이 막힘",
+        "② AI 트랙터(대당 1억 원, 기존의 두 배) 판매 부진 → 영업이익이 83.3% 줄어 79억에 그침",
+        "③ 대동모빌리티 상장 불발 → 투자자 풋옵션 행사로 506억 지급 + 563억 유상증자도 철회",
+        "④ 회생절차·ARS 신청 → 최장 3개월 개시 유예 동안 채권단과 만기 연장·M&A(사옥·계열사 매각) 협상"
+      ],
+      "notes": [
+        {
+          "term": "차환",
+          "def": "만기가 돌아온 빚을 갚기 위해 새로 빚을 내 갈아타는 것. 새 돈을 못 빌리면 바로 유동성 위기가 된다."
+        },
+        {
+          "term": "풋옵션",
+          "def": "투자자가 정해진 가격에 지분을 되팔 수 있는 권리. 상장 약속이 지켜지지 않아 행사되며 506억원이 빠져나갔다."
+        },
+        {
+          "term": "자율구조조정지원(ARS)",
+          "def": "법원이 회생절차 개시 결정을 최장 3개월 보류하고 회사와 채권자가 스스로 채무조정을 협의하게 돕는 제도."
+        }
+      ],
+      "conclusion": "본업은 흑자(영업이익 79억)지만 빚 만기가 현금의 15배로 몰려 무너진 유동성 위기 — 3개월 유예 동안 M&A·자산 매각이 관건"
     },
     "investmentInsight": {
       "view": "대동 사태는 '본업은 멀쩡한데 단기 차입금 만기가 몰려 무너진' 전형적인 유동성 위기예요. 법원이 ARS를 받아들이면 최대 3개월간 채권단과 만기 연장을 협의할 시간을 벌지만, 그 사이 신용도 하락과 거래정지가 길어지면 M&A 가격이 낮아질 수 있어요. 코스닥 상장 계열사 대동금속·대동기어 등 알짜 자산의 매각 가능성과 농기계 본업의 북미 판매 회복 여부가 회생의 성패를 가를 변수예요.",
@@ -2143,7 +2447,67 @@ const NEWS = [
         "토지거래허가구역(토허구역)",
         "실거주 의무"
       ],
-      "memoPrompt": "6월 재검토 — 전셋값 상승과 갭투자 차단, 어느 쪽이 더 클까?"
+      "memoPrompt": "6월 재검토 — 전셋값 상승과 갭투자 차단, 어느 쪽이 더 클까?",
+      "headline": "▶ 서울 전역·경기 12곳 ==토허구역 6개월 연장== — '4개월 내 전입·2년 실거주' 유지",
+      "subnotes": [
+        {
+          "word": "토허구역",
+          "note": "토지거래허가구역 — 집을 사기 전에 허가를 받아야 하는 구역"
+        },
+        {
+          "word": "실거주 의무",
+          "note": "4개월 안에 전입해 2년간 실제로 살아야 하는 조건 → 전세 낀 갭투자 차단"
+        }
+      ],
+      "numbers": [
+        {
+          "label": "연장 기간",
+          "val": "2027.1.1 ~ 6.30 (6개월)"
+        },
+        {
+          "label": "대상",
+          "val": "서울 25개 구 + 경기 12곳"
+        },
+        {
+          "label": "서울 매매가",
+          "val": "3주 연속↓ (-0.10%) · 올해 +9.16%"
+        },
+        {
+          "label": "서울 전셋값",
+          "val": "96주 연속↑ · 올해 +9.78%"
+        },
+        {
+          "label": "동탄·기흥·구리",
+          "val": "2027.12.31까지 유지"
+        },
+        {
+          "label": "호남 반도체 산단",
+          "val": "364㎢ → 21㎢ 축소"
+        }
+      ],
+      "calcNote": "올해 상승률: 전셋값 +9.78% > 매매가 +9.16% — 전세가 더 빠르게 올랐다",
+      "flowTitle": "WHY? 집값이 3주 떨어졌는데 왜 규제를 유지했나",
+      "flow": [
+        "① 서울 매매가는 3주 연속 하락(-0.10%)했지만 올해 누적 +9.16% — 11월까지 이미 지난해 연간 상승률(8.98%)을 넘음",
+        "② 전셋값은 96주 연속 상승(+9.78%) — 실거주 의무로 임대 매물이 줄어 전세난이 이어지는 중",
+        "③ 지금 규제를 풀면 '바닥 신호'로 읽혀 매수 심리가 되살아날 수 있다는 판단",
+        "④ 그래서 예상(1년)보다 짧은 6개월만 연장 → 내년 6월 시장을 다시 보고 규제 존폐를 판단"
+      ],
+      "notes": [
+        {
+          "term": "토지거래허가구역(토허구역)",
+          "def": "계약 전 허가를 받아야 하는 구역. 허가를 받으면 4개월 내 전입·2년 실거주 의무가 따라온다."
+        },
+        {
+          "term": "실거주 의무",
+          "def": "4개월 이내 전입해 2년간 사는 의무. 전세를 끼고 사는 갭투자를 막는 장치."
+        },
+        {
+          "term": "갭투자",
+          "def": "전세보증금을 끼고 집을 사는 투자. 실거주 의무가 있으면 전입해야 해서 사실상 막힌다."
+        }
+      ],
+      "conclusion": "매매 약세는 3주뿐, 전셋값은 96주째 오르는 중 — 해제하면 '바닥 신호'가 될 수 있어 6개월 더 지켜보기로 했다"
     },
     "investmentInsight": {
       "view": "이번 결정은 '집값이 꺾였다고 규제를 풀기에는 이르다'는 정부의 신호예요. 서울 매매가가 3주 연속 약세지만 올해 누적 9.16% 올랐고, 전셋값은 96주 연속 오르며 전세난이 이어지는 만큼 당장 토허구역을 해제하면 '바닥 신호'로 읽힐 수 있어요. 6개월 뒤 내년 6월이 1차 분수령이며, 그 전까지 전세 공급 감소와 실거주 의무가 전월세 시장과 매매 거래량에 어떤 영향을 주는지가 관건이에요.",
@@ -2301,7 +2665,67 @@ const NEWS = [
         "공공부문 부채(D3)",
         "추가경정예산(추경)"
       ],
-      "memoPrompt": "GDP 대비 71.4% — 부채 증가 속도, 재정건전성에 어떤 영향일까?"
+      "memoPrompt": "GDP 대비 71.4% — 부채 증가 속도, 재정건전성에 어떤 영향일까?",
+      "headline": "▶ 공공부문 부채 ==1,912조 돌파== — GDP 대비 ==71.4%==, 사상 최고",
+      "subnotes": [
+        {
+          "word": "공공부문 부채(D3)",
+          "note": "국가채무(D1) + 비영리공공기관 + 비금융 공기업을 모두 합친 가장 넓은 정부 부채"
+        },
+        {
+          "word": "GDP 대비",
+          "note": "한 나라가 1년간 생산한 가치 대비 부채 비율 — 재정건전성의 대표 지표"
+        }
+      ],
+      "numbers": [
+        {
+          "label": "공공부문 부채(D3)",
+          "val": "1,912조3,000억 (+173조7,000억)"
+        },
+        {
+          "label": "GDP 대비 D3",
+          "val": "71.4% (+3.6%p, 역대 최고)"
+        },
+        {
+          "label": "일반정부 부채(D2)",
+          "val": "1,427조 (+156조2,000억)"
+        },
+        {
+          "label": "GDP 대비 D2",
+          "val": "53.3% (+3.8%p, 역대 최고)"
+        },
+        {
+          "label": "국고채 발행 잔액",
+          "val": "+113조2,000억 (추경 2회)"
+        },
+        {
+          "label": "LH 부채",
+          "val": "+14조6,000억 (공기업 중 최대)"
+        }
+      ],
+      "calcNote": "부채 증가 +173조7,000억 중 국고채 +113조2,000억, LH +14조6,000억 — 추경과 공기업 차입이 대부분",
+      "flowTitle": "HOW? 1년 새 174조가 불어난 이유",
+      "flow": [
+        "① 영남권 산불 복구·민생 회복을 위한 두 차례 추가경정예산 → 중앙정부 회계·기금에서만 150조원 증가",
+        "② 적자 보전용 국고채 +113조2,000억, 외평채 +16조7,000억, 지역화폐 +4조8,000억 → 일반정부 부채(D2) 1,427조",
+        "③ LH가 정책사업 차입금·사채 증가로 +14조6,000억 (도로공사 +3조) → 공공부문 부채(D3) 1,912조3,000억",
+        "④ GDP 대비 71.4%로 역대 최고 — IMF 선진국 평균(108.2%)의 절반이지만, 상승 속도(3.8%p)는 선진국 평균(0.8%p)의 4배 이상"
+      ],
+      "notes": [
+        {
+          "term": "공공부문 부채(D3)",
+          "def": "국가채무(D1) + 비영리공공기관 + 비금융 공기업 부채까지 합친 가장 넓은 정부 부채. 1,912조3,000억원."
+        },
+        {
+          "term": "추가경정예산(추경)",
+          "def": "본예산을 짠 뒤 생긴 예상 밖 지출·경기 대응으로 추가로 편성하는 예산. 부족한 돈은 국고채 발행으로 메운다."
+        },
+        {
+          "term": "재정건전성",
+          "def": "정부가 지출을 감당하고 빚을 갚을 수 있는 능력. GDP 대비 부채 비율이 대표 지표다."
+        }
+      ],
+      "conclusion": "규모(선진국 평균의 절반)보다 속도가 문제 — 1년 새 174조가 늘어 GDP 대비 비율이 71.4%로 역대 최고를 찍었다"
     },
     "investmentInsight": {
       "view": "이번 지표에서 중요한 건 부채 '규모'보다 '증가의 성격'이에요. 늘어난 173조원 중 대부분이 두 차례 추경에 따른 국고채 발행(113조원)과 LH 등 공기업의 정책사업 차입이에요. 정부는 올해 명목 GDP 성장과 세입 호조로 부채비율이 47%대로 하락할 것으로 봅니다. 다만 국외 채권자 보유 부채가 1년 새 70조원 늘어 324조원(22.7%)이 된 점은 외국인 자금 이탈 시 국채금리 변동성을 키울 수 있는 변수예요.",
@@ -2443,6 +2867,21 @@ const NEWS = [
   }
 ];
 
+/* ---------------------------------------------------------
+   passport(필기 요약) 데이터 구조 — '상식노트(뇌쌓기)' 이해형 흐름
+   {
+     title, line, terms[], memoPrompt,        // 요약 제목·한 줄 요약(호환용), 오늘 볼 포인트
+     headline: "▶ 출발 문장 (==형광펜==, [[용어]] 가능)",
+     subnotes: [{ word, note }],              // 출발 문장 속 말의 짧은 뜻
+     numbers: [{ label, val }],               // 핵심 수치 비교
+     calcNote: "계산·비교 원리 한 줄 (선택)",
+     flowTitle: "WHY? / HOW? 질문",           // 인과 설명의 질문
+     flow: ["① ...", "② ...", "③ ..."],       // 2~4단계 인과 흐름 (==형광펜==, [[용어]] 가능)
+     notes: [{ term, def }],                  // 개념 주석 — term은 용어사전 키(탭하면 용어 팝업)
+     conclusion: "⇒ 한 줄 결론"
+   }
+   새 기사에도 같은 필드를 채우면 필기 요약 탭·상세 모달·복사에 자동 반영됩니다.
+   --------------------------------------------------------- */
 /* ---------------------------------------------------------
    기사 상세 데이터: 리드 · 번호별 핵심 요약 · 이해도 퀴즈 · 배경 설명(1·2·3) · 배경 퀴즈
    표기: ==...== 연한 파랑 형광펜, [[용어]] 파란 밑줄 + 탭하면 용어 해설 팝업
@@ -2884,10 +3323,12 @@ let deletedVocab = loadJSON(LS.delV, {}) || {};
 let cfg = Object.assign({ apiKey: "", autoSync: true, fontPreset: "gothic", fontScope: "all", customFontName: "" }, loadJSON(LS.cfg, {}) || {});
 let syncCfg = Object.assign({ repo: "minmiuu7/readin-journal", token: "", lastSyncAt: 0, pauseUntil: 0 }, loadJSON(LS.sync, {}) || {});
 let streak = loadJSON(LS.state, null) || { count: 1, lastDate: todayStr() };
-let passportState = Object.assign({ view: "overview", style: "grid", idx: 0, done: {}, memo: {} }, loadJSON(LS.passport, {}) || {});
+const ppSavedState = loadJSON(LS.passport, {}) || {};
+let passportState = Object.assign({ view: "single", style: "grid", idx: 0, done: {}, memo: {} }, ppSavedState);
 if (!passportState.done || typeof passportState.done !== "object") passportState.done = {};
 if (!passportState.memo || typeof passportState.memo !== "object") passportState.memo = {};
-if (passportState.view !== "single") passportState.view = "overview";
+if (passportState.v !== 2) { passportState.v = 2; passportState.view = "single"; }
+if (passportState.view !== "single" && passportState.view !== "overview") passportState.view = "single";
 if (["grid", "lined", "plain"].indexOf(passportState.style) < 0) passportState.style = "grid";
 passportState.idx = Math.max(0, Math.min(NEWS.length - 1, Number(passportState.idx) || 0));
 
@@ -3801,7 +4242,8 @@ function toggleScrapNews(newsId){
 }
 
 /* ---------------------------------------------------------
-   필기 요약 (패스포트 노트 88×125mm · 초간단 요약)
+   필기 요약 (패스포트 노트 88×125mm · 상식노트 흐름)
+   출발 문장 → 수치 한눈에 → WHY/HOW 흐름 → 개념 주석 → 한 줄 결론
    --------------------------------------------------------- */
 function editionLabel(){
   /* T0(한국시간 2026-12-19 09:00) 기준 발행일을 기기 시간대와 무관하게 표기 */
@@ -3812,36 +4254,49 @@ function editionLabel(){
 function passportDoneCount(){
   return NEWS.filter(function(n){ return !!(passportState.done && passportState.done[n.id]); }).length;
 }
+function ppStr(v){ return v == null ? "" : String(v).trim(); }
 function passportOf(n){
   n = n || {};
   const p = n.passport || {};
-  let title = p.title ? String(p.title).trim() : "";
+  let title = ppStr(p.title);
   if (!title) {
-    const base = String(n.title || "").trim();
+    const base = ppStr(n.title);
     const cut = (base.split(/[…|]/)[0] || base).trim();
     title = cut.length > 24 ? cut.slice(0, 24) + "…" : cut;
   }
-  let line = p.line ? String(p.line).trim() : "";
-  if (!line) line = String(n.summary || n.title || "").trim();
-  let terms = (Array.isArray(p.terms) ? p.terms : []).filter(function(w){ return !!TERMS[w]; }).slice(0, 2);
-  if (!terms.length) {
-    terms = (n.terms || []).map(function(t){ return t.word; }).filter(function(w){ return !!TERMS[w]; }).slice(0, 2);
+  const line = ppStr(p.line) || ppStr(n.summary) || ppStr(n.title);
+  const headline = ppStr(p.headline) || line;
+  const subnotes = (Array.isArray(p.subnotes) ? p.subnotes : []).filter(function(x){ return x && (x.word || x.note); })
+    .map(function(x){ return { word: ppStr(x.word), note: ppStr(x.note) }; });
+  const numbers = (Array.isArray(p.numbers) ? p.numbers : []).filter(function(x){ return x && x.label && x.val != null; })
+    .map(function(x){ return { label: ppStr(x.label), val: ppStr(x.val) }; });
+  const calcNote = ppStr(p.calcNote);
+  const flowTitle = ppStr(p.flowTitle) || "WHY? 왜 이런 일이 일어났나";
+  const flow = (Array.isArray(p.flow) ? p.flow : []).map(ppStr).filter(function(x){ return !!x; });
+  let notes = (Array.isArray(p.notes) ? p.notes : []).filter(function(x){ return x && (x.term || x.def); })
+    .map(function(x){ return { term: ppStr(x.term), def: ppStr(x.def) }; });
+  let terms = (Array.isArray(p.terms) ? p.terms : []).filter(function(w){ return !!TERMS[w]; }).slice(0, 3);
+  if (!notes.length && terms.length) {
+    notes = terms.map(function(w){ return { term: w, def: ppStr((TERMS[w] || {}).meaning) }; });
   }
+  if (!terms.length) terms = notes.map(function(x){ return x.term; }).filter(function(w){ return !!TERMS[w]; }).slice(0, 3);
+  if (!terms.length) terms = (n.terms || []).map(function(t){ return t.word; }).filter(function(w){ return !!TERMS[w]; }).slice(0, 2);
+  const conclusion = ppStr(p.conclusion);
+  const memoPrompt = ppStr(p.memoPrompt);
   return {
-    title: title,
-    line: line,
-    terms: terms,
-    memoPrompt: p.memoPrompt ? String(p.memoPrompt).trim() : ""
+    title: title, line: line, headline: headline, subnotes: subnotes, numbers: numbers,
+    calcNote: calcNote, flowTitle: flowTitle, flow: flow, notes: notes, terms: terms,
+    conclusion: conclusion, memoPrompt: memoPrompt
   };
 }
 function ppTermCtx(n, word){
   const hit = (n.terms || []).filter(function(t){ return t.word === word; })[0];
-  return hit ? hit.context : passportOf(n).line;
+  return hit ? hit.context : (passportOf(n).headline || passportOf(n).line);
 }
-function ppTermChips(n){
-  const pp = passportOf(n);
-  if (!pp.terms.length) return "";
-  return '<div class="pp-terms">' + pp.terms.map(function(w){
+function ppTermChips(n, list){
+  const words = (list || passportOf(n).terms || []).filter(function(w){ return !!TERMS[w]; });
+  if (!words.length) return "";
+  return '<div class="pp-terms">' + words.map(function(w){
     return '<button type="button" class="pp-term" data-act="open-term" data-word="' + esc(w) + '" data-ctx="' + esc(ppTermCtx(n, w)) + '" data-article="' + esc(n.id) + '"><span class="pp-hash">#</span>' + esc(w) + '</button>';
   }).join("") + '</div>';
 }
@@ -3850,31 +4305,96 @@ function ppCheckHtml(n, cls){
   return '<label class="pp-check' + (cls ? " " + cls : "") + '"><input type="checkbox" data-pp-check="' + esc(n.id) + '"' + (done ? " checked" : "") + '><span>옮겨 적음</span></label>';
 }
 function ppPageClass(){ return "pp-paper pp-style-" + (passportState.style || "grid"); }
-function ppItemHtml(n, idx){
-  const pp = passportOf(n);
-  const done = !!(passportState.done && passportState.done[n.id]);
-  return '<div class="pp-item' + (done ? " done" : "") + '" data-id="' + esc(n.id) + '">' +
-    '<div class="pp-item-top">' +
-      '<span class="pp-num">' + (idx + 1) + '</span>' + catChip(n.category) +
-      '<button type="button" class="pp-mini" data-act="pp-copy-one" data-id="' + esc(n.id) + '">복사</button>' +
-    '</div>' +
-    '<div class="pp-title">' + esc(pp.title) + '</div>' +
-    '<p class="pp-line">' + esc(pp.line) + '</p>' +
-    '<div class="pp-item-foot">' + ppTermChips(n) + ppCheckHtml(n) + '</div>' +
+function ppHeadlineHtml(n, pp, cls){
+  if (!pp.headline) return "";
+  const ctx = stripRich(pp.headline);
+  return '<div class="pp-start' + (cls ? " " + cls : "") + '">' +
+    '<div class="pp-label">출발 문장</div>' +
+    '<div class="pp-headline">' + richText(pp.headline, ctx, n.id) + '</div>' +
+    (pp.subnotes.length ? '<div class="pp-subnotes">' + pp.subnotes.map(function(s){
+      return '<div class="pp-subnote">└ <b>' + esc(s.word) + '</b>' + (s.note ? ' = ' + esc(s.note) : '') + '</div>';
+    }).join("") + '</div>' : '') +
   '</div>';
 }
+function ppNumbersHtml(n, pp, opts){
+  if (!pp.numbers.length) return "";
+  opts = opts || {};
+  const list = opts.limit ? pp.numbers.slice(0, opts.limit) : pp.numbers;
+  return '<div class="pp-block">' +
+    '<div class="pp-label">수치 한눈에</div>' +
+    '<div class="pp-nums">' + list.map(function(x){
+      return '<div class="pp-numitem"><span class="pp-numl">' + esc(x.label) + '</span><span class="pp-numv">' + esc(x.val) + '</span></div>';
+    }).join("") + '</div>' +
+    (pp.calcNote ? '<div class="pp-calc"><b>원리</b>' + esc(pp.calcNote) + '</div>' : '') +
+  '</div>';
+}
+function ppFlowParts(pp){
+  const t = pp.flowTitle || "";
+  const m = t.match(/^(WHY\?|HOW\?|WHY|HOW)\s*(.*)$/i);
+  if (m) return { tag: m[1].toUpperCase() + (/\?$/.test(m[1]) ? "" : "?"), rest: m[2] || "" };
+  return { tag: "", rest: t };
+}
+function ppFlowHtml(n, pp){
+  if (!pp.flow.length) return "";
+  const ft = ppFlowParts(pp);
+  const ctx = stripRich(pp.flow.join(" "));
+  return '<div class="pp-block">' +
+    '<div class="pp-flowlabel">' + (ft.tag ? '<span class="pp-flowtag">' + esc(ft.tag) + '</span>' : '') + (ft.rest ? '<span>' + esc(ft.rest) + '</span>' : '') + '</div>' +
+    '<div class="pp-flow">' + pp.flow.map(function(s, i){
+      const m = s.match(/^([①②③④⑤⑥⑦⑧⑨])\s*(.*)$/);
+      const no = m ? m[1] : (i + 1) + ".";
+      const text = m ? m[2] : s;
+      return '<div class="pp-step"><span class="pp-stepno">' + esc(no) + '</span><span class="pp-steptext">' + richText(text, ctx, n.id) + '</span></div>' +
+        (i < pp.flow.length - 1 ? '<div class="pp-arrow" aria-hidden="true">↓</div>' : '');
+    }).join("") + '</div>' +
+  '</div>';
+}
+function ppNotesHtml(n, pp, opts){
+  if (!pp.notes.length) return "";
+  opts = opts || {};
+  return '<div class="pp-block">' +
+    '<div class="pp-label">개념 주석' + (opts.hint ? '<span class="pp-label-hint">용어를 누르면 사전 설명</span>' : '') + '</div>' +
+    '<div class="pp-notes">' + pp.notes.map(function(x){
+      const has = !!(x.term && TERMS[x.term]);
+      const tHtml = has
+        ? '<button type="button" class="pp-noteterm" data-act="open-term" data-word="' + esc(x.term) + '" data-ctx="' + esc(ppTermCtx(n, x.term)) + '" data-article="' + esc(n.id) + '">' + esc(x.term) + '<span class="pp-arr">›</span></button>'
+        : '<span class="pp-noteterm pp-noteterm-plain">' + esc(x.term) + '</span>';
+      return '<div class="pp-note">' + tHtml + '<span class="pp-notedef"> ' + esc(x.def) + '</span></div>';
+    }).join("") + '</div>' +
+  '</div>';
+}
+function ppConclusionHtml(n, pp){
+  if (!pp.conclusion) return "";
+  return '<div class="pp-concl"><span class="pp-concl-mark">⇒</span><span class="pp-concl-text">' + richText(pp.conclusion, stripRich(pp.conclusion), n.id) + '</span></div>';
+}
+function ppPromptHtml(pp){
+  return pp.memoPrompt ? '<div class="pp-prompt"><b>오늘 볼 포인트</b>' + esc(pp.memoPrompt) + '</div>' : '';
+}
+function ppCardHtml(n, idx){
+  const pp = passportOf(n);
+  const done = !!(passportState.done && passportState.done[n.id]);
+  return '<article class="pp-card' + (done ? " done" : "") + ' ' + ppPageClass() + '" data-id="' + esc(n.id) + '">' +
+    '<div class="pp-meta">' +
+      '<span class="pp-idx">' + String(idx + 1).padStart(2, "0") + '</span>' + catChip(n.category) +
+      '<button type="button" class="pp-mini" data-act="pp-copy-one" data-id="' + esc(n.id) + '">복사</button>' +
+    '</div>' +
+    '<h3 class="pp-title">' + esc(pp.title) + '</h3>' +
+    ppHeadlineHtml(n, pp) +
+    ppNumbersHtml(n, pp, { limit: 4 }) +
+    ppFlowHtml(n, pp) +
+    ppConclusionHtml(n, pp) +
+    '<div class="pp-card-foot">' +
+      ppTermChips(n, pp.terms) +
+      '<div class="pp-card-footrow">' +
+        ppCheckHtml(n) +
+        '<button type="button" class="pp-mini pp-open" data-act="pp-open-single" data-idx="' + idx + '">1장씩 보기 →</button>' +
+      '</div>' +
+    '</div>' +
+  '</article>';
+}
 function ppOverviewHtml(){
-  const lab = editionLabel();
-  const pages = [];
-  for (let i = 0; i < NEWS.length; i += 3) pages.push(NEWS.slice(i, i + 3));
-  if (!pages.length) return '<div class="empty-state"><div class="empty-ico">✍️</div><div class="empty-title">요약할 뉴스가 아직 없어요</div></div>';
-  return '<div class="pp-spread">' + pages.map(function(group, pi){
-    return '<div class="pp-page ' + ppPageClass() + '">' +
-      '<div class="pp-page-head"><span>✍️ ' + esc(lab) + '</span><span>' + (pi + 1) + ' / ' + pages.length + '</span></div>' +
-      '<div class="pp-items">' + group.map(function(n){ return ppItemHtml(n, NEWS.indexOf(n)); }).join("") + '</div>' +
-      '<div class="pp-page-foot"><span>뉴스노트 · 패스포트 초간단 요약</span><span>' + (pi + 1) + '쪽 · ' + group.length + '건</span></div>' +
-    '</div>';
-  }).join("") + '</div>';
+  if (!NEWS.length) return '<div class="empty-state"><div class="empty-ico">✍️</div><div class="empty-title">요약할 뉴스가 아직 없어요</div></div>';
+  return '<div class="pp-cards">' + NEWS.map(function(n, i){ return ppCardHtml(n, i); }).join("") + '</div>';
 }
 function ppSingleHtml(){
   if (!NEWS.length) return '';
@@ -3883,33 +4403,37 @@ function ppSingleHtml(){
   const pp = passportOf(n);
   const memo = (passportState.memo && passportState.memo[n.id]) || "";
   const lab = editionLabel();
+  const done = !!(passportState.done && passportState.done[n.id]);
   return '<div class="pp-single">' +
     '<div class="pp-single-nav">' +
       '<button type="button" class="btn btn-ghost btn-xs" data-act="pp-prev"' + (idx <= 0 ? " disabled" : "") + '>← 이전</button>' +
       '<span class="pp-single-count">' + (idx + 1) + ' / ' + NEWS.length + '</span>' +
       '<button type="button" class="btn btn-ghost btn-xs" data-act="pp-next"' + (idx >= NEWS.length - 1 ? " disabled" : "") + '>다음 →</button>' +
     '</div>' +
-    '<div class="pp-page pp-page-single ' + ppPageClass() + '">' +
-      '<div class="pp-page-head"><span>✍️ ' + esc(lab) + '</span><span>' + (idx + 1) + ' / ' + NEWS.length + '</span></div>' +
+    '<article class="pp-page pp-page-single' + (done ? " done" : "") + ' ' + ppPageClass() + '" data-id="' + esc(n.id) + '">' +
+      '<div class="pp-page-head"><span>' + esc(lab) + '</span><span>' + (idx + 1) + ' / ' + NEWS.length + '</span></div>' +
       '<div class="pp-single-body">' +
-        '<div class="pp-item-top">' +
-          '<span class="pp-num">' + (idx + 1) + '</span>' + catChip(n.category) +
-          '<button type="button" class="pp-mini" data-act="pp-copy-one" data-id="' + esc(n.id) + '">복사</button>' +
+        '<div class="pp-meta">' +
+          '<span class="pp-idx">' + String(idx + 1).padStart(2, "0") + '</span>' + catChip(n.category) +
         '</div>' +
-        '<div class="pp-title">' + esc(pp.title) + '</div>' +
-        '<p class="pp-line">' + esc(pp.line) + '</p>' +
-        ppTermChips(n) +
-        (pp.memoPrompt ? '<div class="pp-prompt"><b>✏️ 오늘 볼 포인트</b>' + esc(pp.memoPrompt) + '</div>' : '') +
+        '<h2 class="pp-title">' + esc(pp.title) + '</h2>' +
+        ppHeadlineHtml(n, pp) +
+        ppNumbersHtml(n, pp) +
+        ppFlowHtml(n, pp) +
+        ppNotesHtml(n, pp, { hint: true }) +
+        ppConclusionHtml(n, pp) +
+        ppPromptHtml(pp) +
         '<label class="pp-memo-label" for="ppMemo">내 생각 한 줄</label>' +
         '<input type="text" id="ppMemo" class="pp-memo" data-pp-memo="' + esc(n.id) + '" value="' + esc(memo) + '" placeholder="옮겨 적으며 떠오른 생각 한 줄 (선택)" autocomplete="off">' +
       '</div>' +
       '<div class="pp-page-foot pp-single-foot">' +
         ppCheckHtml(n) +
         '<div class="pp-single-foot-actions">' +
+          '<button type="button" class="pp-mini" data-act="pp-copy-one" data-id="' + esc(n.id) + '">복사</button>' +
           '<button type="button" class="pp-mini" data-act="open-article" data-id="' + esc(n.id) + '">기사 상세 ↗</button>' +
         '</div>' +
       '</div>' +
-    '</div>' +
+    '</article>' +
     '<div class="pp-dots">' + NEWS.map(function(x, i){
       const cls = "pp-dot" + (i === idx ? " on" : "") + (passportState.done && passportState.done[x.id] ? " done" : "");
       return '<button type="button" class="' + cls + '" data-act="pp-goto" data-idx="' + i + '" aria-label="' + (i + 1) + '번 기사 요약"></button>';
@@ -3918,12 +4442,18 @@ function ppSingleHtml(){
 }
 function ppBoxHtml(n){
   const pp = passportOf(n);
-  return '<div class="pp-box ' + ppPageClass() + '">' +
-    '<div class="pp-box-head"><span class="pp-box-kicker">✍️ 패스포트 초간단 요약</span><span class="pp-box-hint">볼펜으로 옮겨 적기용 · 88×125mm</span></div>' +
+  return '<div class="pp-box ' + ppPageClass() + '" data-box-id="' + esc(n.id) + '">' +
+    '<div class="pp-box-head"><span class="pp-box-kicker">✍️ 필기 요약 · 상식노트 흐름</span><span class="pp-box-hint">옮겨 적기용 · 88×125mm</span></div>' +
     '<div class="pp-title">' + esc(pp.title) + '</div>' +
-    '<p class="pp-line">' + esc(pp.line) + '</p>' +
-    ppTermChips(n) +
-    (pp.memoPrompt ? '<div class="pp-prompt"><b>✏️ 오늘 볼 포인트</b>' + esc(pp.memoPrompt) + '</div>' : '') +
+    ppHeadlineHtml(n, pp) +
+    ppNumbersHtml(n, pp, { limit: 4 }) +
+    ((pp.flow.length || pp.notes.length || pp.memoPrompt) ? '<button type="button" class="pp-box-toggle" data-act="pp-box-toggle" aria-expanded="false"><span>' + esc(ppFlowParts(pp).tag ? ppFlowParts(pp).tag + ' ' + ppFlowParts(pp).rest : 'WHY? 흐름') + ' · 개념 주석 펼쳐 보기</span><span class="pp-chev">▾</span></button>' +
+    '<div class="pp-box-more" hidden>' +
+      ppFlowHtml(n, pp) +
+      ppNotesHtml(n, pp) +
+      ppPromptHtml(pp) +
+    '</div>' : '') +
+    ppConclusionHtml(n, pp) +
     '<div class="pp-box-foot">' +
       ppCheckHtml(n) +
       '<button type="button" class="pp-mini" data-act="pp-copy-one" data-id="' + esc(n.id) + '">복사</button>' +
@@ -3934,7 +4464,7 @@ function ppBoxHtml(n){
 function renderPassport(){
   const box = $("passportBody");
   if (!box) return;
-  const view = passportState.view === "single" ? "single" : "overview";
+  const view = passportState.view === "overview" ? "overview" : "single";
   const style = ["grid", "lined", "plain"].indexOf(passportState.style) >= 0 ? passportState.style : "grid";
   const total = NEWS.length, done = passportDoneCount();
   const pct = total ? Math.round(done / total * 100) : 0;
@@ -3952,12 +4482,12 @@ function renderPassport(){
       '</div>' +
       '<div class="pp-bar"><i id="ppBarFill" style="width:' + pct + '%"></i></div>' +
       '<div class="pp-segs">' +
-        seg("pp-view", view, [["overview", "한눈에 보기"], ["single", "1장씩 보기"]]) +
+        seg("pp-view", view, [["single", "1장씩 보기"], ["overview", "한눈에 보기"]]) +
         seg("pp-style", style, [["grid", "모눈"], ["lined", "줄노트"], ["plain", "무지"]]) +
       '</div>' +
       '<div class="pp-tools-actions">' +
         '<button type="button" class="btn btn-ghost btn-xs" data-act="pp-copy-all">📋 오늘 ' + total + '건 전체 복사</button>' +
-        '<span class="pp-tools-hint">' + (view === "single" ? "한 쪽에 1건 · 이전/다음으로 넘기기" : "1쪽에 3건 · 88×125mm 비율") + '</span>' +
+        '<span class="pp-tools-hint">' + (view === "single" ? "한 장에 1건 · 이전/다음으로 넘기기" : "6건을 흐름 카드로 한눈에") + '</span>' +
       '</div>' +
     '</div>' +
     '<div id="ppStage" class="pp-stage">' + (view === "single" ? ppSingleHtml() : ppOverviewHtml()) + '</div>';
@@ -3969,7 +4499,7 @@ function updatePassportProgress(){
   document.querySelectorAll("[data-pp-check]").forEach(function(cb){
     cb.checked = !!(passportState.done && passportState.done[cb.getAttribute("data-pp-check")]);
   });
-  document.querySelectorAll(".pp-item[data-id]").forEach(function(it){
+  document.querySelectorAll(".pp-card[data-id], .pp-page-single[data-id]").forEach(function(it){
     it.classList.toggle("done", !!(passportState.done && passportState.done[it.getAttribute("data-id")]));
   });
   document.querySelectorAll(".pp-dot").forEach(function(dot){
@@ -3983,9 +4513,29 @@ function updatePassportProgress(){
 function passportCopyOneText(n){
   const pp = passportOf(n);
   const idx = NEWS.indexOf(n) + 1;
-  const lines = [idx + ". [" + n.category + "] " + pp.title, "   " + pp.line];
-  if (pp.terms.length) lines.push("   " + pp.terms.map(function(w){ return "#" + w; }).join(" "));
-  return lines.join("\n");
+  const L = [];
+  L.push(idx + ". [" + n.category + "] " + pp.title);
+  if (pp.headline) {
+    const hl = stripRich(pp.headline);
+    L.push(/^▶/.test(hl) ? hl : "▶ " + hl);
+  }
+  pp.subnotes.forEach(function(s){ L.push("   └ " + s.word + (s.note ? " = " + s.note : "")); });
+  if (pp.numbers.length) {
+    L.push("[수치 한눈에]");
+    pp.numbers.forEach(function(x){ L.push("   · " + x.label + ": " + x.val); });
+  }
+  if (pp.calcNote) L.push("   · 원리: " + pp.calcNote);
+  if (pp.flow.length) {
+    L.push("[" + pp.flowTitle + "]");
+    pp.flow.forEach(function(s){ L.push("   " + stripRich(s)); });
+  }
+  if (pp.notes.length) {
+    L.push("[개념 주석]");
+    pp.notes.forEach(function(x){ L.push("   · " + x.term + ": " + x.def); });
+  }
+  if (pp.conclusion) L.push("⇒ " + stripRich(pp.conclusion));
+  if (pp.memoPrompt) L.push("오늘 볼 포인트: " + pp.memoPrompt);
+  return L.join("\n");
 }
 function passportCopyAllText(){
   return "[뉴스노트 필기 요약 · " + editionLabel() + "]\n\n" + NEWS.map(passportCopyOneText).join("\n\n");
@@ -4995,7 +5545,7 @@ document.addEventListener("click", function(e){
   }
   if (act === "pp-copy-all") {
     copyText(passportCopyAllText()).then(function(ok){
-      toast(ok ? ("오늘 " + NEWS.length + "건 초간단 요약을 복사했어요 📋") : "복사에 실패했어요 — 길게 눌러 직접 복사해 주세요");
+      toast(ok ? ("오늘 " + NEWS.length + "건 필기 요약을 복사했어요 📋") : "복사에 실패했어요 — 길게 눌러 직접 복사해 주세요");
     });
     return;
   }
@@ -5003,7 +5553,7 @@ document.addEventListener("click", function(e){
     const n = newsById(el.dataset.id);
     if (!n) return;
     copyText(passportCopyOneText(n)).then(function(ok){
-      toast(ok ? "초간단 요약을 복사했어요 📋" : "복사에 실패했어요 — 길게 눌러 직접 복사해 주세요");
+      toast(ok ? "필기 요약을 복사했어요 📋" : "복사에 실패했어요 — 길게 눌러 직접 복사해 주세요");
     });
     return;
   }
@@ -5015,6 +5565,23 @@ document.addEventListener("click", function(e){
     savePassport();
     closeModal("detailModal");
     setTab("passport");
+    return;
+  }
+  if (act === "pp-open-single") {
+    passportState.view = "single";
+    passportState.idx = Math.max(0, Math.min(NEWS.length - 1, Number(el.dataset.idx) || 0));
+    savePassport(); renderPassport(); window.scrollTo({ top: 0 });
+    return;
+  }
+  if (act === "pp-box-toggle") {
+    const box = el.closest(".pp-box");
+    const more = box ? box.querySelector(".pp-box-more") : null;
+    if (!more) return;
+    const open = more.hidden;
+    more.hidden = !open;
+    el.setAttribute("aria-expanded", open ? "true" : "false");
+    const lab = el.querySelector("span");
+    if (lab) lab.textContent = lab.textContent.replace(open ? "펼쳐 보기" : "접어 두기", open ? "접어 두기" : "펼쳐 보기");
     return;
   }
 
