@@ -285,12 +285,12 @@ input,select,textarea{font-family:inherit;font-size:16px}
 .pp-subnotes{margin-top:5px;display:flex;flex-direction:column;gap:2px}
 .pp-subnote{font-size:11.5px;line-height:1.55;color:#6B5E45;letter-spacing:-.1px}
 .pp-subnote b{font-weight:800;color:#4B5563}
-.pp-nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
-.pp-numitem{min-width:0;padding:6px 8px 7px;border:1px solid rgba(138,122,92,.28);border-radius:6px;background:rgba(255,255,255,.58)}
-.pp-numl{display:block;font-size:10px;font-weight:700;color:#7A6C52;letter-spacing:.05px;line-height:1.4}
-.pp-numv{display:block;margin-top:1px;font-size:12.5px;font-weight:800;color:var(--navy-deep);line-height:1.42;letter-spacing:-.15px;font-variant-numeric:tabular-nums}
-.pp-calc{margin-top:6px;font-size:11.5px;line-height:1.55;color:#5B5240;letter-spacing:-.1px}
-.pp-calc b{font-weight:800;color:#8A7A5C;margin-right:4px}
+.pp-nums{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+.pp-numitem{min-width:0;padding:7px 9px 8px;border:1px solid rgba(138,122,92,.28);border-radius:7px;background:rgba(255,255,255,.62)}
+.pp-numtop{display:flex;align-items:baseline;justify-content:space-between;gap:3px 8px;flex-wrap:wrap}
+.pp-numl{font-size:10.5px;font-weight:800;color:#7A6C52;letter-spacing:.05px;line-height:1.4}
+.pp-numv{margin-left:auto;font-size:15px;font-weight:800;color:var(--navy-deep);line-height:1.34;letter-spacing:-.2px;font-variant-numeric:tabular-nums;text-align:right}
+.pp-nummean{margin-top:3px;font-size:11.5px;font-weight:600;line-height:1.5;color:#3D4758;letter-spacing:-.1px}
 .pp-flowlabel{display:flex;align-items:baseline;gap:6px;margin-bottom:5px;font-size:13px;font-weight:800;color:#111827;letter-spacing:-.2px;line-height:1.45}
 .pp-flowtag{flex:0 0 auto;display:inline-block;padding:1px 5px;border-radius:4px;background:var(--blue-wash);border:1px solid var(--blue-edge);color:var(--navy);font-size:10px;font-weight:800;letter-spacing:.3px;line-height:1.5}
 .pp-flow{display:flex;flex-direction:column}
@@ -342,9 +342,10 @@ input,select,textarea{font-family:inherit;font-size:16px}
 .pp-card .pp-title{font-size:14.5px}
 .pp-card .pp-headline{font-size:14px;line-height:1.5;letter-spacing:-.3px}
 .pp-card .pp-block{margin-top:9px}
-.pp-card .pp-numitem{padding:4px 7px 5px}
+.pp-card .pp-numitem{padding:5px 8px 6px}
 .pp-card .pp-numl{font-size:9.5px}
-.pp-card .pp-numv{font-size:11.5px}
+.pp-card .pp-numv{font-size:13px}
+.pp-card .pp-nummean{font-size:11px;line-height:1.45}
 .pp-card .pp-steptext{font-size:12.5px;line-height:1.58}
 .pp-card .pp-stepno{font-size:12px;line-height:1.6}
 .pp-card .pp-note{font-size:12px}
@@ -368,10 +369,10 @@ input,select,textarea{font-family:inherit;font-size:16px}
 .pp-box .pp-subnotes{margin-top:3px;gap:1px}
 .pp-box .pp-subnote{font-size:10.5px;line-height:1.45}
 .pp-box .pp-nums{gap:4px}
-.pp-box .pp-numitem{padding:4px 6px 5px}
+.pp-box .pp-numitem{padding:5px 7px 6px}
 .pp-box .pp-numl{font-size:9px}
-.pp-box .pp-numv{font-size:11.5px;line-height:1.35}
-.pp-box .pp-calc{font-size:10.5px;line-height:1.45;margin-top:4px}
+.pp-box .pp-numv{font-size:12.5px;line-height:1.34}
+.pp-box .pp-nummean{font-size:10.5px;line-height:1.42}
 .pp-box-toggle{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;margin-top:8px;padding:6px 9px;border:1px dashed rgba(138,122,92,.4);border-radius:6px;background:rgba(255,255,255,.6);font-size:11px;font-weight:800;color:#5B5240;letter-spacing:-.1px;line-height:1.45;text-align:left}
 .pp-box-toggle:hover{border-color:var(--navy);color:var(--navy)}
 .pp-box-toggle .pp-chev{flex:0 0 auto;font-size:10px;color:#8A7A5C;transition:transform .15s ease}
@@ -401,9 +402,10 @@ input,select,textarea{font-family:inherit;font-size:16px}
   .pp-title{font-size:15px}
   .pp-headline{font-size:14.5px}
   .pp-nums{gap:5px}
-  .pp-numitem{padding:5px 6px}
-  .pp-numl{font-size:9px}
-  .pp-numv{font-size:11px}
+  .pp-numitem{padding:6px 7px 7px}
+  .pp-numl{font-size:9.5px}
+  .pp-numv{font-size:13px}
+  .pp-nummean{font-size:10.5px;line-height:1.45}
   .pp-steptext{font-size:12px;line-height:1.58}
   .pp-stepno{font-size:12px;line-height:1.6}
   .pp-note{font-size:11.5px}
@@ -575,8 +577,8 @@ input,select,textarea{font-family:inherit;font-size:16px}
 #searchResults .dword,#searchResults .dmean,#searchResults .dan,
 #flashBody .flash-word,#flashBody .flash-mean,#flashBody .flash-an,#flashBody .flash-ctx,
 #termBody .term-word,#termBody .tmean,#termBody .tan,#termBody .tctx,
-#pane-passport .pp-title,#pane-passport .pp-headline,#pane-passport .pp-steptext,#pane-passport .pp-note,#pane-passport .pp-notedef,#pane-passport .pp-concl-text,#pane-passport .pp-subnote,#pane-passport .pp-prompt,#pane-passport .pp-calc,#pane-passport .pp-flowlabel,#pane-passport .pp-numv,
-#detailBody .pp-box .pp-title,#detailBody .pp-box .pp-headline,#detailBody .pp-box .pp-steptext,#detailBody .pp-box .pp-note,#detailBody .pp-box .pp-notedef,#detailBody .pp-box .pp-concl-text,#detailBody .pp-box .pp-subnote,#detailBody .pp-box .pp-prompt,#detailBody .pp-box .pp-calc,#detailBody .pp-box .pp-flowlabel,#detailBody .pp-box .pp-numv{font-family:var(--font-read)}
+#pane-passport .pp-title,#pane-passport .pp-headline,#pane-passport .pp-steptext,#pane-passport .pp-note,#pane-passport .pp-notedef,#pane-passport .pp-concl-text,#pane-passport .pp-subnote,#pane-passport .pp-prompt,#pane-passport .pp-nummean,#pane-passport .pp-flowlabel,#pane-passport .pp-numv,
+#detailBody .pp-box .pp-title,#detailBody .pp-box .pp-headline,#detailBody .pp-box .pp-steptext,#detailBody .pp-box .pp-note,#detailBody .pp-box .pp-notedef,#detailBody .pp-box .pp-concl-text,#detailBody .pp-box .pp-subnote,#detailBody .pp-box .pp-prompt,#detailBody .pp-box .pp-nummean,#detailBody .pp-box .pp-flowlabel,#detailBody .pp-box .pp-numv{font-family:var(--font-read)}
 
 /* flashcard */
 .flash-wrap{padding:4px 2px 2px}
@@ -2241,24 +2243,14 @@ const NEWS = [
       ],
       "numbers": [
         {
-          "label": "수출",
-          "val": "789억 달러 (+83.5%)"
-        },
-        {
-          "label": "반도체 수출",
-          "val": "393억 달러 (+237.3%)"
-        },
-        {
           "label": "반도체 비중",
-          "val": "49.8% (1년 전 27.1%)"
-        },
-        {
-          "label": "일평균 수출",
-          "val": "50.9억 달러 (+95.4%)"
+          "val": "49.8%",
+          "meaning": "나라 전체 수출의 절반을 반도체 혼자 벌어들인다는 뜻 (1년 전엔 27.1%)"
         },
         {
           "label": "무역수지",
-          "val": "288억 달러 흑자 (역대 최대)"
+          "val": "288억 달러 흑자",
+          "meaning": "수입(501억)보다 수출(789억)이 훨씬 많아 번 돈, 1~20일 기준 역대 최대"
         }
       ],
       "calcNote": "수출 789억 ÷ 조업일수 15.5일 = 일평균 50.9억 달러. 반도체 393억 ÷ 789억 = 49.8%",
@@ -2465,27 +2457,13 @@ const NEWS = [
       "numbers": [
         {
           "label": "투자 규모",
-          "val": "20조원 이상"
+          "val": "20조원 이상",
+          "meaning": "HBM4E(7세대 HBM) 생산라인을 새로 짓는 데 쓰는 돈, 단일 공정 최대 투자"
         },
         {
           "label": "HBM 생산능력",
-          "val": "월 최대 16만장"
-        },
-        {
-          "label": "전체 D램 대비",
-          "val": "21% (월 75만장 기준)"
-        },
-        {
-          "label": "6세대 HBM 대비",
-          "val": "생산능력 +30%"
-        },
-        {
-          "label": "내년 D램 설비투자",
-          "val": "500억 달러 (+67%)"
-        },
-        {
-          "label": "내년 HBM 점유율 전망",
-          "val": "삼성 40% vs SK 37%"
+          "val": "월 최대 16만장",
+          "meaning": "삼성 전체 D램 생산능력(월 75만장)의 21%, 올해 6세대 HBM보다 30% 많은 양"
         }
       ],
       "calcNote": "월 16만장 ÷ 전체 D램 생산능력 75만장 = 21%. 올해 6세대 HBM 생산능력보다 약 30% 크다.",
@@ -2697,27 +2675,13 @@ const NEWS = [
       "numbers": [
         {
           "label": "유동비율 100% 미만",
-          "val": "12곳 (25곳 조사)"
+          "val": "25곳 중 12곳",
+          "meaning": "1년 안에 갚을 빚이 현금으로 바꿀 수 있는 자산보다 많은 기업이 48% — 부도 위험 신호"
         },
         {
           "label": "올해 회생·파산 신청",
-          "val": "10곳 이상"
-        },
-        {
-          "label": "엔켐 CB",
-          "val": "2,500억원 / 미지급 2,382억원"
-        },
-        {
-          "label": "하나기술 CB 조기상환",
-          "val": "538억원 (600억 중 90%)"
-        },
-        {
-          "label": "엘앤에프 부채비율",
-          "val": "372.3%"
-        },
-        {
-          "label": "국내 3사 점유율",
-          "val": "16.0% → 12.0%"
+          "val": "10곳 이상",
+          "meaning": "엔켐·하나기술·에너지머티리얼즈 등 10곳 넘게 회생·파산 절차에 들어감"
         }
       ],
       "calcNote": "25곳 중 12곳 = 48%가 유동비율 100% 미만. 하나기술 538억 ÷ 600억 = 90% 조기 상환",
@@ -2936,27 +2900,13 @@ const NEWS = [
       "numbers": [
         {
           "label": "코스피",
-          "val": "5,290.34 (+2.72%)"
+          "val": "5,290.34 (+2.72%)",
+          "meaning": "하루 만에 139.86포인트 올라 5,200선을 다시 회복한 것"
         },
         {
           "label": "기관 순매수",
-          "val": "1조2,962억원"
-        },
-        {
-          "label": "현대차",
-          "val": "31만4,000원 (15%대↑)"
-        },
-        {
-          "label": "삼성전자",
-          "val": "18만5,600원 (+4.21%)"
-        },
-        {
-          "label": "SK하이닉스",
-          "val": "124만7,000원 (+1.80%)"
-        },
-        {
-          "label": "원/달러 환율",
-          "val": "1,332.4원 (-5.7원)"
+          "val": "1조2,962억원",
+          "meaning": "개인·외국인은 팔고 기관이 혼자 1.3조 가까이 사들이며 지수를 끌어올림 (두 달여 만에 1조원대)"
         }
       ],
       "calcNote": "코스피 5,150.48 → 5,290.34 = +139.86p(+2.72%). 기관 매수 1조2,962억 > 개인 9,076억 + 외국인 4,137억 매도",
@@ -3188,31 +3138,13 @@ const NEWS = [
       "numbers": [
         {
           "label": "지정 가능 물량",
-          "val": "9만9,017가구"
+          "val": "9만9,017가구",
+          "meaning": "내년에 1기 신도시에서 재건축 첫 관문(특별정비구역 지정)을 통과할 수 있는 최대 물량"
         },
         {
-          "label": "기본계획 물량",
-          "val": "2만2,486가구 (4.4배)"
-        },
-        {
-          "label": "올해 물량",
-          "val": "약 7만 가구 (+2만9,000)"
-        },
-        {
-          "label": "일산",
-          "val": "3만1,012가구 (기본계획 5,000)"
-        },
-        {
-          "label": "중동",
-          "val": "2만3,568가구 (4,000)"
-        },
-        {
-          "label": "용적률 상한",
-          "val": "법정 상한의 150%"
-        },
-        {
-          "label": "분당 경쟁률",
-          "val": "5.5대 1 (6만6,037 신청 / 1만2,000)"
+          "label": "기본계획 대비",
+          "val": "4.4배",
+          "meaning": "원래 밑그림(2만2,486가구)의 4.4배로, 올해(약 7만)보다 2만9,000가구 늘어남"
         }
       ],
       "calcNote": "9만9,017 ÷ 2만2,486 = 4.4배. 올해 7만 대비 +42.3%. 일산 3만1,012 + 중동 2만3,568 = 5만4,580가구(55.1%)",
@@ -3431,32 +3363,14 @@ const NEWS = [
       ],
       "numbers": [
         {
-          "label": "다우",
-          "val": "49,799.83 (+0.45%)"
-        },
-        {
-          "label": "S&P500",
-          "val": "7,349.16 (+0.66%)"
-        },
-        {
-          "label": "나스닥",
-          "val": "25,017.28 (+0.52%)"
-        },
-        {
-          "label": "미 10년물",
-          "val": "5.016% (+3.7bp)"
-        },
-        {
-          "label": "30년물 / 2년물",
-          "val": "5.402% / 4.856%"
+          "label": "미 10년물 국채금리",
+          "val": "5.016%",
+          "meaning": "세계 금리의 기준이 되는 미국 10년 만기 금리가 다시 5%를 넘음 — 성장주에 부담"
         },
         {
           "label": "1월 금리 인상 확률",
-          "val": "82.7%"
-        },
-        {
-          "label": "브렌트유",
-          "val": "90.61달러 (+0.66%)"
+          "val": "82.7%",
+          "meaning": "시장이 보는 내년 1월 미국 기준금리 25bp 인상 가능성, 23일 PCE 물가 발표가 시험대"
         }
       ],
       "calcNote": "10년물 5.016% = 전일 +3.7bp. S&P500 4거래일 상승률 6.6%로 2025년 4월 이후 최대. 1월 인상 확률 85%(18일) → 82.7%",
@@ -5372,7 +5286,9 @@ function passportOf(n){
   const subnotes = (Array.isArray(p.subnotes) ? p.subnotes : []).filter(function(x){ return x && (x.word || x.note); })
     .map(function(x){ return { word: ppStr(x.word), note: ppStr(x.note) }; });
   const numbers = (Array.isArray(p.numbers) ? p.numbers : []).filter(function(x){ return x && x.label && x.val != null; })
-    .map(function(x){ return { label: ppStr(x.label), val: ppStr(x.val) }; });
+    .map(function(x){ return { label: ppStr(x.label), val: ppStr(x.val), meaning: ppStr(x.meaning || x.note) }; })
+    .filter(function(x){ return !!x.label && !!x.val; })
+    .slice(0, 2);
   const calcNote = ppStr(p.calcNote);
   const flowTitle = ppStr(p.flowTitle) || "WHY? 왜 이런 일이 일어났나";
   const flow = (Array.isArray(p.flow) ? p.flow : []).map(ppStr).filter(function(x){ return !!x; });
@@ -5419,16 +5335,17 @@ function ppHeadlineHtml(n, pp, cls){
     }).join("") + '</div>' : '') +
   '</div>';
 }
-function ppNumbersHtml(n, pp, opts){
+function ppNumbersHtml(n, pp){
   if (!pp.numbers.length) return "";
-  opts = opts || {};
-  const list = opts.limit ? pp.numbers.slice(0, opts.limit) : pp.numbers;
+  const list = pp.numbers.slice(0, 2);
   return '<div class="pp-block">' +
     '<div class="pp-label">수치 한눈에</div>' +
     '<div class="pp-nums">' + list.map(function(x){
-      return '<div class="pp-numitem"><span class="pp-numl">' + esc(x.label) + '</span><span class="pp-numv">' + esc(x.val) + '</span></div>';
+      return '<div class="pp-numitem">' +
+        '<div class="pp-numtop"><span class="pp-numl">' + esc(x.label) + '</span><span class="pp-numv">' + esc(x.val) + '</span></div>' +
+        (x.meaning ? '<div class="pp-nummean">' + esc(x.meaning) + '</div>' : '') +
+      '</div>';
     }).join("") + '</div>' +
-    (pp.calcNote ? '<div class="pp-calc"><b>원리</b>' + esc(pp.calcNote) + '</div>' : '') +
   '</div>';
 }
 function ppFlowParts(pp){
@@ -5483,7 +5400,7 @@ function ppCardHtml(n, idx){
     '</div>' +
     '<h3 class="pp-title">' + esc(pp.title) + '</h3>' +
     ppHeadlineHtml(n, pp) +
-    ppNumbersHtml(n, pp, { limit: 4 }) +
+    ppNumbersHtml(n, pp) +
     ppFlowHtml(n, pp) +
     ppConclusionHtml(n, pp) +
     '<div class="pp-card-foot">' +
@@ -5549,7 +5466,7 @@ function ppBoxHtml(n){
     '<div class="pp-box-head"><span class="pp-box-kicker">✍️ 필기 요약 · 상식노트 흐름</span><span class="pp-box-hint">옮겨 적기용 · 88×125mm</span></div>' +
     '<div class="pp-title">' + esc(pp.title) + '</div>' +
     ppHeadlineHtml(n, pp) +
-    ppNumbersHtml(n, pp, { limit: 4 }) +
+    ppNumbersHtml(n, pp) +
     ((pp.flow.length || pp.notes.length || pp.memoPrompt) ? '<button type="button" class="pp-box-toggle" data-act="pp-box-toggle" aria-expanded="false"><span>' + esc(ppFlowParts(pp).tag ? ppFlowParts(pp).tag + ' ' + ppFlowParts(pp).rest : 'WHY? 흐름') + ' · 개념 주석 펼쳐 보기</span><span class="pp-chev">▾</span></button>' +
     '<div class="pp-box-more" hidden>' +
       ppFlowHtml(n, pp) +
@@ -5625,9 +5542,8 @@ function passportCopyOneText(n){
   pp.subnotes.forEach(function(s){ L.push("   └ " + s.word + (s.note ? " = " + s.note : "")); });
   if (pp.numbers.length) {
     L.push("[수치 한눈에]");
-    pp.numbers.forEach(function(x){ L.push("   · " + x.label + ": " + x.val); });
+    pp.numbers.forEach(function(x){ L.push("   · " + x.label + ": " + x.val + (x.meaning ? " — " + x.meaning : "")); });
   }
-  if (pp.calcNote) L.push("   · 원리: " + pp.calcNote);
   if (pp.flow.length) {
     L.push("[" + pp.flowTitle + "]");
     pp.flow.forEach(function(s){ L.push("   " + stripRich(s)); });
