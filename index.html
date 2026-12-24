@@ -291,6 +291,7 @@ input,select,textarea{font-family:inherit;font-size:16px}
 .pp-numl{font-size:10.5px;font-weight:800;color:#7A6C52;letter-spacing:.05px;line-height:1.4}
 .pp-numv{margin-left:auto;font-size:15px;font-weight:800;color:var(--navy-deep);line-height:1.34;letter-spacing:-.2px;font-variant-numeric:tabular-nums;text-align:right}
 .pp-nummean{margin-top:3px;font-size:11.5px;font-weight:600;line-height:1.5;color:#3D4758;letter-spacing:-.1px}
+.pp-numbasis{margin-top:2px;font-size:10.5px;font-weight:500;line-height:1.45;color:#8C8676;letter-spacing:-.05px}
 .pp-flowlabel{display:flex;align-items:baseline;gap:6px;margin-bottom:5px;font-size:13px;font-weight:800;color:#111827;letter-spacing:-.2px;line-height:1.45}
 .pp-flowtag{flex:0 0 auto;display:inline-block;padding:1px 5px;border-radius:4px;background:var(--blue-wash);border:1px solid var(--blue-edge);color:var(--navy);font-size:10px;font-weight:800;letter-spacing:.3px;line-height:1.5}
 .pp-flow{display:flex;flex-direction:column}
@@ -310,6 +311,32 @@ input,select,textarea{font-family:inherit;font-size:16px}
 .pp-concl-text{min-width:0;font-size:13.5px;font-weight:700;line-height:1.6;color:var(--navy-deep);letter-spacing:-.18px}
 .pp-prompt{margin-top:10px;padding:7px 9px;border-radius:6px;background:rgba(255,255,255,.72);border:1px dashed rgba(138,122,92,.4);font-size:11.5px;line-height:1.52;color:#5B5240;letter-spacing:-.1px}
 .pp-prompt b{display:block;font-size:10px;font-weight:800;letter-spacing:.2px;color:#8A7A5C;margin-bottom:1px}
+/* 선택 필드 — 달라진 점 · 사실/주장 구분 · 파급 경로 · 영문 브리핑 (값이 있을 때만 표시) */
+.pp-diff{margin-bottom:10px}
+.pp-difftext{padding-left:8px;border-left:2px solid rgba(138,122,92,.45);font-size:12.5px;font-weight:600;line-height:1.55;color:#475569;letter-spacing:-.15px}
+.pp-claims{display:flex;flex-direction:column;gap:6px}
+.pp-claimgrp{min-width:0}
+.pp-claimtag{font-size:10px;font-weight:800;letter-spacing:.2px;color:#8A7A5C;margin-bottom:2px;line-height:1.4}
+.pp-claimlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.pp-claimlist li{position:relative;padding-left:9px;font-size:12.5px;line-height:1.56;color:#334155;letter-spacing:-.12px;min-width:0}
+.pp-claimlist li::before{content:"·";position:absolute;left:1px;top:0;font-weight:800;color:#8A7A5C}
+.pp-spillpath{font-size:12.5px;font-weight:600;line-height:1.56;color:#273244;letter-spacing:-.12px}
+.pp-spillrows{margin-top:5px;display:flex;flex-direction:column;gap:4px}
+.pp-spillrow{min-width:0}
+.pp-spilltag{font-size:10px;font-weight:800;letter-spacing:.15px;color:#8A7A5C;line-height:1.4;margin-bottom:1px}
+.pp-spilltext{font-size:12px;line-height:1.52;color:#334155;letter-spacing:-.1px}
+.pp-en-title{font-size:12.5px;font-weight:800;line-height:1.5;color:#111827;letter-spacing:-.1px}
+.pp-en-quote{margin-top:4px;padding-left:8px;border-left:2px solid rgba(30,58,138,.25);font-size:12px;line-height:1.55;color:#334155;letter-spacing:-.05px}
+.pp-en-ko{margin-top:3px;font-size:12px;line-height:1.55;color:#475569;letter-spacing:-.12px}
+.pp-en-ko::before{content:"→ ";color:#8A7A5C;font-weight:800}
+.pp-en-exprs{margin-top:6px;display:flex;flex-direction:column;gap:3px}
+.pp-en-expr{font-size:12px;line-height:1.5;color:#334155;letter-spacing:-.1px}
+.pp-en-expr b{font-weight:800;color:var(--navy);margin-right:5px}
+.pp-en-chunk{margin-top:6px;padding:5px 7px;border-radius:6px;background:rgba(255,255,255,.62);border:1px solid rgba(138,122,92,.25);font-size:11.5px;line-height:1.5;color:#5B5240;letter-spacing:-.1px}
+.pp-en-chunk b{display:block;font-size:10px;font-weight:800;letter-spacing:.2px;color:#8A7A5C;margin-bottom:1px}
+.pp-en-links{margin-top:5px;display:flex;flex-wrap:wrap;gap:8px}
+.pp-en-links a{font-size:10.5px;font-weight:700;color:var(--navy);border-bottom:1px solid rgba(30,58,138,.32);line-height:1.4;text-decoration:none}
+.pp-en-links a:hover{background:var(--blue-wash);border-bottom-color:var(--navy)}
 .pp-terms{display:flex;flex-wrap:wrap;gap:4px;min-width:0}
 .pp-term{display:inline-flex;align-items:center;border:1px solid rgba(30,58,138,.22);background:rgba(238,244,255,.85);color:var(--navy);border-radius:6px;padding:2px 7px;font-size:10.5px;font-weight:700;letter-spacing:-.1px;line-height:1.45;white-space:nowrap}
 .pp-term:hover{background:#DFEAFF;border-color:var(--navy)}
@@ -352,6 +379,9 @@ input,select,textarea{font-family:inherit;font-size:16px}
 .pp-card .pp-flowlabel{font-size:12px}
 .pp-card .pp-concl{margin-top:10px;padding:7px 9px}
 .pp-card .pp-concl-text{font-size:12.5px;line-height:1.55}
+.pp-card-diff{display:flex;align-items:baseline;gap:5px;min-width:0;margin:6px 0 4px}
+.pp-card-difflb{flex:0 0 auto;font-size:9.5px;font-weight:800;letter-spacing:.15px;color:#8A7A5C;line-height:1.45}
+.pp-card-difftx{min-width:0;font-size:11px;font-weight:600;line-height:1.45;color:#475569;letter-spacing:-.1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pp-card.done .pp-title{color:#78716C}
 .pp-card-foot{display:flex;flex-direction:column;gap:7px;margin-top:10px;padding-top:8px;border-top:1px solid rgba(138,122,92,.25)}
 .pp-card-footrow{display:flex;align-items:center;gap:6px}
@@ -387,6 +417,25 @@ input,select,textarea{font-family:inherit;font-size:16px}
 .pp-box .pp-concl{margin-top:8px;padding:6px 8px}
 .pp-box .pp-concl-text{font-size:12px;line-height:1.5}
 .pp-box .pp-prompt{margin-top:6px;padding:5px 7px;font-size:10.5px;line-height:1.45}
+.pp-box .pp-diff{margin-bottom:7px}
+.pp-box .pp-difftext{font-size:11px;line-height:1.45}
+.pp-box .pp-numbasis{font-size:9.5px;line-height:1.4}
+.pp-box .pp-claims{gap:4px}
+.pp-box .pp-claimtag{font-size:9px}
+.pp-box .pp-claimlist li{font-size:11px;line-height:1.48}
+.pp-box .pp-spillpath{font-size:11px;line-height:1.48}
+.pp-box .pp-spillrows{margin-top:4px;gap:3px}
+.pp-box .pp-spilltag{font-size:9px}
+.pp-box .pp-spilltext{font-size:10.5px;line-height:1.44}
+.pp-box .pp-en-title{font-size:11px;line-height:1.45}
+.pp-box .pp-en-quote{font-size:10.5px;line-height:1.45;margin-top:3px}
+.pp-box .pp-en-ko{font-size:10.5px;line-height:1.45}
+.pp-box .pp-en-exprs{margin-top:4px;gap:2px}
+.pp-box .pp-en-expr{font-size:10.5px;line-height:1.42}
+.pp-box .pp-en-chunk{font-size:10px;line-height:1.42;margin-top:4px;padding:4px 6px}
+.pp-box .pp-en-chunk b{font-size:9px}
+.pp-box .pp-en-links{margin-top:4px}
+.pp-box .pp-en-links a{font-size:9.5px}
 .pp-box-foot{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:7px;padding-top:6px;border-top:1px solid rgba(138,122,92,.25)}
 .pp-box-foot .pp-check{font-size:12px}
 .pp-box-foot .pp-check input{width:16px;height:16px}
@@ -406,6 +455,13 @@ input,select,textarea{font-family:inherit;font-size:16px}
   .pp-numl{font-size:9.5px}
   .pp-numv{font-size:13px}
   .pp-nummean{font-size:10.5px;line-height:1.45}
+  .pp-numbasis{font-size:9.5px}
+  .pp-difftext{font-size:11.5px}
+  .pp-claimlist li{font-size:11.5px}
+  .pp-spillpath{font-size:11.5px}
+  .pp-spilltext{font-size:11px}
+  .pp-en-title{font-size:11.5px}
+  .pp-en-quote,.pp-en-ko,.pp-en-expr{font-size:11px}
   .pp-steptext{font-size:12px;line-height:1.58}
   .pp-stepno{font-size:12px;line-height:1.6}
   .pp-note{font-size:11.5px}
@@ -577,8 +633,8 @@ input,select,textarea{font-family:inherit;font-size:16px}
 #searchResults .dword,#searchResults .dmean,#searchResults .dan,
 #flashBody .flash-word,#flashBody .flash-mean,#flashBody .flash-an,#flashBody .flash-ctx,
 #termBody .term-word,#termBody .tmean,#termBody .tan,#termBody .tctx,
-#pane-passport .pp-title,#pane-passport .pp-headline,#pane-passport .pp-steptext,#pane-passport .pp-note,#pane-passport .pp-notedef,#pane-passport .pp-concl-text,#pane-passport .pp-subnote,#pane-passport .pp-prompt,#pane-passport .pp-nummean,#pane-passport .pp-flowlabel,#pane-passport .pp-numv,
-#detailBody .pp-box .pp-title,#detailBody .pp-box .pp-headline,#detailBody .pp-box .pp-steptext,#detailBody .pp-box .pp-note,#detailBody .pp-box .pp-notedef,#detailBody .pp-box .pp-concl-text,#detailBody .pp-box .pp-subnote,#detailBody .pp-box .pp-prompt,#detailBody .pp-box .pp-nummean,#detailBody .pp-box .pp-flowlabel,#detailBody .pp-box .pp-numv{font-family:var(--font-read)}
+#pane-passport .pp-title,#pane-passport .pp-headline,#pane-passport .pp-steptext,#pane-passport .pp-note,#pane-passport .pp-notedef,#pane-passport .pp-concl-text,#pane-passport .pp-subnote,#pane-passport .pp-prompt,#pane-passport .pp-nummean,#pane-passport .pp-flowlabel,#pane-passport .pp-numv,,#pane-passport .pp-numbasis,#pane-passport .pp-difftext,#pane-passport .pp-claimlist li,#pane-passport .pp-spillpath,#pane-passport .pp-spilltext,#pane-passport .pp-en-title,#pane-passport .pp-en-quote,#pane-passport .pp-en-ko,#pane-passport .pp-en-expr,#pane-passport .pp-en-chunk,
+#detailBody .pp-box .pp-title,#detailBody .pp-box .pp-headline,#detailBody .pp-box .pp-steptext,#detailBody .pp-box .pp-note,#detailBody .pp-box .pp-notedef,#detailBody .pp-box .pp-concl-text,#detailBody .pp-box .pp-subnote,#detailBody .pp-box .pp-prompt,#detailBody .pp-box .pp-nummean,#detailBody .pp-box .pp-flowlabel,#detailBody .pp-box .pp-numv,#detailBody .pp-box .pp-numbasis,#detailBody .pp-box .pp-difftext,#detailBody .pp-box .pp-claimlist li,#detailBody .pp-box .pp-spillpath,#detailBody .pp-box .pp-spilltext,#detailBody .pp-box .pp-en-title,#detailBody .pp-box .pp-en-quote,#detailBody .pp-box .pp-en-ko,#detailBody .pp-box .pp-en-expr,#detailBody .pp-box .pp-en-chunk{font-family:var(--font-read)}
 
 /* flashcard */
 .flash-wrap{padding:4px 2px 2px}
@@ -5285,10 +5341,22 @@ function qaArticleContext(n){
   }
   if (n.passport) {
     const pp = n.passport, pl = [];
+    if (pp.updateDiff) pl.push("달라진 점: " + pp.updateDiff);
     if (pp.headline) pl.push("출발 문장: " + stripRich(pp.headline));
     if (pp.flow && pp.flow.length) pl.push("인과 흐름: " + pp.flow.map(function(x){ return stripRich(x); }).join(" / "));
     if (pp.notes && pp.notes.length) pl.push("개념: " + pp.notes.map(function(x){ return (x.term || "") + " = " + (x.def || ""); }).join(" / "));
     if (pp.conclusion) pl.push("한 줄 결론: " + stripRich(pp.conclusion));
+    if (pp.claims) {
+      if (pp.claims.facts && pp.claims.facts.length) pl.push("확인된 사실: " + pp.claims.facts.join(" / "));
+      if (pp.claims.claims && pp.claims.claims.length) pl.push("당사자 주장: " + pp.claims.claims.join(" / "));
+      if (pp.claims.forecasts && pp.claims.forecasts.length) pl.push("전문가 해석·전망: " + pp.claims.forecasts.join(" / "));
+    }
+    if (pp.spillover) {
+      if (pp.spillover.path) pl.push("파급 경로: " + pp.spillover.path);
+      if (pp.spillover.realized) pl.push("이미 확인된 영향: " + pp.spillover.realized);
+      if (pp.spillover.potential) pl.push("앞으로 나타날 수 있는 영향: " + pp.spillover.potential);
+    }
+    if (pp.enBrief && pp.enBrief.enTitle) pl.push("영문 원제: " + pp.enBrief.enTitle);
     if (pl.length) L.push("상식노트 핵심:\n" + pl.join("\n"));
   }
   const ins = insightNormalize(n.investmentInsight);
@@ -5546,6 +5614,7 @@ function passportDoneCount(){
   return NEWS.filter(function(n){ return !!(passportState.done && passportState.done[n.id]); }).length;
 }
 function ppStr(v){ return v == null ? "" : String(v).trim(); }
+function ppStrList(v){ if (typeof v === "string") { v = [v]; } return (Array.isArray(v) ? v : []).map(ppStr).filter(function(x){ return !!x; }); }
 function passportOf(n){
   n = n || {};
   const p = n.passport || {};
@@ -5560,7 +5629,7 @@ function passportOf(n){
   const subnotes = (Array.isArray(p.subnotes) ? p.subnotes : []).filter(function(x){ return x && (x.word || x.note); })
     .map(function(x){ return { word: ppStr(x.word), note: ppStr(x.note) }; });
   const numbers = (Array.isArray(p.numbers) ? p.numbers : []).filter(function(x){ return x && x.label && x.val != null; })
-    .map(function(x){ return { label: ppStr(x.label), val: ppStr(x.val), meaning: ppStr(x.meaning || x.note) }; })
+    .map(function(x){ return { label: ppStr(x.label), val: ppStr(x.val), meaning: ppStr(x.meaning || x.note), basis: ppStr(x.basis) }; })
     .filter(function(x){ return !!x.label && !!x.val; })
     .slice(0, 2);
   const calcNote = ppStr(p.calcNote);
@@ -5576,10 +5645,34 @@ function passportOf(n){
   if (!terms.length) terms = (n.terms || []).map(function(t){ return t.word; }).filter(function(w){ return !!TERMS[w]; }).slice(0, 2);
   const conclusion = ppStr(p.conclusion);
   const memoPrompt = ppStr(p.memoPrompt);
+  /* 선택 필드 — 없거나 비어 있으면 null 로 두어 렌더링·복사에서 빠진다 */
+  const updateDiff = ppStr(p.updateDiff);
+  let claims = null;
+  if (p.claims && typeof p.claims === "object") {
+    const c = { facts: ppStrList(p.claims.facts), claims: ppStrList(p.claims.claims), forecasts: ppStrList(p.claims.forecasts) };
+    if (c.facts.length || c.claims.length || c.forecasts.length) claims = c;
+  }
+  let spillover = null;
+  if (p.spillover && typeof p.spillover === "object") {
+    const sp = { path: ppStr(p.spillover.path), realized: ppStr(p.spillover.realized), potential: ppStr(p.spillover.potential) };
+    if (sp.path || sp.realized || sp.potential) spillover = sp;
+  }
+  let enBrief = null;
+  if (p.enBrief && typeof p.enBrief === "object") {
+    const eb = {
+      enTitle: ppStr(p.enBrief.enTitle), enQuote: ppStr(p.enBrief.enQuote), ko: ppStr(p.enBrief.ko),
+      expressions: (Array.isArray(p.enBrief.expressions) ? p.enBrief.expressions : [])
+        .filter(function(x){ return x && (x.expr || x.meaning); })
+        .map(function(x){ return { expr: ppStr(x.expr), meaning: ppStr(x.meaning) }; }),
+      chunking: ppStr(p.enBrief.chunking), sourceUrl: ppStr(p.enBrief.sourceUrl), publicUrl: ppStr(p.enBrief.publicUrl)
+    };
+    if (eb.enTitle || eb.enQuote || eb.ko || eb.expressions.length || eb.chunking) enBrief = eb;
+  }
   return {
     title: title, line: line, headline: headline, subnotes: subnotes, numbers: numbers,
     calcNote: calcNote, flowTitle: flowTitle, flow: flow, notes: notes, terms: terms,
-    conclusion: conclusion, memoPrompt: memoPrompt
+    conclusion: conclusion, memoPrompt: memoPrompt,
+    updateDiff: updateDiff, claims: claims, spillover: spillover, enBrief: enBrief
   };
 }
 function ppTermCtx(n, word){
@@ -5618,6 +5711,7 @@ function ppNumbersHtml(n, pp){
       return '<div class="pp-numitem">' +
         '<div class="pp-numtop"><span class="pp-numl">' + esc(x.label) + '</span><span class="pp-numv">' + esc(x.val) + '</span></div>' +
         (x.meaning ? '<div class="pp-nummean">' + esc(x.meaning) + '</div>' : '') +
+        (x.basis ? '<div class="pp-numbasis">' + esc(x.basis) + '</div>' : '') +
       '</div>';
     }).join("") + '</div>' +
   '</div>';
@@ -5664,6 +5758,52 @@ function ppConclusionHtml(n, pp){
 function ppPromptHtml(pp){
   return pp.memoPrompt ? '<div class="pp-prompt"><b>오늘 볼 포인트</b>' + esc(pp.memoPrompt) + '</div>' : '';
 }
+function ppSafeUrl(u){ u = ppStr(u); return /^https?:\/\//i.test(u) ? u : ""; }
+function ppDiffHtml(pp){
+  if (!pp.updateDiff) return "";
+  return '<div class="pp-block pp-diff"><div class="pp-label">달라진 점</div><div class="pp-difftext">' + esc(pp.updateDiff) + '</div></div>';
+}
+function ppClaimsHtml(n, pp){
+  if (!pp.claims) return "";
+  const c = pp.claims;
+  const grp = function(label, list){
+    if (!list.length) return "";
+    return '<div class="pp-claimgrp"><div class="pp-claimtag">' + label + '</div><ul class="pp-claimlist">' +
+      list.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join("") + '</ul></div>';
+  };
+  return '<div class="pp-block pp-claims">' + grp("확인된 사실", c.facts) + grp("당사자 주장", c.claims) + grp("전문가 해석·전망", c.forecasts) + '</div>';
+}
+function ppSpillHtml(n, pp){
+  if (!pp.spillover) return "";
+  const sp = pp.spillover;
+  const row = function(label, txt){
+    return txt ? '<div class="pp-spillrow"><div class="pp-spilltag">' + label + '</div><div class="pp-spilltext">' + esc(txt) + '</div></div>' : "";
+  };
+  return '<div class="pp-block pp-spill">' +
+    '<div class="pp-label">파급 경로</div>' +
+    (sp.path ? '<div class="pp-spillpath">' + esc(sp.path) + '</div>' : '') +
+    ((sp.realized || sp.potential) ? '<div class="pp-spillrows">' + row("이미 확인된 영향", sp.realized) + row("앞으로 나타날 수 있는 영향", sp.potential) + '</div>' : '') +
+  '</div>';
+}
+function ppEnHtml(n, pp){
+  const e = pp.enBrief;
+  if (!e) return "";
+  const su = ppSafeUrl(e.sourceUrl), pu = ppSafeUrl(e.publicUrl);
+  return '<div class="pp-block pp-en">' +
+    '<div class="pp-label">영문 브리핑</div>' +
+    (e.enTitle ? '<div class="pp-en-title">' + esc(e.enTitle) + '</div>' : '') +
+    (e.enQuote ? '<div class="pp-en-quote">' + esc(e.enQuote) + '</div>' : '') +
+    (e.ko ? '<div class="pp-en-ko">' + esc(e.ko) + '</div>' : '') +
+    (e.expressions.length ? '<div class="pp-en-exprs">' + e.expressions.map(function(x){
+      return '<div class="pp-en-expr"><b>' + esc(x.expr) + '</b>' + (x.meaning ? '<span>' + esc(x.meaning) + '</span>' : '') + '</div>';
+    }).join("") + '</div>' : '') +
+    (e.chunking ? '<div class="pp-en-chunk"><b>제목 끊어 읽기</b>' + esc(e.chunking) + '</div>' : '') +
+    ((su || pu) ? '<div class="pp-en-links">' +
+      (su ? '<a href="' + esc(su) + '" target="_blank" rel="noopener">원문 보기 ↗</a>' : '') +
+      (pu ? '<a href="' + esc(pu) + '" target="_blank" rel="noopener">공개 원문 ↗</a>' : '') +
+    '</div>' : '') +
+  '</div>';
+}
 function ppCardHtml(n, idx){
   const pp = passportOf(n);
   const done = !!(passportState.done && passportState.done[n.id]);
@@ -5673,6 +5813,7 @@ function ppCardHtml(n, idx){
       '<button type="button" class="pp-mini" data-act="pp-copy-one" data-id="' + esc(n.id) + '">복사</button>' +
     '</div>' +
     '<h3 class="pp-title">' + esc(pp.title) + '</h3>' +
+    (pp.updateDiff ? '<div class="pp-card-diff"><span class="pp-card-difflb">달라진 점</span><span class="pp-card-difftx">' + esc(pp.updateDiff) + '</span></div>' : '') +
     ppHeadlineHtml(n, pp) +
     ppNumbersHtml(n, pp) +
     ppFlowHtml(n, pp) +
@@ -5711,11 +5852,15 @@ function ppSingleHtml(){
           '<span class="pp-idx">' + String(idx + 1).padStart(2, "0") + '</span>' + catChip(n.category) +
         '</div>' +
         '<h2 class="pp-title">' + esc(pp.title) + '</h2>' +
+        ppDiffHtml(pp) +
         ppHeadlineHtml(n, pp) +
         ppNumbersHtml(n, pp) +
         ppFlowHtml(n, pp) +
+        ppClaimsHtml(n, pp) +
+        ppSpillHtml(n, pp) +
         ppNotesHtml(n, pp, { hint: true }) +
         ppConclusionHtml(n, pp) +
+        ppEnHtml(n, pp) +
         ppPromptHtml(pp) +
         '<label class="pp-memo-label" for="ppMemo">내 생각 한 줄</label>' +
         '<input type="text" id="ppMemo" class="pp-memo" data-pp-memo="' + esc(n.id) + '" value="' + esc(memo) + '" placeholder="옮겨 적으며 떠오른 생각 한 줄 (선택)" autocomplete="off">' +
@@ -5736,15 +5881,22 @@ function ppSingleHtml(){
 }
 function ppBoxHtml(n){
   const pp = passportOf(n);
+  const ft = ppFlowParts(pp);
+  const hasMore = !!(pp.flow.length || pp.notes.length || pp.memoPrompt || pp.claims || pp.spillover || pp.enBrief);
+  const moreHead = (pp.flow.length ? (ft.tag ? ft.tag + ' ' + ft.rest : 'WHY? 흐름') : '상세 내용') + (pp.notes.length ? ' · 개념 주석 펼쳐 보기' : ' 펼쳐 보기');
   return '<div class="pp-box ' + ppPageClass() + '" data-box-id="' + esc(n.id) + '">' +
     '<div class="pp-box-head"><span class="pp-box-kicker">✍️ 필기 요약 · 상식노트 흐름</span><span class="pp-box-hint">옮겨 적기용 · 88×125mm</span></div>' +
     '<div class="pp-title">' + esc(pp.title) + '</div>' +
+    ppDiffHtml(pp) +
     ppHeadlineHtml(n, pp) +
     ppNumbersHtml(n, pp) +
-    ((pp.flow.length || pp.notes.length || pp.memoPrompt) ? '<button type="button" class="pp-box-toggle" data-act="pp-box-toggle" aria-expanded="false"><span>' + esc(ppFlowParts(pp).tag ? ppFlowParts(pp).tag + ' ' + ppFlowParts(pp).rest : 'WHY? 흐름') + ' · 개념 주석 펼쳐 보기</span><span class="pp-chev">▾</span></button>' +
+    (hasMore ? '<button type="button" class="pp-box-toggle" data-act="pp-box-toggle" aria-expanded="false"><span>' + esc(moreHead) + '</span><span class="pp-chev">▾</span></button>' +
     '<div class="pp-box-more" hidden>' +
       ppFlowHtml(n, pp) +
+      ppClaimsHtml(n, pp) +
+      ppSpillHtml(n, pp) +
       ppNotesHtml(n, pp) +
+      ppEnHtml(n, pp) +
       ppPromptHtml(pp) +
     '</div>' : '') +
     ppConclusionHtml(n, pp) +
@@ -5809,6 +5961,7 @@ function passportCopyOneText(n){
   const idx = NEWS.indexOf(n) + 1;
   const L = [];
   L.push(idx + ". [" + n.category + "] " + pp.title);
+  if (pp.updateDiff) L.push("달라진 점: " + pp.updateDiff);
   if (pp.headline) {
     const hl = stripRich(pp.headline);
     L.push(/^▶/.test(hl) ? hl : "▶ " + hl);
@@ -5816,17 +5969,43 @@ function passportCopyOneText(n){
   pp.subnotes.forEach(function(s){ L.push("   └ " + s.word + (s.note ? " = " + s.note : "")); });
   if (pp.numbers.length) {
     L.push("[수치 한눈에]");
-    pp.numbers.forEach(function(x){ L.push("   · " + x.label + ": " + x.val + (x.meaning ? " — " + x.meaning : "")); });
+    pp.numbers.forEach(function(x){
+      L.push("   · " + x.label + ": " + x.val + (x.meaning ? " — " + x.meaning : ""));
+      if (x.basis) L.push("     기준: " + x.basis);
+    });
   }
   if (pp.flow.length) {
     L.push("[" + pp.flowTitle + "]");
     pp.flow.forEach(function(s){ L.push("   " + stripRich(s)); });
+  }
+  if (pp.claims) {
+    if (pp.claims.facts.length) { L.push("[확인된 사실]"); pp.claims.facts.forEach(function(s){ L.push("   · " + s); }); }
+    if (pp.claims.claims.length) { L.push("[당사자 주장]"); pp.claims.claims.forEach(function(s){ L.push("   · " + s); }); }
+    if (pp.claims.forecasts.length) { L.push("[전문가 해석·전망]"); pp.claims.forecasts.forEach(function(s){ L.push("   · " + s); }); }
+  }
+  if (pp.spillover) {
+    L.push("[파급 경로]");
+    if (pp.spillover.path) L.push("   " + pp.spillover.path);
+    if (pp.spillover.realized) L.push("   · 이미 확인된 영향: " + pp.spillover.realized);
+    if (pp.spillover.potential) L.push("   · 앞으로 나타날 수 있는 영향: " + pp.spillover.potential);
   }
   if (pp.notes.length) {
     L.push("[개념 주석]");
     pp.notes.forEach(function(x){ L.push("   · " + x.term + ": " + x.def); });
   }
   if (pp.conclusion) L.push("⇒ " + stripRich(pp.conclusion));
+  if (pp.enBrief) {
+    const e = pp.enBrief;
+    L.push("[영문 브리핑]");
+    if (e.enTitle) L.push("   " + e.enTitle);
+    if (e.enQuote) L.push("   " + e.enQuote);
+    if (e.ko) L.push("   → " + e.ko);
+    e.expressions.forEach(function(x){ L.push("   · " + x.expr + (x.meaning ? ": " + x.meaning : "")); });
+    if (e.chunking) L.push("   끊어 읽기: " + e.chunking);
+    const su = ppSafeUrl(e.sourceUrl), pu = ppSafeUrl(e.publicUrl);
+    if (su) L.push("   원문: " + su);
+    if (pu) L.push("   공개 원문: " + pu);
+  }
   if (pp.memoPrompt) L.push("오늘 볼 포인트: " + pp.memoPrompt);
   return L.join("\n");
 }
