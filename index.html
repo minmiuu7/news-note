@@ -542,7 +542,7 @@ input,select,textarea{font-family:inherit;font-size:16px}
 .pp-page-single .pp-check{font-size:12px}
 .pp-page-single .pp-check input{width:15px;height:15px}
 .pp-page-single .pp-mini{font-size:11.5px;padding:4px 9px}
-/* 넓은 화면(≥760px): 필기 요약 1장씩 보기 좌우 2단 펼침 (왼쪽 핵심·수치 / 오른쪽 흐름·파급·영문) */
+/* 넓은 화면(≥760px): 필기 요약 1장씩 보기 좌우 2단 펼침 (왼쪽 핵심 본문 / 오른쪽 해석·정리, 핵심 용어·오늘 볼 포인트·내 생각 한 줄은 2단 아래 전체 폭) */
 @media (min-width:760px){
   .pp-stage{max-width:1040px}
   .pp-single{max-width:1020px}
@@ -551,8 +551,9 @@ input,select,textarea{font-family:inherit;font-size:16px}
   .pp-single-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:24px;align-items:start;flex:1 1 auto}
   .pp-single-body > .pp-col{display:flex;flex-direction:column;min-width:0}
   .pp-single-body > .pp-col > *{order:initial}
-  .pp-single-body > .pp-col-b{position:relative}
+  .pp-single-body > .pp-col-b{position:relative;align-self:stretch}
   .pp-single-body > .pp-col-b::before{content:"";position:absolute;left:-12px;top:2px;bottom:2px;width:1px;background:rgba(138,122,92,.24);pointer-events:none}
+  .pp-single-body > .pp-col-full{grid-column:1 / -1}
 }
 
 /* ---------- modals ---------- */
@@ -6348,18 +6349,19 @@ function ppSingleHtml(){
   const memo = (passportState.memo && passportState.memo[n.id]) || "";
   const lab = editionLabel();
   const done = !!(passportState.done && passportState.done[n.id]);
-  /* 왼쪽 단(핵심·수치): 달라진 점 → 출발 문장+용어 주석 → 수치 한눈에 → 핵심 개념 주석 → 한 줄 결론 */
+  /* 왼쪽 단(핵심 본문): 달라진 점 → 출발 문장+용어 주석 → 수치 한눈에 → WHY?/HOW? 인과 흐름 → 파급 경로 → 영문 브리핑 */
   const colA = ppDiffHtml(pp, "pp-o1") +
     ppHeadlineHtml(n, pp, "pp-o2") +
     ppNumbersHtml(n, pp, "pp-o3") +
+    ppFlowHtml(n, pp, "pp-o4") +
+    ppSpillHtml(n, pp, "pp-o6") +
+    ppEnHtml(n, pp, "pp-o9");
+  /* 오른쪽 단(해석·정리): 확인된 사실/당사자 주장/전문가 해석 → 핵심 개념 주석 → 한 줄 결론 */
+  const colB = ppClaimsHtml(n, pp, "pp-o5") +
     ppNotesHtml(n, pp, { hint: true, cls: "pp-o7" }) +
     ppConclusionHtml(n, pp, "pp-o8");
-  /* 오른쪽 단(흐름·파급·영문): WHY?/HOW? 인과 흐름 → 파급 경로 → 확인된 사실/주장/전망 → 영문 브리핑 → 핵심 용어 → 오늘 볼 포인트 → 내 생각 한 줄 */
-  const colB = ppFlowHtml(n, pp, "pp-o4") +
-    ppSpillHtml(n, pp, "pp-o6") +
-    ppClaimsHtml(n, pp, "pp-o5") +
-    ppEnHtml(n, pp, "pp-o9") +
-    ppTermsBlockHtml(n, pp, "pp-o10") +
+  /* 2단 아래 전체 폭: 핵심 용어 → 오늘 볼 포인트 → 내 생각 한 줄 */
+  const colFull = ppTermsBlockHtml(n, pp, "pp-o10") +
     ppPromptHtml(pp, "pp-o11") +
     '<label class="pp-memo-label pp-o12" for="ppMemo">내 생각 한 줄</label>' +
     '<input type="text" id="ppMemo" class="pp-memo pp-o13" data-pp-memo="' + esc(n.id) + '" value="' + esc(memo) + '" placeholder="옮겨 적으며 떠오른 생각 한 줄 (선택)" autocomplete="off">';
@@ -6378,6 +6380,7 @@ function ppSingleHtml(){
       '<div class="pp-single-body">' +
         '<div class="pp-col pp-col-a">' + colA + '</div>' +
         '<div class="pp-col pp-col-b">' + colB + '</div>' +
+        '<div class="pp-col pp-col-full">' + colFull + '</div>' +
       '</div>' +
       '<div class="pp-page-foot pp-single-foot">' +
         ppCheckHtml(n) +
