@@ -246,7 +246,7 @@ input,select,textarea{font-family:inherit;font-size:16px}
 .tb-btn:hover{background:#F8FAFC}
 .tb-btn.active:hover{background:var(--blue-wash)}
 
-/* ---------- 필기 요약 (패스포트 노트 88×125mm · 상식노트 흐름) ---------- */
+/* ---------- 필기 요약 (B6 노트 128×182mm · 상식노트 흐름) ---------- */
 .pp-tools{background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px 13px 11px;box-shadow:var(--shadow-sm);margin-bottom:14px}
 .pp-tools-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .pp-date{font-size:13px;font-weight:800;letter-spacing:.1px;color:var(--navy-deep);font-variant-numeric:tabular-nums}
@@ -351,7 +351,24 @@ input,select,textarea{font-family:inherit;font-size:16px}
 .pp-single-nav .btn:disabled{opacity:.4;pointer-events:none}
 .pp-page-single{padding:15px 14px 10px}
 .pp-page-single .pp-title{font-size:18px;line-height:1.36}
-.pp-single-body{flex:1 1 auto;min-height:0}
+.pp-single-body{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;min-width:0}
+.pp-single-body > .pp-col{display:contents}
+.pp-single-body .pp-start{margin-top:12px}
+.pp-single-body .pp-diff + .pp-start{margin-top:0}
+.pp-single-body .pp-o1{order:1}
+.pp-single-body .pp-o2{order:2}
+.pp-single-body .pp-o3{order:3}
+.pp-single-body .pp-o4{order:4}
+.pp-single-body .pp-o5{order:5}
+.pp-single-body .pp-o6{order:6}
+.pp-single-body .pp-o7{order:7}
+.pp-single-body .pp-o8{order:8}
+.pp-single-body .pp-o9{order:9}
+.pp-single-body .pp-o10{order:10}
+.pp-single-body .pp-o11{order:11}
+.pp-single-body .pp-o12{order:12}
+.pp-single-body .pp-o13{order:13}
+.pp-terms-b{min-width:0}
 .pp-page-single.done .pp-title{color:#78716C}
 .pp-memo-label{display:block;margin-top:12px;font-size:10.5px;font-weight:800;letter-spacing:.2px;color:#8A7A5C}
 .pp-memo{width:100%;margin-top:4px;height:34px;border:none;border-bottom:1.5px solid rgba(138,122,92,.45);border-radius:0;background:transparent;padding:0 2px;font-size:15px;color:#1F2937;outline:none}
@@ -475,6 +492,67 @@ input,select,textarea{font-family:inherit;font-size:16px}
   .pp-page-single .pp-title{font-size:16px}
   .pp-box{padding:11px 11px 9px}
   .pp-box .pp-headline{font-size:14px}
+}
+/* 필기 요약 1장씩 보기: 기본 글씨 크기 상향(확대 100% 기준) + 확대·축소 버튼 */
+.pp-zoom{margin-left:auto}
+.pp-zoom button{min-width:30px;padding:6px 8px;font-size:13px;font-weight:800;color:var(--navy)}
+.pp-zoom .pp-zoom-val{min-width:50px;font-size:12px;font-variant-numeric:tabular-nums}
+.pp-zoom button:disabled{opacity:.35;cursor:default}
+.pp-page-single .pp-page-head{font-size:11.5px}
+.pp-page-single .pp-idx{font-size:12.5px}
+.pp-page-single .pp-meta .cat-chip{font-size:11px;padding:1px 7px}
+.pp-page-single .pp-title{font-size:20px;line-height:1.34}
+.pp-page-single .pp-label{font-size:11.5px}
+.pp-page-single .pp-label-hint{font-size:11px}
+.pp-page-single .pp-headline{font-size:18px;line-height:1.46}
+.pp-page-single .pp-subnote{font-size:13px;line-height:1.56}
+.pp-page-single .pp-numl{font-size:12px}
+.pp-page-single .pp-numv{font-size:17px}
+.pp-page-single .pp-nummean{font-size:13.5px;line-height:1.52}
+.pp-page-single .pp-numbasis{font-size:12px;line-height:1.48}
+.pp-page-single .pp-flowlabel{font-size:14.5px}
+.pp-page-single .pp-flowtag{font-size:11px}
+.pp-page-single .pp-stepno{font-size:14px;line-height:1.66}
+.pp-page-single .pp-steptext{font-size:15px;line-height:1.66}
+.pp-page-single .pp-arrow{font-size:11.5px}
+.pp-page-single .pp-note{font-size:14px;line-height:1.6}
+.pp-page-single .pp-noteterm .pp-arr{font-size:12px}
+.pp-page-single .pp-concl-mark{font-size:15px}
+.pp-page-single .pp-concl-text{font-size:15px;line-height:1.62}
+.pp-page-single .pp-prompt{font-size:13px;line-height:1.55}
+.pp-page-single .pp-prompt b{font-size:11px}
+.pp-page-single .pp-difftext{font-size:14px;line-height:1.58}
+.pp-page-single .pp-claimtag{font-size:11.5px}
+.pp-page-single .pp-claimlist li{font-size:14px;line-height:1.6}
+.pp-page-single .pp-spillpath{font-size:14px;line-height:1.6}
+.pp-page-single .pp-spilltag{font-size:11.5px}
+.pp-page-single .pp-spilltext{font-size:13.5px;line-height:1.56}
+.pp-page-single .pp-en-title{font-size:14.5px;line-height:1.5}
+.pp-page-single .pp-en-quote{font-size:13.5px;line-height:1.58}
+.pp-page-single .pp-en-ko{font-size:13.5px;line-height:1.58}
+.pp-page-single .pp-en-expr{font-size:13.5px;line-height:1.52}
+.pp-page-single .pp-en-chunk{font-size:13px;line-height:1.52}
+.pp-page-single .pp-en-chunk b{font-size:11px}
+.pp-page-single .pp-en-links a{font-size:12.5px}
+.pp-page-single .pp-term{font-size:12px}
+.pp-page-single .pp-memo-label{font-size:11.5px}
+.pp-page-single .pp-memo{font-size:16px;height:38px}
+.pp-page-single .pp-memo::placeholder{font-size:13px}
+.pp-page-single .pp-page-foot{font-size:10.5px}
+.pp-page-single .pp-check{font-size:12px}
+.pp-page-single .pp-check input{width:15px;height:15px}
+.pp-page-single .pp-mini{font-size:11.5px;padding:4px 9px}
+/* 넓은 화면(≥760px): 필기 요약 1장씩 보기 좌우 2단 펼침 (왼쪽 핵심·수치 / 오른쪽 흐름·파급·영문) */
+@media (min-width:760px){
+  .pp-stage{max-width:1040px}
+  .pp-single{max-width:1020px}
+  .pp-page-single{padding:20px 22px 14px}
+  .pp-page-single .pp-title{font-size:22px;line-height:1.32}
+  .pp-single-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:24px;align-items:start;flex:1 1 auto}
+  .pp-single-body > .pp-col{display:flex;flex-direction:column;min-width:0}
+  .pp-single-body > .pp-col > *{order:initial}
+  .pp-single-body > .pp-col-b{position:relative}
+  .pp-single-body > .pp-col-b::before{content:"";position:absolute;left:-12px;top:2px;bottom:2px;width:1px;background:rgba(138,122,92,.24);pointer-events:none}
 }
 
 /* ---------- modals ---------- */
@@ -931,13 +1009,13 @@ mark.hl{background:#EAF2FF;color:inherit;padding:1px 2px;border-radius:3px;-webk
     </div>
   </section>
 
-  <!-- 필기 요약 (패스포트 노트 88×125mm) -->
+  <!-- 필기 요약 (B6 노트 128×182mm) -->
   <section class="pane" id="pane-passport" hidden>
     <div class="wrap">
       <div class="page-head">
         <div>
           <h1>✍️ 필기 요약</h1>
-          <p class="page-sub">이해하며 옮겨 적는 상식노트 흐름 · 패스포트 노트(88×125mm)</p>
+          <p class="page-sub">이해하며 옮겨 적는 상식노트 흐름 · B6 노트(128×182mm)</p>
         </div>
       </div>
       <div id="passportBody"></div>
@@ -4795,6 +4873,7 @@ if (!passportState.memo || typeof passportState.memo !== "object") passportState
 if (passportState.v !== 2) { passportState.v = 2; passportState.view = "single"; }
 if (passportState.view !== "single" && passportState.view !== "overview") passportState.view = "single";
 if (["grid", "lined", "plain"].indexOf(passportState.style) < 0) passportState.style = "grid";
+passportState.zoom = ppClampZoom(passportState.zoom);
 passportState.idx = Math.max(0, Math.min(NEWS.length - 1, Number(passportState.idx) || 0));
 
 if (firstRun) { saveScraps({ silent: true }); saveVocab({ silent: true }); saveState(); }
@@ -6027,7 +6106,7 @@ function qaClear(id){
 }
 
 /* ---------------------------------------------------------
-   필기 요약 (패스포트 노트 88×125mm · 상식노트 흐름)
+   필기 요약 (B6 노트 128×182mm · 상식노트 흐름)
    출발 문장 → 수치 한눈에 → WHY/HOW 흐름 → 개념 주석 → 한 줄 결론
    --------------------------------------------------------- */
 function editionLabel(){
@@ -6128,10 +6207,10 @@ function ppHeadlineHtml(n, pp, cls){
     }).join("") + '</div>' : '') +
   '</div>';
 }
-function ppNumbersHtml(n, pp){
+function ppNumbersHtml(n, pp, cls){
   if (!pp.numbers.length) return "";
   const list = pp.numbers.slice(0, 2);
-  return '<div class="pp-block">' +
+  return '<div class="pp-block' + (cls ? " " + cls : "") + '">' +
     '<div class="pp-label">수치 한눈에</div>' +
     '<div class="pp-nums">' + list.map(function(x){
       return '<div class="pp-numitem">' +
@@ -6148,11 +6227,11 @@ function ppFlowParts(pp){
   if (m) return { tag: m[1].toUpperCase() + (/\?$/.test(m[1]) ? "" : "?"), rest: m[2] || "" };
   return { tag: "", rest: t };
 }
-function ppFlowHtml(n, pp){
+function ppFlowHtml(n, pp, cls){
   if (!pp.flow.length) return "";
   const ft = ppFlowParts(pp);
   const ctx = stripRich(pp.flow.join(" "));
-  return '<div class="pp-block">' +
+  return '<div class="pp-block' + (cls ? " " + cls : "") + '">' +
     '<div class="pp-flowlabel">' + (ft.tag ? '<span class="pp-flowtag">' + esc(ft.tag) + '</span>' : '') + (ft.rest ? '<span>' + esc(ft.rest) + '</span>' : '') + '</div>' +
     '<div class="pp-flow">' + pp.flow.map(function(s, i){
       const m = s.match(/^([①②③④⑤⑥⑦⑧⑨])\s*(.*)$/);
@@ -6166,7 +6245,7 @@ function ppFlowHtml(n, pp){
 function ppNotesHtml(n, pp, opts){
   if (!pp.notes.length) return "";
   opts = opts || {};
-  return '<div class="pp-block">' +
+  return '<div class="pp-block' + (opts.cls ? " " + opts.cls : "") + '">' +
     '<div class="pp-label">개념 주석' + (opts.hint ? '<span class="pp-label-hint">용어를 누르면 사전 설명</span>' : '') + '</div>' +
     '<div class="pp-notes">' + pp.notes.map(function(x){
       const has = !!(x.term && TERMS[x.term]);
@@ -6177,19 +6256,23 @@ function ppNotesHtml(n, pp, opts){
     }).join("") + '</div>' +
   '</div>';
 }
-function ppConclusionHtml(n, pp){
+function ppConclusionHtml(n, pp, cls){
   if (!pp.conclusion) return "";
-  return '<div class="pp-concl"><span class="pp-concl-mark">⇒</span><span class="pp-concl-text">' + richText(pp.conclusion, stripRich(pp.conclusion), n.id) + '</span></div>';
+  return '<div class="pp-concl' + (cls ? " " + cls : "") + '"><span class="pp-concl-mark">⇒</span><span class="pp-concl-text">' + richText(pp.conclusion, stripRich(pp.conclusion), n.id) + '</span></div>';
 }
-function ppPromptHtml(pp){
-  return pp.memoPrompt ? '<div class="pp-prompt"><b>오늘 볼 포인트</b>' + esc(pp.memoPrompt) + '</div>' : '';
+function ppPromptHtml(pp, cls){
+  return pp.memoPrompt ? '<div class="pp-prompt' + (cls ? " " + cls : "") + '"><b>오늘 볼 포인트</b>' + esc(pp.memoPrompt) + '</div>' : '';
+}
+function ppTermsBlockHtml(n, pp, cls){
+  if (!pp.terms || !pp.terms.length) return "";
+  return '<div class="pp-block pp-terms-b' + (cls ? " " + cls : "") + '"><div class="pp-label">핵심 용어</div>' + ppTermChips(n, pp.terms) + '</div>';
 }
 function ppSafeUrl(u){ u = ppStr(u); return /^https?:\/\//i.test(u) ? u : ""; }
-function ppDiffHtml(pp){
+function ppDiffHtml(pp, cls){
   if (!pp.updateDiff) return "";
-  return '<div class="pp-block pp-diff"><div class="pp-label">달라진 점</div><div class="pp-difftext">' + esc(pp.updateDiff) + '</div></div>';
+  return '<div class="pp-block pp-diff' + (cls ? " " + cls : "") + '"><div class="pp-label">달라진 점</div><div class="pp-difftext">' + esc(pp.updateDiff) + '</div></div>';
 }
-function ppClaimsHtml(n, pp){
+function ppClaimsHtml(n, pp, cls){
   if (!pp.claims) return "";
   const c = pp.claims;
   const grp = function(label, list){
@@ -6197,25 +6280,25 @@ function ppClaimsHtml(n, pp){
     return '<div class="pp-claimgrp"><div class="pp-claimtag">' + label + '</div><ul class="pp-claimlist">' +
       list.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join("") + '</ul></div>';
   };
-  return '<div class="pp-block pp-claims">' + grp("확인된 사실", c.facts) + grp("당사자 주장", c.claims) + grp("전문가 해석·전망", c.forecasts) + '</div>';
+  return '<div class="pp-block pp-claims' + (cls ? " " + cls : "") + '">' + grp("확인된 사실", c.facts) + grp("당사자 주장", c.claims) + grp("전문가 해석·전망", c.forecasts) + '</div>';
 }
-function ppSpillHtml(n, pp){
+function ppSpillHtml(n, pp, cls){
   if (!pp.spillover) return "";
   const sp = pp.spillover;
   const row = function(label, txt){
     return txt ? '<div class="pp-spillrow"><div class="pp-spilltag">' + label + '</div><div class="pp-spilltext">' + esc(txt) + '</div></div>' : "";
   };
-  return '<div class="pp-block pp-spill">' +
+  return '<div class="pp-block pp-spill' + (cls ? " " + cls : "") + '">' +
     '<div class="pp-label">파급 경로</div>' +
     (sp.path ? '<div class="pp-spillpath">' + esc(sp.path) + '</div>' : '') +
     ((sp.realized || sp.potential) ? '<div class="pp-spillrows">' + row("이미 확인된 영향", sp.realized) + row("앞으로 나타날 수 있는 영향", sp.potential) + '</div>' : '') +
   '</div>';
 }
-function ppEnHtml(n, pp){
+function ppEnHtml(n, pp, cls){
   const e = pp.enBrief;
   if (!e) return "";
   const su = ppSafeUrl(e.sourceUrl), pu = ppSafeUrl(e.publicUrl);
-  return '<div class="pp-block pp-en">' +
+  return '<div class="pp-block pp-en' + (cls ? " " + cls : "") + '">' +
     '<div class="pp-label">영문 브리핑</div>' +
     (e.enTitle ? '<div class="pp-en-title">' + esc(e.enTitle) + '</div>' : '') +
     (e.enQuote ? '<div class="pp-en-quote">' + esc(e.enQuote) + '</div>' : '') +
@@ -6265,6 +6348,21 @@ function ppSingleHtml(){
   const memo = (passportState.memo && passportState.memo[n.id]) || "";
   const lab = editionLabel();
   const done = !!(passportState.done && passportState.done[n.id]);
+  /* 왼쪽 단(핵심·수치): 달라진 점 → 출발 문장+용어 주석 → 수치 한눈에 → 핵심 개념 주석 → 한 줄 결론 */
+  const colA = ppDiffHtml(pp, "pp-o1") +
+    ppHeadlineHtml(n, pp, "pp-o2") +
+    ppNumbersHtml(n, pp, "pp-o3") +
+    ppNotesHtml(n, pp, { hint: true, cls: "pp-o7" }) +
+    ppConclusionHtml(n, pp, "pp-o8");
+  /* 오른쪽 단(흐름·파급·영문): WHY?/HOW? 인과 흐름 → 파급 경로 → 확인된 사실/주장/전망 → 영문 브리핑 → 핵심 용어 → 오늘 볼 포인트 → 내 생각 한 줄 */
+  const colB = ppFlowHtml(n, pp, "pp-o4") +
+    ppSpillHtml(n, pp, "pp-o6") +
+    ppClaimsHtml(n, pp, "pp-o5") +
+    ppEnHtml(n, pp, "pp-o9") +
+    ppTermsBlockHtml(n, pp, "pp-o10") +
+    ppPromptHtml(pp, "pp-o11") +
+    '<label class="pp-memo-label pp-o12" for="ppMemo">내 생각 한 줄</label>' +
+    '<input type="text" id="ppMemo" class="pp-memo pp-o13" data-pp-memo="' + esc(n.id) + '" value="' + esc(memo) + '" placeholder="옮겨 적으며 떠오른 생각 한 줄 (선택)" autocomplete="off">';
   return '<div class="pp-single">' +
     '<div class="pp-single-nav">' +
       '<button type="button" class="btn btn-ghost btn-xs" data-act="pp-prev"' + (idx <= 0 ? " disabled" : "") + '>← 이전</button>' +
@@ -6273,23 +6371,13 @@ function ppSingleHtml(){
     '</div>' +
     '<article class="pp-page pp-page-single' + (done ? " done" : "") + ' ' + ppPageClass() + '" data-id="' + esc(n.id) + '">' +
       '<div class="pp-page-head"><span>' + esc(lab) + '</span><span>' + (idx + 1) + ' / ' + NEWS.length + '</span></div>' +
+      '<div class="pp-meta">' +
+        '<span class="pp-idx">' + String(idx + 1).padStart(2, "0") + '</span>' + catChip(n.category) +
+      '</div>' +
+      '<h2 class="pp-title">' + esc(pp.title) + '</h2>' +
       '<div class="pp-single-body">' +
-        '<div class="pp-meta">' +
-          '<span class="pp-idx">' + String(idx + 1).padStart(2, "0") + '</span>' + catChip(n.category) +
-        '</div>' +
-        '<h2 class="pp-title">' + esc(pp.title) + '</h2>' +
-        ppDiffHtml(pp) +
-        ppHeadlineHtml(n, pp) +
-        ppNumbersHtml(n, pp) +
-        ppFlowHtml(n, pp) +
-        ppClaimsHtml(n, pp) +
-        ppSpillHtml(n, pp) +
-        ppNotesHtml(n, pp, { hint: true }) +
-        ppConclusionHtml(n, pp) +
-        ppEnHtml(n, pp) +
-        ppPromptHtml(pp) +
-        '<label class="pp-memo-label" for="ppMemo">내 생각 한 줄</label>' +
-        '<input type="text" id="ppMemo" class="pp-memo" data-pp-memo="' + esc(n.id) + '" value="' + esc(memo) + '" placeholder="옮겨 적으며 떠오른 생각 한 줄 (선택)" autocomplete="off">' +
+        '<div class="pp-col pp-col-a">' + colA + '</div>' +
+        '<div class="pp-col pp-col-b">' + colB + '</div>' +
       '</div>' +
       '<div class="pp-page-foot pp-single-foot">' +
         ppCheckHtml(n) +
@@ -6311,7 +6399,7 @@ function ppBoxHtml(n){
   const hasMore = !!(pp.flow.length || pp.notes.length || pp.memoPrompt || pp.claims || pp.spillover || pp.enBrief);
   const moreHead = (pp.flow.length ? (ft.tag ? ft.tag + ' ' + ft.rest : 'WHY? 흐름') : '상세 내용') + (pp.notes.length ? ' · 개념 주석 펼쳐 보기' : ' 펼쳐 보기');
   return '<div class="pp-box ' + ppPageClass() + '" data-box-id="' + esc(n.id) + '">' +
-    '<div class="pp-box-head"><span class="pp-box-kicker">✍️ 필기 요약 · 상식노트 흐름</span><span class="pp-box-hint">옮겨 적기용 · 88×125mm</span></div>' +
+    '<div class="pp-box-head"><span class="pp-box-kicker">✍️ 필기 요약 · 상식노트 흐름</span><span class="pp-box-hint">옮겨 적기용 · B6(128×182mm)</span></div>' +
     '<div class="pp-title">' + esc(pp.title) + '</div>' +
     ppDiffHtml(pp) +
     ppHeadlineHtml(n, pp) +
@@ -6333,11 +6421,31 @@ function ppBoxHtml(n){
     '</div>' +
   '</div>';
 }
+function ppClampZoom(v){
+  let z = Number(v);
+  if (!isFinite(z) || z <= 0) z = 100;
+  z = Math.round(z / 10) * 10;
+  return Math.max(80, Math.min(160, z));
+}
+function ppZoomValue(){ return ppClampZoom(passportState.zoom); }
+function applyPpZoom(){
+  const z = ppZoomValue();
+  const stage = $("ppStage");
+  if (stage) {
+    stage.querySelectorAll(".pp-paper").forEach(function(el){ el.style.zoom = String(z / 100); });
+  }
+  const lab = $("ppZoomVal"); if (lab) lab.textContent = z + "%";
+  const out = document.querySelector('#passportBody [data-act="pp-zoom-out"]');
+  const inn = document.querySelector('#passportBody [data-act="pp-zoom-in"]');
+  if (out) out.disabled = z <= 80;
+  if (inn) inn.disabled = z >= 160;
+}
 function renderPassport(){
   const box = $("passportBody");
   if (!box) return;
   const view = passportState.view === "overview" ? "overview" : "single";
   const style = ["grid", "lined", "plain"].indexOf(passportState.style) >= 0 ? passportState.style : "grid";
+  const zoom = ppZoomValue();
   const total = NEWS.length, done = passportDoneCount();
   const pct = total ? Math.round(done / total * 100) : 0;
   const seg = function(act, current, items){
@@ -6356,6 +6464,11 @@ function renderPassport(){
       '<div class="pp-segs">' +
         seg("pp-view", view, [["single", "1장씩 보기"], ["overview", "한눈에 보기"]]) +
         seg("pp-style", style, [["grid", "모눈"], ["lined", "줄노트"], ["plain", "무지"]]) +
+        '<div class="pp-seg pp-zoom" role="group" aria-label="화면 확대·축소">' +
+          '<button type="button" data-act="pp-zoom-out" aria-label="축소" title="축소"' + (zoom <= 80 ? " disabled" : "") + '>-</button>' +
+          '<button type="button" class="pp-zoom-val" id="ppZoomVal" data-act="pp-zoom-reset" aria-label="지금 비율 ' + zoom + '%, 누르면 100%로 되돌리기" title="100%로 되돌리기">' + zoom + '%</button>' +
+          '<button type="button" data-act="pp-zoom-in" aria-label="확대" title="확대"' + (zoom >= 160 ? " disabled" : "") + '>+</button>' +
+        '</div>' +
       '</div>' +
       '<div class="pp-tools-actions">' +
         '<button type="button" class="btn btn-ghost btn-xs" data-act="pp-copy-all">📋 오늘 ' + total + '건 전체 복사</button>' +
@@ -6363,6 +6476,7 @@ function renderPassport(){
       '</div>' +
     '</div>' +
     '<div id="ppStage" class="pp-stage">' + (view === "single" ? ppSingleHtml() : ppOverviewHtml()) + '</div>';
+  applyPpZoom();
 }
 function updatePassportProgress(){
   const total = NEWS.length, done = passportDoneCount();
@@ -7468,7 +7582,17 @@ document.addEventListener("click", function(e){
   if (act === "open-term") { openTerm(el.dataset.word, el.dataset.ctx || "", el.dataset.article || ""); return; }
   if (act === "term-save") { saveTermToVocab(); return; }
 
-  /* 필기 요약 (패스포트) */
+  /* 필기 요약 (B6 노트) */
+  if (act === "pp-zoom-in" || act === "pp-zoom-out" || act === "pp-zoom-reset") {
+    let z = ppZoomValue();
+    if (act === "pp-zoom-in") z = Math.min(160, z + 10);
+    else if (act === "pp-zoom-out") z = Math.max(80, z - 10);
+    else z = 100;
+    passportState.zoom = z;
+    savePassport();
+    applyPpZoom();
+    return;
+  }
   if (act === "pp-view") {
     passportState.view = el.dataset.value === "single" ? "single" : "overview";
     savePassport(); renderPassport(); window.scrollTo({ top: 0 }); return;
