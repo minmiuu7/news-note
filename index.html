@@ -541,18 +541,84 @@ input,select,textarea{font-family:inherit;font-size:16px}
 .pp-page-single .pp-check{font-size:12px}
 .pp-page-single .pp-check input{width:15px;height:15px}
 .pp-page-single .pp-mini{font-size:11.5px;padding:4px 9px}
-/* 넓은 화면(≥760px): 필기 요약 1장씩 보기 좌우 2단 펼침 (왼쪽 핵심 본문 / 오른쪽 해석·정리, 핵심 용어·오늘 볼 포인트·내 생각 한 줄은 2단 아래 전체 폭) */
+/* ---------- 필기 요약: 간소화 4단 (헤드라인·1줄 결론 / 인과관계 흐름 / 경제 용어 최대 2개 / 생각해 볼 질문) ---------- */
+.pp-c-sections{display:flex;flex-direction:column;min-width:0}
+.pp-c-sec{min-width:0;margin-top:12px}
+.pp-c-sec1{margin-top:4px}
+.pp-c-label{display:flex;align-items:center;gap:5px;font-size:10px;font-weight:800;letter-spacing:.2px;color:#8A7A5C;line-height:1.4;margin-bottom:4px}
+.pp-c-no{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;border-radius:50%;background:rgba(30,58,138,.1);color:var(--navy);font-size:9px;font-weight:800;letter-spacing:0;line-height:1}
+.pp-c-sub{font-weight:600;color:#A89A7E;letter-spacing:-.1px}
+.pp-c-title{margin:0;font-size:15px;font-weight:800;line-height:1.4;letter-spacing:-.35px;color:#111827;word-break:keep-all}
+.pp-c-concl{display:flex;align-items:flex-start;gap:6px;margin-top:6px;padding:5px 8px;border-left:3px solid var(--navy);border-radius:0 6px 6px 0;background:rgba(238,244,255,.66)}
+.pp-c-concl-tag{flex:0 0 auto;font-size:9.5px;font-weight:800;letter-spacing:.1px;color:var(--navy);line-height:1.72;white-space:nowrap}
+.pp-c-concl-text{min-width:0;font-size:12.5px;font-weight:700;line-height:1.55;color:var(--navy-deep);letter-spacing:-.15px;word-break:keep-all}
+.pp-chain{font-size:13px;font-weight:600;line-height:1.7;color:#273244;letter-spacing:-.2px;word-break:keep-all}
+.pp-chain-step{font-weight:700}
+.pp-chain-arr{color:var(--navy);font-weight:800}
+.pp-cterms{display:flex;flex-direction:column;gap:2px}
+.pp-cterm{min-width:0;font-size:12.5px;line-height:1.58;letter-spacing:-.12px;word-break:keep-all}
+.pp-cterm-name{display:inline;font-weight:800;color:var(--navy);font-size:inherit;margin:0;padding:0}
+.pp-cterm-name.pp-noteterm{border-bottom:1.5px solid rgba(30,58,138,.32);line-height:1.35}
+.pp-cterm-eq{display:inline;font-weight:800;color:#8A7A5C}
+.pp-cterm-def{display:inline;color:#334155}
+.pp-cq{display:flex;align-items:flex-start;gap:6px;font-size:13px;font-weight:700;line-height:1.55;color:#1F2937;letter-spacing:-.15px;word-break:keep-all}
+.pp-cq-mark{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:50%;background:var(--blue-wash);border:1px solid var(--blue-edge);color:var(--navy);font-size:10px;font-weight:800;line-height:1;margin-top:3px}
+.pp-cq-text{min-width:0}
+.pp-details{margin-top:12px;padding-top:8px;border-top:1px dashed rgba(138,122,92,.38)}
+.pp-details > summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:10.5px;font-weight:800;letter-spacing:-.1px;color:#7A6C52;line-height:1.45}
+.pp-details > summary::-webkit-details-marker{display:none}
+.pp-details > summary::after{content:"▾";flex:0 0 auto;font-size:9.5px;color:#8A7A5C;transition:transform .15s ease}
+.pp-details[open] > summary::after{transform:rotate(180deg)}
+.pp-details-body{margin-top:5px}
+.pp-details-body > .pp-block{margin-top:8px}
+.pp-details-body .pp-label{font-size:10px}
+.pp-details-body .pp-claimtag,.pp-details-body .pp-spilltag{font-size:9.5px}
+.pp-details-body .pp-claimlist li,.pp-details-body .pp-spillpath,.pp-details-body .pp-spilltext{font-size:11.5px;line-height:1.5}
+.pp-details-body .pp-prompt{font-size:10.5px;line-height:1.45}
+.pp-details-body .pp-difftext{font-size:11.5px;line-height:1.5}
+/* 카드(한눈에 보기) */
+.pp-card .pp-c-title{font-size:14.5px;line-height:1.4}
+.pp-card .pp-c-concl-text{font-size:12px;line-height:1.5}
+.pp-card .pp-chain{font-size:12.5px;line-height:1.62}
+.pp-card .pp-cterm{font-size:12px;line-height:1.5}
+.pp-card .pp-cq{font-size:12.5px;line-height:1.5}
+.pp-card .pp-c-sec{margin-top:10px}
+/* 상세 모달 안 필기 요약 박스 */
+.pp-box .pp-c-sec{margin-top:9px}
+.pp-box .pp-c-title{font-size:14.5px;line-height:1.4}
+.pp-box .pp-c-concl{padding:5px 8px}
+.pp-box .pp-c-concl-text{font-size:12px;line-height:1.5}
+.pp-box .pp-c-concl-tag{font-size:9.5px;line-height:1.7}
+.pp-box .pp-chain{font-size:12.5px;line-height:1.62}
+.pp-box .pp-cterm{font-size:12px;line-height:1.5}
+.pp-box .pp-cq{font-size:12.5px;line-height:1.5}
+.pp-box .pp-details{margin-top:9px;padding-top:6px}
+/* 1장씩 보기 */
+.pp-page-single .pp-c-label{font-size:11.5px}
+.pp-page-single .pp-c-no{width:17px;height:17px;font-size:10px}
+.pp-page-single .pp-c-title{font-size:19px;line-height:1.38;letter-spacing:-.4px}
+.pp-page-single .pp-c-concl{padding:7px 10px}
+.pp-page-single .pp-c-concl-tag{font-size:11px;line-height:1.6}
+.pp-page-single .pp-c-concl-text{font-size:14px;line-height:1.58}
+.pp-page-single .pp-chain{font-size:14.5px;line-height:1.7}
+.pp-page-single .pp-cterm{font-size:13.5px;line-height:1.62}
+.pp-page-single .pp-cq{font-size:14.5px;line-height:1.58}
+.pp-page-single .pp-cq-mark{width:19px;height:19px;font-size:11px;margin-top:2px}
+.pp-page-single .pp-details > summary{font-size:11.5px}
+.pp-page-single .pp-details-body .pp-claimlist li,.pp-page-single .pp-details-body .pp-spillpath,.pp-page-single .pp-details-body .pp-spilltext,.pp-page-single .pp-details-body .pp-difftext{font-size:12.5px;line-height:1.55}
+.pp-page-single .pp-details-body .pp-prompt{font-size:11.5px;line-height:1.5}
+/* 넓은 화면(≥760px): 4단은 한 단으로 모아 노트 한 장처럼 가운데 배치 */
 @media (min-width:760px){
   .pp-stage{max-width:1040px}
-  .pp-single{max-width:1020px}
-  .pp-page-single{padding:20px 22px 14px}
-  .pp-page-single .pp-title{font-size:22px;line-height:1.32}
-  .pp-single-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:24px;align-items:start;flex:1 1 auto}
-  .pp-single-body > .pp-col{display:flex;flex-direction:column;min-width:0}
-  .pp-single-body > .pp-col > *{order:initial}
-  .pp-single-body > .pp-col-b{position:relative;align-self:stretch}
-  .pp-single-body > .pp-col-b::before{content:"";position:absolute;left:-12px;top:2px;bottom:2px;width:1px;background:rgba(138,122,92,.24);pointer-events:none}
-  .pp-single-body > .pp-col-full{grid-column:1 / -1}
+  .pp-single{max-width:500px}
+  #passportBody[data-view="single"] .pp-tools{max-width:500px;margin-left:auto;margin-right:auto}
+  .wrap:has(#passportBody[data-view="single"]) .page-head{max-width:500px;margin-left:auto;margin-right:auto}
+  .pp-page-single{padding:20px 22px 16px}
+  .pp-page-single .pp-c-title{font-size:21px;line-height:1.36}
+  .pp-page-single .pp-c-concl-text{font-size:15px}
+  .pp-page-single .pp-chain{font-size:15.5px}
+  .pp-page-single .pp-cterm{font-size:14.5px}
+  .pp-page-single .pp-cq{font-size:15.5px}
 }
 
 /* ---------- modals ---------- */
@@ -711,8 +777,8 @@ input,select,textarea{font-family:inherit;font-size:16px}
 #searchResults .dword,#searchResults .dmean,#searchResults .dan,
 #flashBody .flash-word,#flashBody .flash-mean,#flashBody .flash-an,#flashBody .flash-ctx,
 #termBody .term-word,#termBody .tmean,#termBody .tan,#termBody .tctx,
-#pane-passport .pp-title,#pane-passport .pp-headline,#pane-passport .pp-steptext,#pane-passport .pp-note,#pane-passport .pp-notedef,#pane-passport .pp-concl-text,#pane-passport .pp-subnote,#pane-passport .pp-prompt,#pane-passport .pp-nummean,#pane-passport .pp-flowlabel,#pane-passport .pp-numv,,#pane-passport .pp-numbasis,#pane-passport .pp-difftext,#pane-passport .pp-claimlist li,#pane-passport .pp-spillpath,#pane-passport .pp-spilltext,#pane-passport .pp-en-title,#pane-passport .pp-en-quote,#pane-passport .pp-en-ko,#pane-passport .pp-en-expr,#pane-passport .pp-en-chunk,
-#detailBody .pp-box .pp-title,#detailBody .pp-box .pp-headline,#detailBody .pp-box .pp-steptext,#detailBody .pp-box .pp-note,#detailBody .pp-box .pp-notedef,#detailBody .pp-box .pp-concl-text,#detailBody .pp-box .pp-subnote,#detailBody .pp-box .pp-prompt,#detailBody .pp-box .pp-nummean,#detailBody .pp-box .pp-flowlabel,#detailBody .pp-box .pp-numv,#detailBody .pp-box .pp-numbasis,#detailBody .pp-box .pp-difftext,#detailBody .pp-box .pp-claimlist li,#detailBody .pp-box .pp-spillpath,#detailBody .pp-box .pp-spilltext,#detailBody .pp-box .pp-en-title,#detailBody .pp-box .pp-en-quote,#detailBody .pp-box .pp-en-ko,#detailBody .pp-box .pp-en-expr,#detailBody .pp-box .pp-en-chunk{font-family:var(--font-read)}
+#pane-passport .pp-title,#pane-passport .pp-headline,#pane-passport .pp-steptext,#pane-passport .pp-note,#pane-passport .pp-notedef,#pane-passport .pp-concl-text,#pane-passport .pp-subnote,#pane-passport .pp-prompt,#pane-passport .pp-nummean,#pane-passport .pp-flowlabel,#pane-passport .pp-numv,,#pane-passport .pp-numbasis,#pane-passport .pp-difftext,#pane-passport .pp-claimlist li,#pane-passport .pp-spillpath,#pane-passport .pp-spilltext,#pane-passport .pp-en-title,#pane-passport .pp-en-quote,#pane-passport .pp-en-ko,#pane-passport .pp-en-expr,#pane-passport .pp-en-chunk,#pane-passport .pp-c-title,#pane-passport .pp-c-concl-text,#pane-passport .pp-chain,#pane-passport .pp-cterm-def,#pane-passport .pp-cq-text,
+#detailBody .pp-box .pp-title,#detailBody .pp-box .pp-headline,#detailBody .pp-box .pp-steptext,#detailBody .pp-box .pp-note,#detailBody .pp-box .pp-notedef,#detailBody .pp-box .pp-concl-text,#detailBody .pp-box .pp-subnote,#detailBody .pp-box .pp-prompt,#detailBody .pp-box .pp-nummean,#detailBody .pp-box .pp-flowlabel,#detailBody .pp-box .pp-numv,#detailBody .pp-box .pp-numbasis,#detailBody .pp-box .pp-difftext,#detailBody .pp-box .pp-claimlist li,#detailBody .pp-box .pp-spillpath,#detailBody .pp-box .pp-spilltext,#detailBody .pp-box .pp-en-title,#detailBody .pp-box .pp-en-quote,#detailBody .pp-box .pp-en-ko,#detailBody .pp-box .pp-en-expr,#detailBody .pp-box .pp-en-chunk,#detailBody .pp-box .pp-c-title,#detailBody .pp-box .pp-c-concl-text,#detailBody .pp-box .pp-chain,#detailBody .pp-box .pp-cterm-def,#detailBody .pp-box .pp-cq-text{font-family:var(--font-read)}
 
 /* flashcard */
 .flash-wrap{padding:4px 2px 2px}
@@ -1015,7 +1081,7 @@ mark.hl{background:#EAF2FF;color:inherit;padding:1px 2px;border-radius:3px;-webk
       <div class="page-head">
         <div>
           <h1>✍️ 필기 요약</h1>
-          <p class="page-sub">이해하며 옮겨 적는 상식노트 흐름 · B6 노트(128×182mm)</p>
+          <p class="page-sub">이해하며 옮겨 적는 4단 필기 요약 · B6 노트(128×182mm)</p>
         </div>
       </div>
       <div id="passportBody"></div>
@@ -3906,7 +3972,26 @@ const NEWS = [
         "path": "국민연금·고용보험·장기요양 보험료율 인상 → 직장인·사업주 급여 공제 확대 → 가계 실수령액 감소 → 소비 여력 위축 / 최저임금 인상 → 저임금·자영업 인건비 부담↑ → 외식·서비스 가격 인상 압력 / 월세 세액공제·부양가족 공제 확대 → 무주택·월세 가구 세 부담 완화(2028년 초 연말정산 반영)",
         "realized": "2026년 12월 2일 국회가 세법 개정안을 통과했고, 12월 29일 국무회의에서 고용보험법·보험료징수법 시행령 개정안이 의결됐다. 국민연금 10%·장기요양 0.9994%는 법령·고시가 확정돼 2027년 1월분부터 적용된다.",
         "potential": "월 보수 300만원 기준 4대보험 본인 부담이 월 1만1,319원 늘어 실수령액이 줄고, 고용보험 가입 확대로 초단시간·N잡러의 보험료 부담과 급여 지급 기반이 함께 늘어난다. 최저임금 인상은 소규모 사업장의 인건비 부담과 가격 인상으로 이어질 수 있고, 확대된 세제 혜택은 2028년 초 연말정산에서 체감된다."
-      }
+      },
+      "shortTitle": "새해 급여명세서부터 국민연금·고용보험 인상",
+      "oneLineConclusion": "국민연금·고용보험 부담은 늘고 월세·부양가족 공제 혜택은 커진다",
+      "causalFlow": [
+        "보험료율 인상",
+        "실수령액 감소",
+        "소비 위축",
+        "월세·부양가족 공제로 연말정산 대비"
+      ],
+      "coreTerms": [
+        {
+          "term": "고용보험",
+          "def": "일자리를 잃거나 일을 쉴 때 실업급여·육아휴직급여를 주는 사회보험"
+        },
+        {
+          "term": "월세 세액공제",
+          "def": "무주택 근로자가 낸 월세의 일부를 세금에서 빼 주는 제도"
+        }
+      ],
+      "question": "늘어난 보험료와 커진 세제 혜택 중 내 급여명세서에서 먼저 챙길 것은?"
     },
     "investmentInsight": {
       "view": "새해 첫 급여명세서는 '더 받고 더 떼는' 구조예요. 최저임금 인상과 월세·부양가족 공제 확대로 저임금·무주택 가구의 부담이 줄지만, 국민연금·고용보험·장기요양 보험료가 함께 올라 급여가 그대로인 직장인은 4대보험 부담이 월 1만원 넘게 늘어요. 특히 월세·부양가족 공제 확대는 2027년 소득분부터라 2028년 초 연말정산에서야 체감된다는 점이 중요해요.",
@@ -4138,7 +4223,26 @@ const NEWS = [
         "path": "기준금리 인상·고물가·증시 조정 → 가계 실질소득·자산가치 하락 → 소매판매 두 달 연속 감소(승용차·가방·식료품) → 숙박·음식점 등 내수 업종 생산 위축 / 반도체 수출 호조 → 서비스업·건설기성 증가로 전산업생산 반등 → 고용·임금을 거쳐 소비로 확산되기까지 시차",
         "realized": "11월 전산업생산 +0.6%·서비스업 +1.0%·건설기성 +4.3%·설비투자 전년동월비 +20.1%로 생산·투자 지표는 견조했다. 반면 소매판매는 1.8% 줄어 두 달 연속 감소하고 소매판매액지수가 98.8로 올해 처음 100을 밑돌았다.",
         "potential": "선행지수 순환변동치가 3개월 연속 하락하고 12월 소비자심리지수도 3개월째 내려 단기 소비 부진이 이어질 수 있다. 다만 정부는 2027년 반도체 호황에 따른 가계소득 증가와 재정지출 확대가 소비 회복의 물꼬를 틀 것으로 기대하고 있다."
-      }
+      },
+      "shortTitle": "생산은 반등, 소비는 두 달 연속 감소",
+      "oneLineConclusion": "반도체 호황으로 생산은 반등했지만 고물가·고금리에 소비는 두 달째 위축됐다",
+      "causalFlow": [
+        "고금리·고물가",
+        "실질소득 감소",
+        "소비·투자 위축",
+        "체감 경기 회복 지연·지출 점검"
+      ],
+      "coreTerms": [
+        {
+          "term": "산업활동동향",
+          "def": "한 달간의 생산·소비·투자 흐름을 한눈에 보여 주는 국가 통계"
+        },
+        {
+          "term": "소매판매액지수",
+          "def": "백화점·마트·온라인 등에서 소비자가 물건을 얼마나 샀는지 보여 주는 지수"
+        }
+      ],
+      "question": "생산은 늘었는데 소비는 줄어드는 흐름을 내 생활에서는 어떻게 체감하나?"
     },
     "investmentInsight": {
       "view": "수출·반도체 호황이 생산과 설비투자 지표를 받치고 있지만, 가계의 소비는 두 달 연속 줄어드는 '두 갈래 경제'가 뚜렷해요. 금리가 오르고 집·주식 같은 자산가치가 떨어지면 소비 회복은 늦어질 수 있어요. 다음 달 발표될 12월 소비자물가와 소비자심리지수, 연말 전기차 보조금 소진 이후 자동차 판매 회복 여부가 관전 포인트예요.",
@@ -4375,7 +4479,26 @@ const NEWS = [
         "path": "기업 채용계획 4년 연속 감소(상용직 -32%) → 청년·신규 구직자 진입구 축소 → 실업·구직 기간 장기화 / 구인난(미충원·부족인원 증가) → 기업 생산·투자 인력 부족 → 임금 인상·외국인력 도입 압력 / 임시일용직·계약직 대체 → 고용의 질 하락",
         "realized": "2026년 4분기~2027년 1분기 채용계획 46만 명(-1.5%), 내국인 상용직 33만8,000명(-4.1%)으로 감소. 3분기 구인 124만3,000명·채용 113만9,000명은 늘었지만 미충원 10만5,000명으로 4년 만에 증가하고 부족 인원은 45만4,000명이다.",
         "potential": "청년 취업자 49개월 연속 감소·고용률 31개월 연속 하락이 이어지고, 기업은 경력자 부족·근로조건 불일치로 빈자리를 채우지 못하면 인건비 상승과 외국인력 의존이 커질 수 있다. 대기업의 상용직 축소·임시일용직 확대가 고용의 질을 낮출 수 있다."
-      }
+      },
+      "shortTitle": "기업 채용 4년 연속 감소…상용직부터 줄었다",
+      "oneLineConclusion": "안정적인 상용직 채용이 줄며 청년 일자리와 고용의 질이 함께 나빠진다",
+      "causalFlow": [
+        "채용 계획 축소",
+        "상용직 자리 감소",
+        "청년 취업난·미충원 증가",
+        "구직 기간 장기화"
+      ],
+      "coreTerms": [
+        {
+          "term": "상용직",
+          "def": "고용계약 기간이 1년 이상이거나 기간을 정하지 않은 근로자"
+        },
+        {
+          "term": "미충원 인원",
+          "def": "사업체가 구인했는데도 채우지 못한 인원"
+        }
+      ],
+      "question": "기업이 원하는 조건과 내 경력 사이의 간극은 무엇인가?"
     },
     "investmentInsight": {
       "view": "반도체·수출 호황에도 기업이 신규 채용을 4년째 줄이고, 안정적인 상용직 자리가 4년 새 32% 사라졌어요. 반대로 구인해도 못 채운 자리와 부족 인원은 늘어 '사람이 없어서 못 뽑는' 업종과 '뽑지 않아서 못 들어가는' 청년이 공존하는 구조예요. 청년 고용과 임금·근로조건, 외국인력 도입 정책이 다음 국면의 변수예요.",
@@ -4609,7 +4732,26 @@ const NEWS = [
         "path": "10·15 대책·고가주택 대출·세금 규제 강화 → 25억 초과 서울 아파트 하락(-7.0%), 강남·서초·송파 약세 → 실수요가 15억 이하·비강남(성북·노원·구로)과 경기 남부(동탄·수원 영통)로 이동 → 중저가·수도권 외곽 매매가 급등(+17.4%) / 매매 대기 수요가 임대차에 머무름 → 전셋값 9.9% 상승 → 세입자 주거비 부담·내 집 마련 시기 지연",
         "realized": "동탄 24.9%, 성북 18.6% 등 비강남·경기 남부가 급등하고 강남 -4.5%, 서초 -2.2%, 송파 0.2%로 약세를 보였다. 서울 전셋값은 9.9% 올라 25개 자치구 모두 상승했고, 12월 셋째 주까지 98주 연속 올랐다.",
         "potential": "동탄·성북 등 급등 지역의 공시가격·보유세 부담이 이듬해 올라갈 수 있고, 전세 매물 부족이 이어지면 전셋값 상승과 월세 전환이 가속화될 수 있다. 매매는 11월 말부터 4주 연속 하락해 규제 효과가 나타나는지가 관건이다."
-      }
+      },
+      "shortTitle": "동탄·성북 급등, 강남 하락…갈린 집값",
+      "oneLineConclusion": "고가 주택 규제로 강남은 내리고 비강남·경기 남부는 오르며 전셋값도 뛰었다",
+      "causalFlow": [
+        "고가 주택 규제 강화",
+        "실수요 외곽 이동",
+        "비강남·경기 남부 급등",
+        "전셋값 상승·주거비 부담"
+      ],
+      "coreTerms": [
+        {
+          "term": "매매가격지수",
+          "def": "아파트 매매값이 전 시점과 비교해 얼마나 변했는지 보여 주는 지표"
+        },
+        {
+          "term": "전세가격지수",
+          "def": "전세 보증금이 얼마나 올랐는지 보여 주는 지표"
+        }
+      ],
+      "question": "오르는 지역과 내리는 지역 사이에서 내 주거 계획은 어디를 봐야 할까?"
     },
     "investmentInsight": {
       "view": "2026년 부동산은 '규제가 지도를 다시 그린 해'였어요. 고가 주택을 겨냥한 대출·세금 규제로 강남이 하락하는 사이 실수요는 성북·노원 같은 중저가 지역과 반도체 벨트(동탄·수원 영통)로 옮겨 갔어요. 매매가 멈춘 자리에서 전셋값은 9.9% 뛰어 세입자 부담이 커졌고, 내년에는 급등 지역 공시가격·전세 매물 공급이 변수예요.",
@@ -4842,7 +4984,26 @@ const NEWS = [
         "chunking": "With regard to the outlook for monetary policy(통화정책 전망과 관련해) / beyond the current meeting(현재 회의 이후의) / almost all participants judged that(거의 모든 참석자들은 ~라고 판단했습니다) / further increases in the target range(목표 범위의 추가 인상이) / for the federal funds rate(연방기금금리의) / would likely be appropriate(적절할 가능성이 크다고) / under their baseline outlooks(자신들의 기본 전망 아래에서)",
         "sourceUrl": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20261209.htm",
         "publicUrl": "https://www.cnbc.com/2026/12/30/fed-officials-see-more-rate-hikes-ahead-with-some-open-to-bigger-moves-minutes-show.html"
-      }
+      },
+      "shortTitle": "미국 금리 더 높게·더 오래…연준 매파 기조",
+      "oneLineConclusion": "물가 진전이 멈춘 가운데 연준이 추가 인상을 예고해 고금리가 더 오래 이어진다",
+      "causalFlow": [
+        "미국 물가 고착",
+        "추가 인상 시사",
+        "달러 강세·환율 상승",
+        "수입물가·대출 이자 부담"
+      ],
+      "coreTerms": [
+        {
+          "term": "빅스텝",
+          "def": "기준금리를 한 번에 0.5%포인트 올리는 것"
+        },
+        {
+          "term": "중립금리",
+          "def": "물가를 자극하지도 억제하지도 않는 기준금리 수준"
+        }
+      ],
+      "question": "미국 금리가 높게 유지되면 내 환전·해외직구·대출 계획은 어떻게 달라질까?"
     },
     "investmentInsight": {
       "view": "미국 금리가 더 높게, 더 오래 유지될 수 있다는 신호예요. 연준이 물가 진전이 멈췄다고 보고 추가 인상과 빅스텝 가능성까지 거론한 만큼, 달러 강세·원화 약세 압력으로 환율이 오르면 수입물가와 해외직구·여행·유학 비용이 커질 수 있어요. 한국은행의 금리 인하 여지도 좁아져 주담대 금리가 당장 내려가길 기대하기는 어려워요.",
@@ -5092,7 +5253,26 @@ const NEWS = [
         "chunking": "A sharp downturn(급격한 하락이) / in Australia’s housing market(호주 주택시장에서) / —the steepest in more than four decades—(40여 년 만에 가장 가파른) / is sending shockwaves(충격을 보내고 있습니다) / through the country’s financial sector(호주 금융권 전반에) / forcing major private credit funds(주요 사모대출 펀드들이 ~하도록 몰아가며) / to freeze investor withdrawals(투자자 환매를 동결하게) / and putting South Korea’s National Pension Service (NPS)(그리고 한국의 국민연금을) / under the spotlight(주목의 대상으로 놓고 있습니다)",
         "sourceUrl": "https://globaleconomictimes.kr/article/1065558570786787",
         "publicUrl": "https://alternativecreditinvestor.com/2026/12/22/pallas-capital-freezes-withdrawals-as-australian-private-credit-woes-continue/"
-      }
+      },
+      "shortTitle": "호주 사모대출 '펀드런'…국민연금도 묶였다",
+      "oneLineConclusion": "호주 집값 하락이 사모대출 부실과 환매 중단으로 번지며 국민연금 위험도 커졌다",
+      "causalFlow": [
+        "호주 고금리·집값 하락",
+        "사모대출 부실",
+        "펀드런·환매 중단 확산",
+        "국민연금 수익률 영향"
+      ],
+      "coreTerms": [
+        {
+          "term": "사모대출",
+          "def": "은행을 거치지 않고 기관투자자 돈을 모아 빌려주는 대출"
+        },
+        {
+          "term": "펀드런",
+          "def": "투자자들이 펀드에서 돈을 돌려달라고 한꺼번에 몰리는 현상"
+        }
+      ],
+      "question": "해외 대체투자 부실이 국민연금 수익률에 미칠 영향은 어떻게 지켜봐야 할까?"
     },
     "investmentInsight": {
       "view": "호주의 사례는 '금리가 급하게 오르면 부동산 개발·PF 대출이 먼저 흔들린다'는 것을 보여줘요. 은행 밖 사모대출 펀드는 예금처럼 언제든 찾을 수 있다고 생각했는데, 막상 돈이 몰리자 환매 문을 닫았어요. 국민연금이 지분 9.9%를 가진 운용사까지 환매를 제한한 만큼 해외 대체투자의 유동성·평가 리스크를 지켜볼 필요가 있어요.",
@@ -7003,6 +7183,97 @@ function ppTermCtx(n, word){
   const hit = (n.terms || []).filter(function(t){ return t.word === word; })[0];
   return hit ? hit.context : (passportOf(n).headline || passportOf(n).line);
 }
+/* ---------------------------------------------------------
+   간소화 4단 필기 요약 (헤드라인·1줄 결론 / 인과관계 흐름 / 경제 용어 2개 / 생각해 볼 질문)
+   기존 passport 상세 필드(claims·spillover·enBrief 등)는 그대로 두고 화면·복사에서만 4단을 쓴다.
+   --------------------------------------------------------- */
+function ppCompact(n){
+  const p = (n && n.passport) || {};
+  let shortTitle = ppStr(p.shortTitle);
+  if (!shortTitle) {
+    const base = ppStr(p.title) || ppStr(n && n.title) || "";
+    shortTitle = (base.split(/[…|]/)[0] || base).trim();
+    if (shortTitle.length > 24) shortTitle = shortTitle.slice(0, 24) + "…";
+  }
+  let oneLine = ppStr(p.oneLineConclusion);
+  if (!oneLine) oneLine = ppStr(p.conclusion) || ppStr(n && n.summary);
+  let flow = [];
+  if (Array.isArray(p.causalFlow)) flow = p.causalFlow.map(ppStr).filter(function(x){ return !!x; });
+  else if (typeof p.causalFlow === "string") flow = p.causalFlow.split(/\s*→\s*/).map(ppStr).filter(function(x){ return !!x; });
+  if (!flow.length && p.spillover && ppStr(p.spillover.path)) flow = ppStr(p.spillover.path).split(/\s*→\s*/).map(ppStr).filter(function(x){ return !!x; });
+  if (!flow.length && Array.isArray(p.flow)) flow = p.flow.map(ppStr).filter(function(x){ return !!x; });
+  flow = flow.slice(0, 5);
+  let coreTerms = (Array.isArray(p.coreTerms) ? p.coreTerms : [])
+    .filter(function(x){ return x && (x.term || x.def); })
+    .map(function(x){ return { term: ppStr(x.term), def: ppStr(x.def) }; })
+    .filter(function(x){ return !!x.term && !!x.def; })
+    .slice(0, 2);
+  if (!coreTerms.length) {
+    const notes = (Array.isArray(p.notes) ? p.notes : []).filter(function(x){ return x && x.term && x.def; });
+    coreTerms = notes.slice(0, 2).map(function(x){ return { term: ppStr(x.term), def: ppStr(x.def) }; });
+  }
+  let question = ppStr(p.question);
+  if (!question) {
+    const mp = ppStr(p.memoPrompt);
+    if (mp && mp.length <= 90) question = mp;
+  }
+  return { shortTitle: shortTitle, oneLine: oneLine, flow: flow, coreTerms: coreTerms, question: question };
+}
+function ppChainHtml(c){
+  if (!c.flow.length) return "";
+  return '<div class="pp-chain">' + c.flow.map(function(s, i){
+    return '<span class="pp-chain-step">' + esc(s) + '</span>' + (i < c.flow.length - 1 ? ' <span class="pp-chain-arr" aria-hidden="true">→</span> ' : '');
+  }).join("") + '</div>';
+}
+function ppCTermsHtml(n, c){
+  if (!c.coreTerms.length) return "";
+  return '<div class="pp-cterms">' + c.coreTerms.map(function(x){
+    const has = !!(x.term && TERMS[x.term]);
+    const name = has
+      ? '<button type="button" class="pp-cterm-name pp-noteterm" data-act="open-term" data-word="' + esc(x.term) + '" data-ctx="' + esc(ppTermCtx(n, x.term)) + '" data-article="' + esc(n.id) + '">' + esc(x.term) + '</button>'
+      : '<span class="pp-cterm-name">' + esc(x.term) + '</span>';
+    return '<div class="pp-cterm">' + name + ' <span class="pp-cterm-eq" aria-hidden="true">=</span> <span class="pp-cterm-def">' + esc(x.def) + '</span></div>';
+  }).join("") + '</div>';
+}
+function ppCQuestionHtml(c){
+  if (!c.question) return "";
+  return '<div class="pp-cq"><span class="pp-cq-mark" aria-hidden="true">Q</span><span class="pp-cq-text">' + esc(c.question) + '</span></div>';
+}
+function ppCompactSectionsHtml(n){
+  const c = ppCompact(n);
+  return '<div class="pp-c-sections">' +
+    '<section class="pp-c-sec pp-c-sec1">' +
+      '<div class="pp-c-label"><span class="pp-c-no">1</span>오늘의 헤드라인</div>' +
+      '<h3 class="pp-c-title">' + esc(c.shortTitle) + '</h3>' +
+      (c.oneLine ? '<div class="pp-c-concl"><span class="pp-c-concl-tag">1줄 결론</span><span class="pp-c-concl-text">' + esc(c.oneLine) + '</span></div>' : '') +
+    '</section>' +
+    (c.flow.length ? '<section class="pp-c-sec pp-c-sec2">' +
+      '<div class="pp-c-label"><span class="pp-c-no">2</span>인과관계 흐름<span class="pp-c-sub">파급 경로</span></div>' +
+      ppChainHtml(c) +
+    '</section>' : '') +
+    (c.coreTerms.length ? '<section class="pp-c-sec pp-c-sec3">' +
+      '<div class="pp-c-label"><span class="pp-c-no">3</span>오늘의 경제 용어</div>' +
+      ppCTermsHtml(n, c) +
+    '</section>' : '') +
+    (c.question ? '<section class="pp-c-sec pp-c-sec4">' +
+      '<div class="pp-c-label"><span class="pp-c-no">4</span>생각해 볼 질문</div>' +
+      ppCQuestionHtml(c) +
+    '</section>' : '') +
+  '</div>';
+}
+/* 기본 화면에서 숨긴 상세 항목(확인된 사실·주장·전망, 이미 확인된 영향, 오늘 볼 포인트)은 접힌 더보기 안에만 둔다 */
+function ppHiddenDetailsHtml(n, pp, cls){
+  if (!(pp.updateDiff || pp.claims || pp.spillover || pp.memoPrompt)) return "";
+  return '<details class="pp-details' + (cls ? " " + cls : "") + '">' +
+    '<summary><span>더보기 · 확인된 사실·주장·전망, 파급 영향, 오늘 볼 포인트</span></summary>' +
+    '<div class="pp-details-body">' +
+      (pp.updateDiff ? ppDiffHtml(pp) : '') +
+      ppClaimsHtml(n, pp) +
+      ppSpillHtml(n, pp) +
+      ppPromptHtml(pp) +
+    '</div>' +
+  '</details>';
+}
 function ppTermChips(n, list){
   const words = (list || passportOf(n).terms || []).filter(function(w){ return !!TERMS[w]; });
   if (!words.length) return "";
@@ -7133,21 +7404,14 @@ function ppEnHtml(n, pp, cls){
   '</div>';
 }
 function ppCardHtml(n, idx){
-  const pp = passportOf(n);
   const done = !!(passportState.done && passportState.done[n.id]);
   return '<article class="pp-card' + (done ? " done" : "") + ' ' + ppPageClass() + '" data-id="' + esc(n.id) + '">' +
     '<div class="pp-meta">' +
       '<span class="pp-idx">' + String(idx + 1).padStart(2, "0") + '</span>' + catChip(n.category) +
       '<button type="button" class="pp-mini" data-act="pp-copy-one" data-id="' + esc(n.id) + '">복사</button>' +
     '</div>' +
-    '<h3 class="pp-title">' + esc(pp.title) + '</h3>' +
-    (pp.updateDiff ? '<div class="pp-card-diff"><span class="pp-card-difflb">달라진 점</span><span class="pp-card-difftx">' + esc(pp.updateDiff) + '</span></div>' : '') +
-    ppHeadlineHtml(n, pp) +
-    ppNumbersHtml(n, pp) +
-    ppFlowHtml(n, pp) +
-    ppConclusionHtml(n, pp) +
+    ppCompactSectionsHtml(n) +
     '<div class="pp-card-foot">' +
-      ppTermChips(n, pp.terms) +
       '<div class="pp-card-footrow">' +
         ppCheckHtml(n) +
         '<button type="button" class="pp-mini pp-open" data-act="pp-open-single" data-idx="' + idx + '">1장씩 보기 →</button>' +
@@ -7167,22 +7431,7 @@ function ppSingleHtml(){
   const memo = (passportState.memo && passportState.memo[n.id]) || "";
   const lab = editionLabel();
   const done = !!(passportState.done && passportState.done[n.id]);
-  /* 왼쪽 단(핵심 본문): 달라진 점 → 출발 문장+용어 주석 → 수치 한눈에 → WHY?/HOW? 인과 흐름 → 파급 경로 → 영문 브리핑 */
-  const colA = ppDiffHtml(pp, "pp-o1") +
-    ppHeadlineHtml(n, pp, "pp-o2") +
-    ppNumbersHtml(n, pp, "pp-o3") +
-    ppFlowHtml(n, pp, "pp-o4") +
-    ppSpillHtml(n, pp, "pp-o6") +
-    ppEnHtml(n, pp, "pp-o9");
-  /* 오른쪽 단(해석·정리): 확인된 사실/당사자 주장/전문가 해석 → 핵심 개념 주석 → 한 줄 결론 */
-  const colB = ppClaimsHtml(n, pp, "pp-o5") +
-    ppNotesHtml(n, pp, { hint: true, cls: "pp-o7" }) +
-    ppConclusionHtml(n, pp, "pp-o8");
-  /* 2단 아래 전체 폭: 핵심 용어 → 오늘 볼 포인트 → 내 생각 한 줄 */
-  const colFull = ppTermsBlockHtml(n, pp, "pp-o10") +
-    ppPromptHtml(pp, "pp-o11") +
-    '<label class="pp-memo-label pp-o12" for="ppMemo">내 생각 한 줄</label>' +
-    '<input type="text" id="ppMemo" class="pp-memo pp-o13" data-pp-memo="' + esc(n.id) + '" value="' + esc(memo) + '" placeholder="옮겨 적으며 떠오른 생각 한 줄 (선택)" autocomplete="off">';
+  /* 1장 본문: 4단(헤드라인·1줄 결론 / 인과관계 흐름 / 경제 용어 2개 / 생각해 볼 질문) + 내 생각 한 줄, 숨긴 상세는 접힌 더보기 */
   return '<div class="pp-single">' +
     '<div class="pp-single-nav">' +
       '<button type="button" class="btn btn-ghost btn-xs" data-act="pp-prev"' + (idx <= 0 ? " disabled" : "") + '>← 이전</button>' +
@@ -7194,12 +7443,10 @@ function ppSingleHtml(){
       '<div class="pp-meta">' +
         '<span class="pp-idx">' + String(idx + 1).padStart(2, "0") + '</span>' + catChip(n.category) +
       '</div>' +
-      '<h2 class="pp-title">' + esc(pp.title) + '</h2>' +
-      '<div class="pp-single-body">' +
-        '<div class="pp-col pp-col-a">' + colA + '</div>' +
-        '<div class="pp-col pp-col-b">' + colB + '</div>' +
-        '<div class="pp-col pp-col-full">' + colFull + '</div>' +
-      '</div>' +
+      ppCompactSectionsHtml(n) +
+      '<label class="pp-memo-label" for="ppMemo">내 생각 한 줄</label>' +
+      '<input type="text" id="ppMemo" class="pp-memo" data-pp-memo="' + esc(n.id) + '" value="' + esc(memo) + '" placeholder="생각을 한 줄로 적어 보세요 (선택)" autocomplete="off">' +
+      ppHiddenDetailsHtml(n, pp) +
       '<div class="pp-page-foot pp-single-foot">' +
         ppCheckHtml(n) +
         '<div class="pp-single-foot-actions">' +
@@ -7216,25 +7463,10 @@ function ppSingleHtml(){
 }
 function ppBoxHtml(n){
   const pp = passportOf(n);
-  const ft = ppFlowParts(pp);
-  const hasMore = !!(pp.flow.length || pp.notes.length || pp.memoPrompt || pp.claims || pp.spillover || pp.enBrief);
-  const moreHead = (pp.flow.length ? (ft.tag ? ft.tag + ' ' + ft.rest : 'WHY? 흐름') : '상세 내용') + (pp.notes.length ? ' · 개념 주석 펼쳐 보기' : ' 펼쳐 보기');
   return '<div class="pp-box ' + ppPageClass() + '" data-box-id="' + esc(n.id) + '">' +
-    '<div class="pp-box-head"><span class="pp-box-kicker">✍️ 필기 요약 · 상식노트 흐름</span><span class="pp-box-hint">옮겨 적기용 · B6(128×182mm)</span></div>' +
-    '<div class="pp-title">' + esc(pp.title) + '</div>' +
-    ppDiffHtml(pp) +
-    ppHeadlineHtml(n, pp) +
-    ppNumbersHtml(n, pp) +
-    (hasMore ? '<button type="button" class="pp-box-toggle" data-act="pp-box-toggle" aria-expanded="false"><span>' + esc(moreHead) + '</span><span class="pp-chev">▾</span></button>' +
-    '<div class="pp-box-more" hidden>' +
-      ppFlowHtml(n, pp) +
-      ppClaimsHtml(n, pp) +
-      ppSpillHtml(n, pp) +
-      ppNotesHtml(n, pp) +
-      ppEnHtml(n, pp) +
-      ppPromptHtml(pp) +
-    '</div>' : '') +
-    ppConclusionHtml(n, pp) +
+    '<div class="pp-box-head"><span class="pp-box-kicker">✍️ 필기 요약</span><span class="pp-box-hint">옮겨 적기용 · B6(128×182mm)</span></div>' +
+    ppCompactSectionsHtml(n) +
+    ppHiddenDetailsHtml(n, pp, "pp-box-details") +
     '<div class="pp-box-foot">' +
       ppCheckHtml(n) +
       '<button type="button" class="pp-mini" data-act="pp-copy-one" data-id="' + esc(n.id) + '">복사</button>' +
@@ -7265,6 +7497,7 @@ function renderPassport(){
   const box = $("passportBody");
   if (!box) return;
   const view = passportState.view === "overview" ? "overview" : "single";
+  box.setAttribute("data-view", view);
   const style = ["grid", "lined", "plain"].indexOf(passportState.style) >= 0 ? passportState.style : "grid";
   const zoom = ppZoomValue();
   const total = NEWS.length, done = passportDoneCount();
@@ -7293,7 +7526,7 @@ function renderPassport(){
       '</div>' +
       '<div class="pp-tools-actions">' +
         '<button type="button" class="btn btn-ghost btn-xs" data-act="pp-copy-all">📋 오늘 ' + total + '건 전체 복사</button>' +
-        '<span class="pp-tools-hint">' + (view === "single" ? "한 장에 1건 · 이전/다음으로 넘기기" : "6건을 흐름 카드로 한눈에") + '</span>' +
+        '<span class="pp-tools-hint">' + (view === "single" ? "한 장에 1건 · 4단 요약" : "6건을 4단 카드로 한눈에") + '</span>' +
       '</div>' +
     '</div>' +
     '<div id="ppStage" class="pp-stage">' + (view === "single" ? ppSingleHtml() : ppOverviewHtml()) + '</div>';
@@ -7318,56 +7551,18 @@ function updatePassportProgress(){
   });
 }
 function passportCopyOneText(n){
-  const pp = passportOf(n);
+  /* 복사 텍스트는 새 4단 구조만 출력한다 */
+  const c = ppCompact(n);
   const idx = NEWS.indexOf(n) + 1;
   const L = [];
-  L.push(idx + ". [" + n.category + "] " + pp.title);
-  if (pp.updateDiff) L.push("달라진 점: " + pp.updateDiff);
-  if (pp.headline) {
-    const hl = stripRich(pp.headline);
-    L.push(/^▶/.test(hl) ? hl : "▶ " + hl);
+  L.push(idx + ". [" + n.category + "] " + c.shortTitle);
+  if (c.oneLine) L.push("   ▸ 1줄 결론: " + c.oneLine);
+  if (c.flow.length) L.push("   ▸ 인과관계 흐름: " + c.flow.join(" → "));
+  if (c.coreTerms.length) {
+    L.push("   ▸ 오늘의 경제 용어");
+    c.coreTerms.forEach(function(x){ L.push("      · " + x.term + " = " + x.def); });
   }
-  pp.subnotes.forEach(function(s){ L.push("   └ " + s.word + (s.note ? " = " + s.note : "")); });
-  if (pp.numbers.length) {
-    L.push("[수치 한눈에]");
-    pp.numbers.forEach(function(x){
-      L.push("   · " + x.label + ": " + x.val + (x.meaning ? " — " + x.meaning : ""));
-      if (x.basis) L.push("     기준: " + x.basis);
-    });
-  }
-  if (pp.flow.length) {
-    L.push("[" + pp.flowTitle + "]");
-    pp.flow.forEach(function(s){ L.push("   " + stripRich(s)); });
-  }
-  if (pp.claims) {
-    if (pp.claims.facts.length) { L.push("[확인된 사실]"); pp.claims.facts.forEach(function(s){ L.push("   · " + s); }); }
-    if (pp.claims.claims.length) { L.push("[당사자 주장]"); pp.claims.claims.forEach(function(s){ L.push("   · " + s); }); }
-    if (pp.claims.forecasts.length) { L.push("[전문가 해석·전망]"); pp.claims.forecasts.forEach(function(s){ L.push("   · " + s); }); }
-  }
-  if (pp.spillover) {
-    L.push("[파급 경로]");
-    if (pp.spillover.path) L.push("   " + pp.spillover.path);
-    if (pp.spillover.realized) L.push("   · 이미 확인된 영향: " + pp.spillover.realized);
-    if (pp.spillover.potential) L.push("   · 앞으로 나타날 수 있는 영향: " + pp.spillover.potential);
-  }
-  if (pp.notes.length) {
-    L.push("[개념 주석]");
-    pp.notes.forEach(function(x){ L.push("   · " + x.term + ": " + x.def); });
-  }
-  if (pp.conclusion) L.push("⇒ " + stripRich(pp.conclusion));
-  if (pp.enBrief) {
-    const e = pp.enBrief;
-    L.push("[영문 브리핑]");
-    if (e.enTitle) L.push("   " + e.enTitle);
-    if (e.enQuote) L.push("   " + e.enQuote);
-    if (e.ko) L.push("   → " + e.ko);
-    e.expressions.forEach(function(x){ L.push("   · " + x.expr + (x.meaning ? ": " + x.meaning : "")); });
-    if (e.chunking) L.push("   끊어 읽기: " + e.chunking);
-    const su = ppSafeUrl(e.sourceUrl), pu = ppSafeUrl(e.publicUrl);
-    if (su) L.push("   원문: " + su);
-    if (pu) L.push("   공개 원문: " + pu);
-  }
-  if (pp.memoPrompt) L.push("오늘 볼 포인트: " + pp.memoPrompt);
+  if (c.question) L.push("   ▸ 생각해 볼 질문: " + c.question);
   return L.join("\n");
 }
 function passportCopyAllText(){
